@@ -213,6 +213,67 @@ textarea.inp{resize:vertical;min-height:70px;line-height:1.55}
 .ck{width:20px;height:20px;border-radius:6px;border:2px solid #C9CED6;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;background:#fff;margin-top:1px}
 .ck.on{background:#16A34A;border-color:#16A34A}.ck:disabled{cursor:default}
 .rp{margin-top:6px;background:#F7F8FA;border-radius:7px;padding:6px 9px;font-size:12px;color:#374151}
+/* 구성안 */
+.ly-sl{position:relative;overflow:hidden;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;font-family:inherit}
+.ly-sl.edit{overflow:visible;outline:1px solid rgba(0,0,0,.08)}
+.ly-el{position:absolute}
+.ly-sl.edit .ly-el{cursor:move}
+.ly-el.sel{outline:2px solid #009BDF;outline-offset:2px;z-index:50}
+.ly-el.hl{outline:3px solid #FBBF24;outline-offset:2px;z-index:50}
+.ly-h{position:absolute;width:11px;height:11px;background:#fff;border:2px solid #009BDF;border-radius:2px;z-index:2}
+.ly-h[data-h=nw]{left:-8px;top:-8px;cursor:nwse-resize}.ly-h[data-h=ne]{right:-8px;top:-8px;cursor:nesw-resize}.ly-h[data-h=sw]{left:-8px;bottom:-8px;cursor:nesw-resize}.ly-h[data-h=se]{right:-8px;bottom:-8px;cursor:nwse-resize}
+.ly-tx{width:100%;height:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+.ly-tx[contenteditable=true],.ly-memo[contenteditable=true],.ly-shape[contenteditable=true]{outline:none;cursor:text;background:rgba(0,155,223,.12);user-select:text;-webkit-user-select:text}
+.ly-ph{width:100%;height:100%;border:1.5px dashed rgba(255,255,255,.75);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-weight:700;text-align:center;line-height:1.3;background:rgba(255,255,255,.06);padding:2px;overflow:hidden;gap:1px}
+.ly-ph.light{border-color:#9CA3AF;color:#6B7280;background:repeating-linear-gradient(45deg,#F3F4F6 0 6px,#FAFAFB 6px 12px)}
+.ly-ph i{font-style:normal;font-size:1.5em;display:block;line-height:1.1}.ly-ph small{font-size:.8em;font-weight:600;opacity:.85;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ly-cap{position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.55);color:#fff;padding:1px 5px;border-radius:4px}
+.ly-shape{width:100%;height:100%;display:flex;align-items:center;padding:0 6%;overflow:hidden;line-height:1.3}
+.ly-memo{width:100%;height:100%;background:#FFE66D;color:#5B4A00;font-weight:700;padding:.4em .55em;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.25);line-height:1.35;overflow:hidden;transform:rotate(-1.5deg)}
+.ly-note{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:#FFE66D;font-size:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:3}
+.ly-safe{position:absolute;border:1px dashed rgba(255,110,110,.9);pointer-events:none;z-index:40}.ly-safe span{position:absolute;right:4px;top:2px;font-size:10px;color:#FF8A8A;font-weight:700}
+.ly-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.6;color:rgba(255,255,255,.75);pointer-events:none;padding:10px}
+.ly-thumb{display:inline-flex}.ly-thumb .ly-sl{box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:2px}
+.ly-panel{background:#F3F4F6;border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.ly-ph-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E5E7EB;font-size:13px;flex-wrap:wrap}
+.ly-ph-ft{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid #E5E7EB}
+.ly-tools{padding:8px 12px 0;display:flex;flex-direction:column;gap:6px}
+.ly-add{display:flex;gap:5px;flex-wrap:wrap}
+.ly-add button,.ly-sel button{font-size:11.5px;font-weight:700;padding:6px 8px;border:1px solid #E5E7EB;border-radius:7px;background:#fff;color:#374151}
+.ly-add button:hover,.ly-sel button:hover{border-color:#9BD7F2;background:#F0F9FE}
+.ly-sel{display:flex;gap:4px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #BFE3F5;border-radius:9px;padding:6px}
+.ly-sel button.on{background:#E8F6FD;border-color:#009BDF;color:#0084C2}
+.ly-dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #D1D5DB;cursor:pointer;display:inline-block}.ly-dot.on{box-shadow:0 0 0 2px #111}
+.ly-host{display:flex;align-items:center;justify-content:center;padding:12px;min-height:200px}
+.ly-sw{width:24px;height:24px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.12);cursor:pointer}.ly-sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+.fb .inp{background:#F0F9FE;border-color:#9BD7F2}
+#lyfull{position:fixed;inset:0;z-index:80;background:#F6F7F9;display:flex;flex-direction:column}
+.lyf-top{height:58px;background:#fff;border-bottom:1px solid #EAECEF;display:flex;align-items:center;gap:12px;padding:0 20px;flex:none}
+.lyf-top .zm{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#6B7280}.lyf-top .zm button{min-width:28px;height:28px;border-radius:7px;background:#F3F4F6}
+.lyf-rib{height:58px;background:#fff;border-bottom:1px solid #EAECEF;display:flex;align-items:center;gap:2px;padding:0 14px;flex:none;overflow-x:auto}
+.lyf-rib button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 8px;border-radius:8px;font-size:11px;color:#374151;font-weight:600;min-width:50px;flex:none}
+.lyf-rib button:hover{background:#E8F6FD;color:#0084C2}.lyf-rib i{font-style:normal;font-size:16px;line-height:1.15}
+.lyf-rib .sp{width:1px;height:34px;background:#E5E7EB;margin:0 6px;flex:none}
+.lyf-body{flex:1;display:flex;min-height:0}
+.lyf-slides{width:190px;background:#fff;border-right:1px solid #EAECEF;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;flex:none}
+.lyf-sl{border-radius:8px;padding:8px;display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:700;color:#6B7280;cursor:pointer}
+.lyf-sl:hover{background:#F6F7F9}.lyf-sl.on{background:#E8F6FD;color:#0084C2;box-shadow:inset 0 0 0 1.5px #009BDF}
+.lyf-sn{margin-top:4px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lyf-add{border:1.5px dashed #D1D5DB;border-radius:8px;padding:10px;text-align:center;font-size:12px;color:#6B7280;font-weight:600}.lyf-add span{font-weight:500}
+.lyf-center{flex:1;display:flex;flex-direction:column;min-width:0;background:#E9EBEF}
+.lyf-stage{flex:1;overflow:auto;padding:30px;min-height:0}
+.lyf-stage .ly-sl{margin:auto}
+.lyf-tpls{height:124px;background:#fff;border-top:1px solid #EAECEF;padding:10px 18px;display:flex;gap:14px;align-items:center;flex:none;overflow-x:auto}
+.lyf-tpl{text-align:center;cursor:pointer;flex:none;border-radius:6px;padding:3px}.lyf-tpl:hover{background:#E8F6FD}
+.lyf-props{width:280px;background:#fff;border-left:1px solid #EAECEF;padding:16px;overflow:auto;flex:none}
+.lyp{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.lyp textarea.inp{font-size:12.5px}
+.lynum{display:flex;align-items:center;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden}.lynum span{font-size:11px;color:#9CA3AF;padding:0 7px;font-weight:700}.lynum input{border:0;outline:none;width:100%;padding:7px 6px;font-size:12.5px}
+.seg2{display:flex;background:#F1F3F5;border-radius:8px;padding:3px;gap:2px}.seg2 button{flex:1;font-size:12px;padding:6px;border-radius:6px;color:#6B7280;font-weight:600}.seg2 button.on{background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.08)}.seg2 button:disabled{opacity:.4;cursor:default}
+.lyitem{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;line-height:1.45}.lyitem:hover{border-color:#FBBF24}
+.lyitem.memo{background:#FFF9D6;border-color:#F5E08A}
+#lyshow{position:fixed;inset:0;z-index:120;background:#0B0D12;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.lys-stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
+.lys-bar{height:56px;display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:13px}.lys-bar button{color:#E5E7EB;font-size:16px;padding:6px 12px;border-radius:8px;background:#1A1D23}
 @media (max-width:1200px){.board{grid-template-columns:repeat(5,240px);overflow-x:auto}}
 </style>
 </head>
@@ -249,12 +310,12 @@ function F(k,label,type,o={}){return Object.assign({k,label,type},o)}
 const DEFAULT_DELIVS = [
  {id:'d_kv',cat:'BRAND',name:'키비주얼',spec:'마스터 1종',fields:[F('title','타이틀 문구','text',{req:true,ph:'예) ICON 2027 — Intelligence Connected'}),F('sub','서브 문구','text'),F('tone','톤앤매너 · 키워드','tags'),F('color','브랜드 컬러','colors'),F('logo','필수 로고','text',{ph:'예) 주관사 로고, 마플 로고'}),F('use','확장 사용처','chips',{opts:'eDM,무대 LED,X배너,현수막,포토월,명찰,PPT,SNS'})]},
  {id:'d_edm',cat:'ONLINE',name:'초청 eDM',spec:'780px 폭',fields:[F('subject','메일 제목','text'),F('body','본문 문구','textarea',{ph:'인삿말 · 행사 소개'}),F('info','일시 · 장소','text'),F('btn','버튼 문구 · 링크','text',{ph:'사전등록 하기 → https://'}),F('width','가로 폭','select',{opts:'780px,680px,600px'})]},
- {id:'d_led',cat:'ONSITE',name:'무대 LED',spec:'해상도 입력',fields:[F('res','해상도 (px)','size',{unit:'px',req:true}),F('faces','면 수','number'),F('type','형식','select',{opts:'이미지,영상(루프),영상(오프닝)'}),F('scenes','필요 장면','chips',{opts:'대기,오프닝,세션 타이틀,휴식,경품추첨,클로징'}),F('copy','표기 문구','textarea')]},
- {id:'d_xb',cat:'ONSITE',name:'X배너',spec:'600×1800',fields:[F('size','사이즈 (mm)','size',{unit:'mm',def:{w:'600',h:'1800'}}),F('qty','수량','number'),F('copy','문구','textarea')]},
- {id:'d_banner',cat:'ONSITE',name:'현수막',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',req:true}),F('qty','수량','number'),F('copy','문구','textarea')]},
- {id:'d_photo',cat:'ONSITE',name:'포토월',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',req:true}),F('layout','로고 배치','select',{opts:'반복 패턴,중앙 타이틀형,타이틀+패턴'}),F('logos','들어갈 로고 목록','textarea')]},
+ {id:'d_led',cat:'ONSITE',name:'무대 LED',spec:'해상도 입력',fields:[F('res','해상도 (px)','size',{unit:'px',req:true}),F('title','메인 문구','text'),F('sub','서브 문구','text'),F('faces','면 수','number'),F('type','형식','select',{opts:'이미지,영상(루프),영상(오프닝)'}),F('scenes','필요 장면','chips',{opts:'대기,오프닝,세션 타이틀,휴식,경품추첨,클로징'}),F('copy','표기 문구','textarea')]},
+ {id:'d_xb',cat:'ONSITE',name:'X배너',spec:'600×1800',fields:[F('size','사이즈 (mm)','size',{unit:'mm',def:{w:'600',h:'1800'}}),F('qty','수량','number'),F('title','메인 문구','text',{ph:'예) ICON 2027'}),F('sub','서브 문구','text'),F('info','일시 · 장소','textarea',{ph:'예) 2027. 03. 18 (목)\nCOEX 그랜드볼룸'}),F('copy','기타 문구','textarea')]},
+ {id:'d_banner',cat:'ONSITE',name:'현수막',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',req:true}),F('qty','수량','number'),F('title','메인 문구','text'),F('sub','서브 문구','text'),F('info','일시 · 장소','text'),F('copy','기타 문구','textarea')]},
+ {id:'d_photo',cat:'ONSITE',name:'포토월',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',req:true}),F('title','행사명','text'),F('layout','로고 배치','select',{opts:'반복 패턴,중앙 타이틀형,타이틀+패턴'}),F('logos','들어갈 로고 목록','textarea')]},
  {id:'d_badge',cat:'PRINT',name:'명찰',spec:'90×125',fields:[F('size','사이즈','select',{opts:'90×125,100×140,기타'}),F('items','표기 항목','chips',{opts:'이름,소속,직함,QR,구분 컬러'}),F('types','구분 (VIP·스태프 등)','tags'),F('qty','수량','number')]},
- {id:'d_sns',cat:'ONLINE',name:'SNS 카드',spec:'1080×1080',fields:[F('size','사이즈','select',{opts:'1080×1080,1080×1350,1920×1080,1080×1920'}),F('count','장 수','number'),F('copy','문구','textarea')]},
+ {id:'d_sns',cat:'ONLINE',name:'SNS 카드',spec:'1080×1080',fields:[F('size','사이즈','select',{opts:'1080×1080,1080×1350,1920×1080,1080×1920'}),F('count','장 수','number'),F('title','제목','text'),F('copy','문구','textarea')]},
  {id:'d_ppt',cat:'DOC',name:'PPT 템플릿',spec:'16:9',fields:[F('ratio','비율','select',{opts:'16:9,4:3'}),F('pages','필요 장표','chips',{opts:'표지,목차,간지,본문,엔딩'})]},
  {id:'d_leaf',cat:'PRINT',name:'리플렛',spec:'3단 A4',fields:[F('format','판형 · 접지','select',{opts:'A4 3단,A4 2단,A5 중철,기타'}),F('qty','수량','number'),F('copy','원고','textarea')]},
  {id:'d_video',cat:'VIDEO',name:'오프닝 영상',spec:'30초 내외',fields:[F('len','길이','text',{ph:'예) 30초'}),F('res','해상도','select',{opts:'1920×1080,3840×2160,LED 맞춤'}),F('bgm','음악','text'),F('conti','콘티 · 흐름','textarea')]},
@@ -598,6 +659,7 @@ function render(){
   if(!ME){renderLogin();return}
   const R=route(), p=R.parts;
   if(MK&&!(p[0]==='r'&&p[1]===MK.rid)){MK=null;mkCloseFull(true)}
+  if(p[0]!=='new'&&LY.full){LY.full=false;const o=$('#lyfull');if(o)o.remove()}
   try{
     if(!p.length) return VIEW==='planner'?pgDashP():pgDashD();
     switch(p[0]){
@@ -715,21 +777,22 @@ function pgList(kind,q){
 
 /* ---------- 새 요청 ---------- */
 let FORM=null, FORM_KEY=null;
-function newRequest(){FORM=null;FORM_KEY=null;go('#/new')}
-function blankForm(){return {id:null,projectId:'',items:[],vals:{},common:{detail:'',variants:'2',links:''},due:'',finalDue:'',prio:'normal',designerId:'',refs:[],refFiles:[],tab:null,cat:'ALL'}}
+function newRequest(){FORM=null;FORM_KEY=null;lyReset();go('#/new')}
+function blankForm(){return {id:null,projectId:'',items:[],vals:{},common:{detail:'',variants:'2',links:''},due:'',finalDue:'',prio:'normal',designerId:'',refs:[],refFiles:[],tab:null,cat:'ALL',slides:[]}}
 function pgNew(editId){
   const key=editId||'new';
   if(FORM_KEY!==key||!FORM){
-    FORM=blankForm();FORM_KEY=key;
+    FORM=blankForm();FORM_KEY=key;lyReset();
     if(editId){const r=byId('requests',editId);if(!r){go('#/');return}
       if(!canPlan(r)||!['draft','requested'].includes(r.status)){toast('이 요청은 지금 수정할 수 없어요','err');go('#/r/'+editId);return}
-      FORM=Object.assign(blankForm(),JSON.parse(JSON.stringify({id:r.id,projectId:r.projectId,items:r.items||[],vals:r.vals||{},common:Object.assign({detail:'',variants:'2',links:''},r.common||{}),due:r.due||'',finalDue:r.finalDue||'',prio:r.prio||'normal',designerId:r.designerId||'',refs:r.refs||[]})));
+      FORM=Object.assign(blankForm(),JSON.parse(JSON.stringify({id:r.id,projectId:r.projectId,items:r.items||[],vals:r.vals||{},common:Object.assign({detail:'',variants:'2',links:''},r.common||{}),due:r.due||'',finalDue:r.finalDue||'',prio:r.prio||'normal',designerId:r.designerId||'',refs:r.refs||[],slides:(r.slides||[]).map(x=>Object.assign({},x,{touched:true}))})));
     }
   }
   const f=FORM;
   const delivs=col('deliverables').filter(d=>d.active!==false).sort((a,b)=>(a.order||0)-(b.order||0));
   const shown=f.cat==='ALL'?delivs:delivs.filter(d=>d.cat===f.cat);
   if(f.items.length&&!f.items.includes(f.tab)) f.tab=f.items[0];
+  lyEnsureSlides();if(!LY.full){const ts=f.slides.find(x=>x.did===f.tab);if(ts)LY.sid=ts.id}
   const p=projOf(f);
   const designers=col('members').filter(m=>m.active!==false&&(m.role==='designer'));
   const d=dday(f.due);
@@ -758,7 +821,7 @@ function pgNew(editId){
      <div style="display:flex;align-items:center;margin-bottom:14px;gap:6px;flex-wrap:wrap"><div class="h2" style="margin-right:6px">기획안</div>
       ${f.items.map(id=>{const x=delivOf(id);return `<button class="tag" style="${f.tab===id?'background:#009BDF;color:#fff':''};padding:5px 9px" onclick="FORM.tab='${id}';render()">${esc(x?x.name:'')}</button>`}).join('')}
       <span class="small muted" style="margin-left:auto">${f.items.length?'제작물별 템플릿이 자동으로 불러와져요':'제작물을 먼저 골라 주세요'}</span></div>
-     ${f.tab&&delivOf(f.tab)?`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line)">${delivOf(f.tab).fields.map(fd=>fieldHTML(f.tab,fd)).join('')||'<div class="small muted">이 제작물은 추가 입력 항목이 없어요</div>'}</div>`:''}
+     ${f.tab&&delivOf(f.tab)?`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-content:start">${delivOf(f.tab).fields.map(fd=>fieldHTML(f.tab,fd)).join('')||'<div class="small muted">이 제작물은 추가 입력 항목이 없어요</div>'}${(f.slides.find(x=>x.did===f.tab)||{els:[]}).els.some(e=>e.bind)?`<div style="grid-column:1/-1;background:#F0F9FE;border-radius:10px;padding:9px 12px;font-size:12px;color:#0369A1;line-height:1.55">💡 파란 칸에 쓴 문구는 오른쪽 미리보기에 자동으로 들어가요. 미리보기에서 고치면 여기도 같이 바뀌어요.</div>`:''}</div>${lyInlineHTML()}</div>`:''}
      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 14px">
       <div style="grid-column:span 3"><div class="fl">요청 내용 상세 <span class="rq">*</span></div><textarea class="inp" rows="4" placeholder="원하는 방향, 꼭 들어가야 할 것, 피해야 할 것 등을 적어 주세요" oninput="FORM.common.detail=this.value">${esc(f.common.detail)}</textarea></div>
       <div style="grid-column:span 2"><div class="fl">레퍼런스 · 첨부</div>
@@ -784,7 +847,9 @@ function pgNew(editId){
     <div class="kv"><span class="k">요청자</span><span class="v">${esc(editing?mname(editing.requesterId):ME.name)}</span></div>
     <div class="kv"><span class="k">1차 시안</span><span class="v">${f.due?`<b class="dd ${d.c}">${fmtD(f.due)} ${d.t}</b>`:'—'}</span></div>
     <div class="kv" style="align-items:center;margin-top:4px"><span class="k">우선순위</span><span class="seg">${Object.entries(PRIO).map(([k,x])=>`<button onclick="FORM.prio='${k}';render()" style="${f.prio===k?`background:${x.bg};color:${x.c};box-shadow:inset 0 0 0 1.5px ${x.c}`:''}">${x.t}</button>`).join('')}</span></div>
-    <div style="margin-top:16px;padding:14px;background:#F7F8FA;border-radius:10px;font-size:12.5px;line-height:1.6">
+    <div style="margin-top:16px;padding:14px;background:#F7F8FA;border-radius:10px;font-size:12.5px">
+     <div style="font-weight:700;margin-bottom:8px;display:flex">구성안 <span style="margin-left:auto;font-weight:700;color:${lyCount()?'#16A34A':'#9CA3AF'}">${lyCount()} / ${f.slides.length}장 작성</span></div><div class="ly-sum">${lySumHTML()}</div></div>
+    <div style="margin-top:12px;padding:14px;background:#F7F8FA;border-radius:10px;font-size:12.5px;line-height:1.6">
      <div style="font-weight:700;margin-bottom:4px">📁 업로드 폴더 자동 생성</div><div class="muted">${esc(folderPath(Object.assign({no:editing?editing.no:''},f)))}</div></div>
     <div style="margin-top:12px;padding:14px;background:#F7F8FA;border-radius:10px;font-size:12.5px">
      <div style="font-weight:700;margin-bottom:8px">담당 디자이너 지정 <span class="muted" style="font-weight:500">(선택)</span></div>
@@ -799,13 +864,15 @@ function pgNew(editId){
    </div>
   </div>`);
   bindDrop($('#refdrop'),addRefFiles);
+  lyRefresh();
 }
 function toggleItem(id){const f=FORM;if(f.items.includes(id)){f.items=f.items.filter(x=>x!==id)}else{f.items.push(id);f.tab=id;const d=delivOf(id);f.vals[id]=f.vals[id]||{};(d.fields||[]).forEach(fd=>{if(fd.def&&f.vals[id][fd.k]==null)f.vals[id][fd.k]=JSON.parse(JSON.stringify(fd.def))})}render()}
 function addRefFiles(files){FORM.refFiles.push(...files);render()}
 function getV(d,k){return (FORM.vals[d]||{})[k]}
-function setV(d,k,v){(FORM.vals[d]=FORM.vals[d]||{})[k]=v}
+let LY_T=null;
+function setV(d,k,v){(FORM.vals[d]=FORM.vals[d]||{})[k]=v;clearTimeout(LY_T);LY_T=setTimeout(()=>{if(FORM&&route().parts[0]==='new')lyRefreshCanvas()},120)}
 function fieldHTML(d,fd){
-  const v=getV(d,fd.k);const id=`fld_${d}_${fd.k}`;const span=(fd.type==='textarea'||fd.type==='chips')?'grid-column:span 3':(fd.type==='tags'?'grid-column:span 2':'');
+  const v=getV(d,fd.k);const id=`fld_${d}_${fd.k}`;const span=(fd.type==='textarea'||fd.type==='chips'||fd.type==='tags'||fd.type==='colors'||fd.type==='size')?'grid-column:1/-1':'';const lys=FORM.slides&&FORM.slides.find(x=>x.did===d);const bound=lys&&lys.els.some(e=>e.bind===fd.k);
   const L=`<div class="fl">${esc(fd.label)}${fd.req?' <span class="rq">*</span>':''}</div>`;
   const opts=String(fd.opts||'').split(',').map(s=>s.trim()).filter(Boolean);
   const A=`data-d="${d}" data-k="${esc(fd.k)}"`;
@@ -821,7 +888,7 @@ function fieldHTML(d,fd){
     case 'size': {const s=v||{};h=`<div style="display:flex;align-items:center;gap:6px"><input class="inp" type="number" placeholder="가로" value="${esc(s.w||'')}" ${A} oninput="setSize(this,'w')"><span class="muted">×</span><input class="inp" type="number" placeholder="세로" value="${esc(s.h||'')}" ${A} oninput="setSize(this,'h')"><span class="muted small">${esc(fd.unit||'mm')}</span></div>`;break}
     default: h=`<input class="inp" ${A} value="${esc(v||'')}" placeholder="${esc(fd.ph||'')}" oninput="setV(this.dataset.d,this.dataset.k,this.value)">`;
   }
-  return `<div style="${span}" id="${id}">${L}${h}</div>`;
+  return `<div style="${span}" id="${id}" class="${bound?'fb':''}">${L}${h}</div>`;
 }
 function toggleChip(el){const {d,k,o}=el.dataset;const a=(getV(d,k)||[]).slice();const i=a.indexOf(o);i>=0?a.splice(i,1):a.push(o);setV(d,k,a);el.classList.toggle('on')}
 function tagKey(e,el){if(e.key==='Enter'||e.key===','){e.preventDefault();const t=el.value.trim().replace(/,$/,'');if(!t)return;const a=(getV(el.dataset.d,el.dataset.k)||[]).slice();if(!a.includes(t))a.push(t);setV(el.dataset.d,el.dataset.k,a);render();setTimeout(()=>{const n=$(`input[data-d="${el.dataset.d}"][data-k="${el.dataset.k}"]`);n&&n.focus()},0)}else if(e.key==='Backspace'&&!el.value){const a=(getV(el.dataset.d,el.dataset.k)||[]).slice();a.pop();setV(el.dataset.d,el.dataset.k,a);render();setTimeout(()=>{const n=$(`input[data-d="${el.dataset.d}"][data-k="${el.dataset.k}"]`);n&&n.focus()},0)}}
@@ -843,7 +910,7 @@ async function submitForm(asDraft){
   const old=f.id?byId('requests',f.id):null;
   const r=old?JSON.parse(JSON.stringify(old)):{id:uid(),no:genNo(),createdAt:now(),requesterId:ME.id,versions:[],comments:[],history:[],refs:[],status:'draft'};
   const vals={};f.items.forEach(id=>vals[id]=f.vals[id]||{});
-  Object.assign(r,{projectId:f.projectId,items:f.items.slice(),vals,common:Object.assign({},f.common),due:f.due,finalDue:f.finalDue,prio:f.prio,refs:(f.refs||[]).slice()});
+  Object.assign(r,{projectId:f.projectId,items:f.items.slice(),vals,common:Object.assign({},f.common),due:f.due,finalDue:f.finalDue,prio:f.prio,refs:(f.refs||[]).slice(),slides:lyExport()});
   const wasDraft=r.status==='draft';
   if(f.designerId!==(old?old.designerId||'':'')){r.designerId=f.designerId||'';}
   if(!asDraft&&wasDraft){r.status='requested';r.requestedAt=now();addHist(r,'request','새 디자인 요청을 보냈어요');if(r.designerId)addHist(r,'assign',`${mname(r.designerId)}님에게 배정했어요`)}
@@ -856,10 +923,425 @@ async function submitForm(asDraft){
         const meta=await API.upload(file,saved,'참고자료',p=>busyMsg(`참고자료 업로드 ${i+1}/${f.refFiles.length} — ${Math.round(p*100)}%`));saved.refs=(saved.refs||[]).concat(meta)}
       saved=await API.save('requests',saved);
     }
-    busy(false);FORM=null;FORM_KEY=null;
+    if(await lyUploadPending(saved)) saved=await API.save('requests',saved);
+    busy(false);FORM=null;FORM_KEY=null;lyReset();
     toast(asDraft?'임시저장했어요':(wasDraft?'디자인팀에 요청했어요':'수정 내용을 저장했어요'));
     go(asDraft?'#/my?st=draft':'#/r/'+saved.id);
   }catch(e){busy(false);toast('저장하지 못했어요: '+e.message,'err')}
+}
+
+/* =====================================================================
+   구성안 (레이아웃) — 제작물별 실제 비율 슬라이드에 요소를 배치
+   slide = {id, did, title, bg, els:[el], touched, w,h,unit}
+   el    = {id, type, x,y,w,h (0~1), text, bind, fs (글자크기/가로폭), bold, align,
+            color, fill, note, link, file, fileName, _url, _pending}
+   ===================================================================== */
+const LY_BGS=[['navy','linear-gradient(180deg,#0B1B3F 0%,#132E78 55%,#1D4ED8 100%)','남색 그라데이션'],['dark','#111827','블랙'],['white','#FFFFFF','흰색'],['gray','#F3F4F6','회색'],['blue','#009BDF','마플 블루'],['cream','#F4EFE6','크림']];
+const LY_TYPES={title:{ic:'H',nm:'제목'},text:{ic:'T',nm:'텍스트'},image:{ic:'▭',nm:'이미지 자리'},logo:{ic:'◎',nm:'로고 자리'},qr:{ic:'▦',nm:'QR 자리'},ref:{ic:'🖼',nm:'레퍼런스'},rect:{ic:'◼',nm:'사각형'},ellipse:{ic:'●',nm:'원'},line:{ic:'╱',nm:'선'},memo:{ic:'🗒',nm:'메모'}};
+const LY_TXT_COLORS=['','#FFFFFF','#111827','#009BDF','#7DF9FF','#E5484D','#F59E0B'];
+const LY_FILLS=['','#FFFFFF','#111827','#009BDF','#E5484D','#F59E0B','#16A34A','rgba(255,255,255,.15)'];
+let LY={sid:null,sel:null,undo:[],redo:[],full:false,zoom:1,files:{}};
+function lyReset(){LY={sid:null,sel:null,undo:[],redo:[],full:false,zoom:1,files:{}};const o=$('#lyfull');if(o)o.remove()}
+function lyBgCss(bg){const p=LY_BGS.find(x=>x[0]===bg);return p?p[1]:(bg||'#FFFFFF')}
+function lyIsDark(bg){if(['navy','dark','blue'].includes(bg))return true;if(['white','gray','cream'].includes(bg))return false;const m=/^#([0-9a-f]{6})$/i.exec(bg||'');if(!m)return false;const n=parseInt(m[1],16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))<140}
+function lyDefaultBg(did){const d=delivOf(did);return d&&(d.id==='d_edm'||['DOC','PRINT'].includes(d.cat)&&d.id!=='d_badge')?'white':'navy'}
+/* 크기: 기획안 칸(사이즈·해상도·선택값)에서 읽고, 없으면 제작물 기본값 */
+const LY_SIZES={d_kv:[1920,1080,'px'],d_edm:[780,2000,'px'],d_led:[1920,1080,'px'],d_xb:[600,1800,'mm'],d_banner:[5000,900,'mm'],d_photo:[3000,2400,'mm'],d_badge:[90,125,'mm'],d_sns:[1080,1080,'px'],d_ppt:[1920,1080,'px'],d_leaf:[297,210,'mm'],d_video:[1920,1080,'px'],d_sign:[594,841,'mm'],d_etc:[1920,1080,'px']};
+function slideSize(s,vals,live){
+  if(!live&&s.w&&s.h)return {w:+s.w,h:+s.h,unit:s.unit||'px'};
+  const d=delivOf(s.did);
+  if(d){
+    const v=(vals||{})[s.did]||{};
+    for(const f of d.fields||[]){const x=v[f.k];
+      if(f.type==='size'&&x&&+x.w>0&&+x.h>0)return {w:+x.w,h:+x.h,unit:f.unit||'mm'};
+      if(f.type==='select'&&typeof x==='string'){const m=/(\d+)\s*[×xX*]\s*(\d+)/.exec(x);if(m)return {w:+m[1],h:+m[2],unit:['PRINT','ONSITE'].includes(d.cat)?'mm':'px'}}}
+    for(const f of d.fields||[])if(f.type==='size'&&f.def&&+f.def.w)return {w:+f.def.w,h:+f.def.h,unit:f.unit||'mm'};
+  }
+  const z=LY_SIZES[s.did]||(s.w?[s.w,s.h,s.unit]:[1920,1080,'px']);return {w:+z[0],h:+z[1],unit:z[2]||'px'};
+}
+function slideName(s){const d=delivOf(s.did);return s.title||(d?d.name:'참고 페이지')}
+function lyCur(){return FORM&&(FORM.slides||[]).find(s=>s.id===LY.sid)}
+function lySlideById(id){return FORM&&(FORM.slides||[]).find(s=>s.id===id)}
+function lyText(e,vals){return e.bind&&vals&&vals[e.bind]!=null&&String(vals[e.bind]).trim()!==''?String(vals[e.bind]):(e.text||'')}
+function lyImgSrc(e){if(e._url)return `src="${e._url}"`;const f=e.file;if(!f||!isImg(f))return '';if(f.local)return `data-lf="${f.id}"`;return `src="${driveUrls(f).small}" onerror="this.style.display='none'"`}
+function lyHasLayout(r){return (r.slides||[]).some(s=>s.els&&s.els.length)}
+
+/* ---------- 그리기 ---------- */
+function lyRender(s,W,o={}){
+  const sz=o.size||slideSize(s,o.vals,o.live);const H=Math.max(20,Math.round(W*sz.h/sz.w));
+  const dark=lyIsDark(s.bg);const vals=(o.vals||{})[s.did]||{};
+  let h=`<div class="ly-sl ${o.edit?'edit':''}" data-sid="${s.id}" style="width:${W}px;height:${H}px;background:${lyBgCss(s.bg)}">`;
+  if(o.edit&&sz.unit==='mm'&&sz.w>200){const ix=20/sz.w*100,iy=20/sz.h*100;h+=`<div class="ly-safe" style="left:${ix}%;right:${ix}%;top:${iy}%;bottom:${iy}%"><span>재단 20mm</span></div>`}
+  o.H=H;for(const e of s.els||[])h+=lyElHTML(e,W,dark,vals,o);
+  if(o.edit&&!(s.els||[]).length)h+=`<div class="ly-empty"><b>템플릿을 고르거나</b><br>위 도구로 요소를 추가해 보세요</div>`;
+  return h+'</div>';
+}
+function lyElHTML(e,W,dark,vals,o){
+  const sel=o.edit&&LY.sel===e.id;const fs=Math.max(4,(e.fs||.05)*W);
+  const col=e.color||(dark?'#FFFFFF':'#111827');const ta=e.align||'left';
+  const t=lyText(e,vals);let inner='';
+  switch(e.type){
+    case 'title':case 'text':
+      inner=`<div class="ly-tx" style="font-size:${fs}px;font-weight:${e.bold||e.type==='title'?800:500};text-align:${ta};color:${col};line-height:${e.type==='title'?1.04:1.38}">${esc(t||(o.edit?'더블클릭해서 입력':'')).replace(/\n/g,'<br>')}</div>`;break;
+    case 'image':case 'logo':case 'qr':case 'ref':{
+      const img=lyImgSrc(e);
+      if(img)inner=`<img ${img} alt="" style="width:100%;height:100%;object-fit:${e.type==='logo'?'contain':'cover'};display:block">${e.type!=='ref'&&t?`<span class="ly-cap">${esc(t)}</span>`:''}`;
+      else inner=`<div class="ly-ph ${dark?'':'light'}" style="font-size:${Math.max(7,Math.min(e.w*W*.1,e.h*(o.H||W)*.24,W*.03+5))}px"><i>${LY_TYPES[e.type].ic}</i><span>${esc(t||LY_TYPES[e.type].nm)}</span>${e.fileName?`<small>📎 ${esc(e.fileName)}</small>`:''}${e.type==='qr'&&e.link?`<small>${esc(e.link)}</small>`:''}</div>`;
+      break;}
+    case 'rect':case 'ellipse':
+      inner=`<div class="ly-shape" style="background:${e.fill||(dark?'rgba(255,255,255,.15)':'#E5E7EB')};border-radius:${e.type==='ellipse'?'50%':Math.max(2,W*.01)+'px'};color:${col};font-size:${fs}px;font-weight:${e.bold?800:600};justify-content:${ta==='left'?'flex-start':ta==='right'?'flex-end':'center'};text-align:${ta}">${esc(t).replace(/\n/g,'<br>')}</div>`;break;
+    case 'line':inner=`<div style="position:absolute;left:0;right:0;top:50%;height:${Math.max(1.5,W*.004)}px;transform:translateY(-50%);background:${e.fill||col}"></div>`;break;
+    case 'memo':inner=`<div class="ly-memo" style="font-size:${fs}px">${esc(t||'메모').replace(/\n/g,'<br>')}</div>`;break;
+  }
+  const note=e.note&&e.type!=='memo'?`<span class="ly-note" title="${esc(e.note)}">🗒</span>`:'';
+  const hl=o.hl===e.id?' hl':'';
+  const hd=sel?['nw','ne','sw','se'].map(k=>`<span class="ly-h" data-h="${k}"></span>`).join(''):'';
+  return `<div class="ly-el ly-${e.type}${sel?' sel':''}${hl}" data-eid="${e.id}" style="left:${e.x*100}%;top:${e.y*100}%;width:${e.w*100}%;height:${e.h*100}%">${inner}${note}${hd}</div>`;
+}
+function lyThumb(s,maxW,maxH,vals,live,extra=''){const sz=slideSize(s,vals,live);const W=Math.max(10,Math.min(maxW,maxH*sz.w/sz.h));return `<div class="ly-thumb" ${extra}>${lyRender(s,W,{vals,live,size:sz})}</div>`}
+
+function lyFit(root){
+  (root||document).querySelectorAll('.ly-title .ly-tx,.ly-text .ly-tx').forEach(t=>{
+    if(t.isContentEditable)return;let fs=parseFloat(t.style.fontSize)||12,i=0;
+    while(i++<30&&fs>5&&(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)){fs*=.92;t.style.fontSize=fs+'px'}
+  });
+}
+function lyAvail(){return Math.max(420,innerWidth-760)}
+/* ---------- 템플릿 ---------- */
+function E(type,x,y,w,h,o={}){return Object.assign({id:uid(),type,x,y,w,h,text:''},o)}
+function lyBuiltinTpls(s,vals){
+  const sz=slideSize(s,vals,true);const r=sz.h/sz.w;const sq=w=>w/r;
+  const d=delivOf(s.did);const keys=new Set((d&&d.fields||[]).map(f=>f.k));
+  const B=k=>keys.has(k)?k:undefined;
+  const T=B('title')||B('subject'),S=B('sub'),I=B('info'),C=B('copy')||B('body');
+  const out=[];
+  if(s.did==='d_edm'){
+    out.push({name:'헤더 이미지형',bg:'white',els:[E('image',0,0,1,.26,{text:'헤더 키비주얼'}),E('logo',.06,.03,.25,.035,{text:'로고'}),E('title',.08,.29,.84,.06,{text:'행사명',bind:T,fs:.06}),E('text',.08,.37,.84,.16,{text:'인삿말 · 행사 소개 본문',bind:B('body'),fs:.026}),E('rect',.08,.55,.84,.1,{text:'일시 · 장소 · 대상',bind:I,fs:.026,fill:'#F3F4F6',color:'#111827'}),E('rect',.25,.69,.5,.05,{text:'사전등록 하기',fs:.03,fill:'#009BDF',color:'#FFFFFF',bold:true,align:'center'}),E('text',.08,.8,.84,.12,{text:'프로그램 / 오시는 길 / 문의',fs:.022,color:'#6B7280'})]});
+    out.push({name:'타이포형',bg:'navy',els:[E('logo',.06,.03,.25,.035,{text:'로고'}),E('title',.08,.1,.84,.14,{text:'행사명',bind:T,fs:.1}),E('text',.08,.26,.84,.06,{text:'서브 카피',fs:.032}),E('rect',.08,.36,.84,.22,{text:'인삿말 · 본문',bind:B('body'),fs:.026,fill:'rgba(255,255,255,.12)'}),E('rect',.08,.62,.84,.08,{text:'일시 · 장소',bind:I,fs:.026,fill:'rgba(255,255,255,.12)'}),E('rect',.25,.75,.5,.05,{text:'사전등록 하기',fs:.03,fill:'#FFFFFF',color:'#0B1B3F',bold:true,align:'center'})]});
+  }else if(r>1.5){ // 세로로 긴 것 (X배너 등)
+    out.push({name:'상단 로고형',bg:'navy',els:[E('logo',.16,.04,.68,sq(.68)*.28,{text:'주관사 로고'}),E('title',.1,.16,.8,.14,{text:'행사명\n2027',bind:T,fs:.18}),E('text',.1,.315,.8,.045,{text:'서브 카피',bind:S,fs:.06}),E('image',.1,.37,.8,.3,{text:'키비주얼 이미지'}),E('text',.1,.71,.8,.08,{text:'일시\n장소',bind:I,fs:.06,bold:true}),E('qr',.1,.81,.28,sq(.28),{text:'QR'}),E('text',.42,.83,.5,.06,{text:'사전등록\n→ QR 스캔',fs:.055,bold:true})]});
+    out.push({name:'이미지 강조형',bg:'navy',els:[E('image',0,0,1,.55,{text:'메인 이미지'}),E('title',.1,.6,.8,.12,{text:'행사명',bind:T,fs:.16}),E('text',.1,.73,.8,.05,{text:'서브 카피',bind:S,fs:.06}),E('text',.1,.8,.8,.07,{text:'일시 · 장소',bind:I,fs:.055,bold:true}),E('logo',.3,.91,.4,.05,{text:'로고'})]});
+    out.push({name:'정보 나열형',bg:'navy',els:[E('logo',.1,.04,.4,.05,{text:'로고'}),E('title',.1,.11,.8,.12,{text:'행사명',bind:T,fs:.15}),E('rect',.1,.3,.8,.09,{text:'포인트 1',fs:.055,align:'left'}),E('rect',.1,.41,.8,.09,{text:'포인트 2',fs:.055,align:'left'}),E('rect',.1,.52,.8,.09,{text:'포인트 3',fs:.055,align:'left'}),E('text',.1,.66,.8,.08,{text:'일시 · 장소',bind:I,fs:.055,bold:true}),E('qr',.36,.78,.28,sq(.28),{text:'QR'})]});
+    out.push({name:'타이포형',bg:'dark',els:[E('logo',.3,.05,.4,.05,{text:'로고'}),E('title',.08,.33,.84,.22,{text:'행사명',bind:T,fs:.22,align:'center'}),E('text',.08,.57,.84,.05,{text:'서브 카피',bind:S,fs:.065,align:'center'}),E('text',.08,.86,.84,.07,{text:'일시 · 장소',bind:I,fs:.055,align:'center'})]});
+  }else if(r<.75){ // 가로로 넓은 것 (키비주얼·LED·현수막·PPT)
+    const k=Math.min(1,r/.5625);
+    out.push({name:'기본형',bg:'navy',els:[E('logo',.05,.07,.18,.1,{text:'로고'}),E('title',.06,.3,.55,.22,{text:'행사명',bind:T,fs:.075*k}),E('text',.06,.54,.5,.08,{text:'서브 카피',bind:S,fs:.026*k+.004}),E('text',.06,.78,.45,.12,{text:'일시 · 장소',bind:I,fs:.02*k+.004,bold:true}),E('image',.6,.14,.35,.72,{text:'키비주얼 이미지'})]});
+    out.push({name:'중앙 타이틀형',bg:'navy',els:[E('logo',.42,.08,.16,.1,{text:'로고'}),E('title',.1,.34,.8,.2,{text:'행사명',bind:T,fs:.08*k,align:'center'}),E('text',.1,.56,.8,.08,{text:'서브 카피',bind:S,fs:.028*k+.004,align:'center'}),E('text',.2,.8,.6,.1,{text:'일시 · 장소',bind:I,fs:.02*k+.004,align:'center'})]});
+    out.push({name:'이미지 강조형',bg:'dark',els:[E('image',0,0,1,1,{text:'메인 이미지 (전체 배경)'}),E('title',.05,.62,.6,.18,{text:'행사명',bind:T,fs:.07*k}),E('text',.05,.82,.6,.08,{text:'서브 카피',bind:S,fs:.025*k+.004}),E('logo',.8,.06,.15,.1,{text:'로고'})]});
+  }else{ // 정사각형에 가까운 것 (SNS·명찰·포토월)
+    out.push({name:'기본형',bg:'navy',els:[E('logo',.06,.05,.3,.08,{text:'로고'}),E('image',.06,.16,.88,.42,{text:'메인 이미지'}),E('title',.06,.62,.88,.14,{text:'제목',bind:T,fs:.09}),E('text',.06,.78,.88,.08,{text:'설명',bind:S||C,fs:.04}),E('text',.06,.88,.88,.06,{text:'일시 · 장소',bind:I,fs:.035,bold:true})]});
+    out.push({name:'타이포형',bg:'blue',els:[E('logo',.35,.07,.3,.08,{text:'로고'}),E('title',.08,.33,.84,.2,{text:'제목',bind:T,fs:.11,align:'center'}),E('text',.08,.56,.84,.08,{text:'서브 카피',bind:S||C,fs:.045,align:'center'}),E('text',.08,.84,.84,.07,{text:'일시 · 장소',bind:I,fs:.04,align:'center'})]});
+    if(s.did==='d_badge')out.unshift({name:'명찰 기본형',bg:'white',els:[E('logo',.1,.05,.8,.1,{text:'행사 로고'}),E('rect',0,.2,1,.08,{text:'구분 (VIP · 스태프)',fs:.07,fill:'#009BDF',color:'#FFFFFF',bold:true,align:'center'}),E('title',.08,.38,.84,.14,{text:'이름',fs:.16,align:'center'}),E('text',.08,.54,.84,.07,{text:'소속',fs:.07,align:'center',color:'#374151'}),E('text',.08,.62,.84,.06,{text:'직함',fs:.06,align:'center',color:'#6B7280'}),E('qr',.38,.76,.24,sq(.24),{text:'QR'})]});
+  }
+  return out.map(t=>({name:t.name,bg:t.bg,els:t.els.map(e=>{if(!e.bind)delete e.bind;return e})}));
+}
+function lyTplsFor(s,vals){const d=delivOf(s.did);const custom=(d&&d.layoutTpls||[]).map(t=>Object.assign({custom:true},t));return custom.concat(lyBuiltinTpls(s,vals))}
+function lyApplyTpl(idx){
+  const s=lyCur();if(!s)return;const t=lyTplsFor(s,FORM.vals)[+idx];if(!t)return;
+  if((s.els||[]).length&&!confirm(`지금 구성을 ‘${t.name}’ 템플릿으로 바꿀까요?`)){lyRefresh();return}
+  lyPush();s.els=JSON.parse(JSON.stringify(t.els)).map(e=>Object.assign(e,{id:uid()}));s.bg=t.bg||s.bg;s.touched=true;LY.sel=null;lyRefresh();
+}
+async function lySaveTpl(){
+  const s=lyCur();if(!s||!s.did)return toast('제작물 슬라이드에서만 템플릿으로 저장할 수 있어요','err');
+  if(!(s.els||[]).length)return toast('요소가 없어요','err');
+  const d=delivOf(s.did);
+  modal('템플릿으로 저장',`<div class="small muted" style="margin-bottom:8px">${esc(d.name)} 템플릿 목록 맨 앞에 추가돼요. 모든 기획자가 쓸 수 있어요.</div><input class="inp" id="tplnm" placeholder="예) 마플 표준 X배너">`,
+   [['취소','sec'],['저장','pri',async()=>{const nm=$('#tplnm').value.trim();if(!nm)return toast('이름을 입력해 주세요','err');
+     const x=JSON.parse(JSON.stringify(d));x.layoutTpls=(x.layoutTpls||[]);
+     x.layoutTpls.unshift({id:uid(),name:nm,bg:s.bg,els:JSON.parse(JSON.stringify(s.els)).map(e=>{delete e._url;delete e._pending;delete e.file;delete e.fileName;return e})});
+     try{await API.save('deliverables',x);closeModal();lyRefresh();toast('템플릿으로 저장했어요')}catch(e){toast(e.message,'err')}}]]);
+}
+async function lyDelTpl(did,tid){const d=delivOf(did);if(!confirm('이 템플릿을 삭제할까요?'))return;const x=JSON.parse(JSON.stringify(d));x.layoutTpls=(x.layoutTpls||[]).filter(t=>t.id!==tid);try{await API.save('deliverables',x);lyRefresh()}catch(e){toast(e.message,'err')}}
+
+/* ---------- 슬라이드 관리 ---------- */
+function lyEnsureSlides(){
+  if(!FORM)return;FORM.slides=FORM.slides||[];
+  for(const did of FORM.items)if(!FORM.slides.some(s=>s.did===did))FORM.slides.push({id:'s_'+uid(),did,bg:lyDefaultBg(did),els:[],touched:false});
+  FORM.slides=FORM.slides.filter(s=>!s.did||FORM.items.includes(s.did));
+  const ord=s=>s.did?FORM.items.indexOf(s.did):1000;FORM.slides.sort((a,b)=>ord(a)-ord(b));
+  if(!FORM.slides.some(s=>s.id===LY.sid)){const t=FORM.slides.find(s=>s.did===FORM.tab)||FORM.slides[0];LY.sid=t?t.id:null}
+}
+function lyAddSlide(){lyPush();const n=FORM.slides.filter(s=>!s.did).length+1;const s={id:'s_'+uid(),did:null,title:'참고 페이지 '+n,w:1920,h:1080,unit:'px',bg:'white',els:[],touched:true};FORM.slides.push(s);LY.sid=s.id;LY.sel=null;lyRefresh()}
+function lyDelSlide(id){const s=lySlideById(id);if(!s||s.did)return;if(s.els.length&&!confirm('이 슬라이드를 지울까요?'))return;lyPush();FORM.slides=FORM.slides.filter(x=>x.id!==id);LY.sid=(FORM.slides[0]||{}).id;LY.sel=null;lyRefresh()}
+function lyGoSlide(id){LY.sid=id;LY.sel=null;const s=lySlideById(id);if(s&&s.did)FORM.tab=s.did;lyRefresh()}
+function lyCount(){return (FORM&&FORM.slides||[]).filter(s=>s.els&&s.els.length).length}
+
+/* ---------- 편집 동작 ---------- */
+function lyPush(){LY.undo.push(JSON.stringify(FORM.slides));if(LY.undo.length>80)LY.undo.shift();LY.redo=[]}
+function lyUndo(){if(!LY.undo.length)return;LY.redo.push(JSON.stringify(FORM.slides));FORM.slides=JSON.parse(LY.undo.pop());LY.sel=null;lyRefresh()}
+function lyRedo(){if(!LY.redo.length)return;LY.undo.push(JSON.stringify(FORM.slides));FORM.slides=JSON.parse(LY.redo.pop());LY.sel=null;lyRefresh()}
+function lyEl(id){const s=lyCur();return s&&(s.els||[]).find(e=>e.id===id)}
+function lyAdd(type,file){
+  const s=lyCur();if(!s)return toast('제작물을 먼저 골라 주세요','err');
+  const sz=slideSize(s,FORM.vals,true);const r=sz.h/sz.w;const sq=w=>w/r;
+  const big=r>1.4?1.8:r<.75?.75:1;
+  const fsT=.09*big,fsB=.035*big;
+  const D={title:[.8,fsT*2.3/r,{fs:fsT,text:''}],text:[.7,fsB*2.6/r,{fs:fsB,text:''}],image:[.6,sq(.6)*.65,{}],logo:[.36,sq(.36)*.3,{text:'로고'}],qr:[.2,sq(.2),{text:'QR'}],ref:[.5,sq(.5)*.62,{}],rect:[.45,sq(.45)*.3,{fs:fsB}],ellipse:[.26,sq(.26),{}],line:[.6,sq(.6)*.04,{}],memo:[.34,sq(.34)*.42,{fs:.03*big+.01,text:''}]};
+  const [w,h,o]=D[type];const n=(s.els||[]).length%5;
+  const e=Object.assign({id:uid(),type,x:Math.max(0,(1-w)/2+n*.02),y:Math.max(0,Math.min(.9,(1-h)/2+n*.02)),w,h},o);
+  if(type==='title'||type==='text'){const d=delivOf(s.did);const keys=new Set((d&&d.fields||[]).map(f=>f.k));const used=new Set(s.els.map(x=>x.bind));const cand=type==='title'?['title','subject']:['sub','info','copy','body'];const k=cand.find(c=>keys.has(c)&&!used.has(c));if(k)e.bind=k}
+  lyPush();s.els.push(e);s.touched=true;LY.sel=e.id;
+  if(file)lySetFile(e,file);
+  lyRefresh();
+  if(type==='ref'&&!file)pickFiles(fs=>{lySetFile(e,fs[0]);lyRefresh()});
+  else if(['title','text','memo'].includes(type)&&!lyText(e,FORM.vals[s.did]||{}))setTimeout(()=>lyEditText(e.id),30);
+}
+function lySetFile(e,f){if(!f)return;LY.files[e.id]=f;e._url=isImg(f)?URL.createObjectURL(f):'';e.fileName=f.name;e._pending=true;delete e.file}
+function lyAttach(id){const e=lyEl(id);if(!e)return;pickFiles(fs=>{lyPush();lySetFile(e,fs[0]);lyRefresh()})}
+function lyDel(id){const s=lyCur();if(!s||!id)return;lyPush();s.els=s.els.filter(e=>e.id!==id);LY.sel=null;lyRefresh()}
+function lyDup(id){const s=lyCur();const e=lyEl(id);if(!e)return;lyPush();const c=JSON.parse(JSON.stringify(e));c.id=uid();c.x=Math.min(.95,c.x+.03);c.y=Math.min(.95,c.y+.02);if(LY.files[e.id])LY.files[c.id]=LY.files[e.id];delete c.bind;s.els.push(c);LY.sel=c.id;lyRefresh()}
+function lyOrder(id,front){const s=lyCur();const i=s.els.findIndex(e=>e.id===id);if(i<0)return;lyPush();const [e]=s.els.splice(i,1);front?s.els.push(e):s.els.unshift(e);lyRefresh()}
+function lySet(id,k,v,quiet){const e=lyEl(id);if(!e)return;if(!quiet)lyPush();if(v===''||v==null)delete e[k];else e[k]=v;const s=lyCur();if(s)s.touched=true;quiet?lyRefreshCanvas():lyRefresh()}
+function lySetText(id,v){const e=lyEl(id);const s=lyCur();if(!e||!s)return;if(e.bind){setV(s.did,e.bind,v);$$(`[data-d="${s.did}"][data-k="${e.bind}"]`).forEach(x=>{if(x!==document.activeElement&&'value' in x)x.value=v})}e.text=v;s.touched=true;lyRefreshCanvas()}
+function lyFs(id,mult){const e=lyEl(id);if(!e)return;lySet(id,'fs',Math.max(.008,Math.min(.6,(e.fs||.05)*mult)))}
+function lyUnbind(id){const e=lyEl(id);const s=lyCur();if(!e)return;lyPush();e.text=lyText(e,FORM.vals[s.did]||{});delete e.bind;lyRefresh()}
+function lySetBg(bg){const s=lyCur();if(!s)return;lyPush();s.bg=bg;s.touched=true;lyRefresh()}
+function lyEditText(id){
+  const node=$$(`.ly-sl.edit .ly-el[data-eid="${id}"]`).pop();if(!node)return;
+  const e=lyEl(id);if(!e||!['title','text','memo','rect','ellipse'].includes(e.type))return;
+  const tx=node.querySelector('.ly-tx,.ly-memo,.ly-shape');if(!tx)return;
+  const s=lyCur();tx.contentEditable='true';tx.innerText=lyText(e,FORM.vals[s.did]||{});tx.focus();
+  const rg=document.createRange();rg.selectNodeContents(tx);const sl=getSelection();sl.removeAllRanges();sl.addRange(rg);
+  lyPush();
+  tx.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();tx.blur()}ev.stopPropagation()});
+  tx.addEventListener('blur',()=>{tx.contentEditable='false';lySetText(id,tx.innerText.replace(/\n$/,''));lyRefresh();if(!LY.full&&route().parts[0]==='new')render()},{once:true});
+}
+
+/* ---------- 화면 갱신 ---------- */
+function lyRefreshCanvas(){
+  const s=lyCur();
+  $$('.ly-host').forEach(h=>{
+    const sl=h.dataset.host==='full'?s:lySlideById(h.dataset.sid)||s;if(!sl){h.innerHTML='';return}
+    const sz=slideSize(sl,FORM.vals,true);const pad=h.dataset.host==='full'?60:24;
+    const mw=Math.max(80,h.clientWidth-pad),mh=Math.max(80,(h.dataset.host==='full'?h.clientHeight:+h.dataset.maxh||520)-pad);
+    let W=Math.min(mw,mh*sz.w/sz.h);if(h.dataset.host==='full')W=W*LY.zoom;
+    h.innerHTML=lyRender(sl,Math.round(W),{edit:true,vals:FORM.vals,live:true,size:sz});
+  });
+  $$('.ly-mini').forEach(m=>{const sl=lySlideById(m.dataset.sid);if(sl)m.innerHTML=lyThumb(sl,+m.dataset.w||100,+m.dataset.h||100,FORM.vals,true)});
+  hydrate();lyFit();
+}
+function lyRefresh(){
+  if(!FORM)return;lyEnsureSlides();
+  $$('.ly-tools').forEach(t=>t.innerHTML=lyToolsHTML(t.dataset.mode));
+  $$('.ly-sum').forEach(t=>t.innerHTML=lySumHTML());
+  if(LY.full){const o=$('#lyfull');if(o){$('#lyfSlides').innerHTML=lySlidesHTML();$('#lyfProps').innerHTML=lyPropsHTML();$('#lyfTpls').innerHTML=lyTplStripHTML();$('#lyfTitle').innerHTML=lyFullTitle();const zl=$('#lyzl');if(zl)zl.textContent=Math.round(LY.zoom*100)+'%'}}
+  lyRefreshCanvas();
+}
+/* 요청 화면 인라인 미리보기 */
+function lyInlineHTML(){
+  const s=FORM.slides.find(x=>x.did===FORM.tab);if(!s)return '';
+  LY.sid=s.id;const sz=slideSize(s,FORM.vals,true);const tpls=lyTplsFor(s,FORM.vals);
+  return `<div class="ly-panel">
+   <div class="ly-ph-hd"><b>구성안 미리보기</b><span class="small muted">${esc(slideName(s))} · ${sz.w} × ${sz.h} ${sz.unit} · 실제 비율</span>
+    <select class="inp" style="margin-left:auto;width:auto;padding:5px 8px;font-size:12px" onchange="if(this.value!=='')lyApplyTpl(this.value)"><option value="">템플릿 고르기 ▾</option>${tpls.map((t,i)=>`<option value="${i}">${t.custom?'★ ':''}${esc(t.name)}</option>`).join('')}</select></div>
+   <div class="ly-tools" data-mode="inline">${lyToolsHTML('inline')}</div>
+   <div class="ly-host" data-host="inline" data-sid="${s.id}" data-maxh="560"></div>
+   <div class="ly-ph-ft"><span class="small muted">${(s.els||[]).length?`요소 ${s.els.length}개${s.els.filter(e=>e.type==='memo').length?` · 메모 ${s.els.filter(e=>e.type==='memo').length}개`:''}`:'구성안은 선택이에요 — 안 그려도 요청할 수 있어요'}</span>
+    <button class="btn sec sm" style="margin-left:auto" onclick="lyUndo()" title="되돌리기 (Ctrl+Z)">↶</button><button class="btn sec sm" onclick="lyRedo()" title="다시 실행 (Ctrl+Y)">↷</button><button class="btn pri sm" onclick="lyOpenFull()">⤢ 크게 편집 (PPT처럼)</button></div>
+  </div>`;
+}
+function lyToolsHTML(mode){
+  const s=lyCur();const e=s&&lyEl(LY.sel);
+  const addTypes=mode==='inline'?['text','title','image','logo','qr','ref','rect','memo']:[];
+  let h='';
+  if(mode==='inline')h+=`<div class="ly-add">${addTypes.map(t=>`<button onclick="lyAdd('${t}')">${LY_TYPES[t].ic} ${LY_TYPES[t].nm}</button>`).join('')}</div>`;
+  if(e&&mode==='inline'){
+    const vals=FORM.vals[s.did]||{};const txt=['title','text','rect','ellipse','memo'].includes(e.type);
+    h+=`<div class="ly-sel">
+      <span class="tag" style="background:#E8F6FD;color:#0084C2">${LY_TYPES[e.type].ic} ${LY_TYPES[e.type].nm}</span>
+      ${e.type!=='line'&&e.type!=='ref'?`<input class="inp" style="flex:1;min-width:120px;padding:5px 8px;font-size:12.5px" value="${esc(lyText(e,vals))}" placeholder="${txt?'글 내용':'이름 (예: 주관사 로고)'}" oninput="lySetText('${e.id}',this.value)">`:''}
+      ${txt?`<button onclick="lyFs('${e.id}',.88)" title="글자 작게">A−</button><button onclick="lyFs('${e.id}',1.14)" title="글자 크게">A+</button><button class="${e.bold?'on':''}" onclick="lySet('${e.id}','bold',${!e.bold})" title="굵게"><b>B</b></button>
+       <button onclick="lySet('${e.id}','align','${{left:'center',center:'right',right:'left'}[e.align||'left']}')" title="정렬">${{left:'⫷',center:'≡',right:'⫸'}[e.align||'left']}</button>
+       ${LY_TXT_COLORS.slice(1,6).map(c=>`<span class="ly-dot ${e.color===c?'on':''}" style="background:${c}" onclick="lySet('${e.id}','color','${c}')"></span>`).join('')}`:''}
+      ${['logo','image','ref'].includes(e.type)?`<button onclick="lyAttach('${e.id}')" title="파일 첨부">📎 ${e.fileName?'변경':'첨부'}</button>`:''}
+      <button class="${e.note?'on':''}" onclick="lyNote('${e.id}')" title="디자이너 메모">🗒</button>
+      <button onclick="lyDup('${e.id}')" title="복제 (Ctrl+D)">⧉</button><button onclick="lyDel('${e.id}')" title="삭제 (Delete)" style="color:#E5484D">🗑</button>
+    </div>${e.bind?`<div class="small" style="color:#009BDF;padding:2px 2px 0">🔗 기획안 ‘${esc(((delivOf(s.did)||{}).fields||[]).find(f=>f.k===e.bind)?.label||e.bind)}’ 칸과 연결돼 있어요 <button class="small muted" onclick="lyUnbind('${e.id}')">연결 끊기</button></div>`:''}`;
+  }else if(mode==='inline')h+=`<div class="small muted" style="padding:2px">요소를 누르면 여기서 글·크기·색을 바꿀 수 있어요 · 더블클릭하면 바로 글 수정 · 이미지는 Ctrl+V로 붙여넣기</div>`;
+  return h;
+}
+function lyNote(id){const e=lyEl(id);if(!e)return;modal('디자이너 메모',`<div class="small muted" style="margin-bottom:8px">${LY_TYPES[e.type].nm}에 대해 디자이너에게 전할 말</div><textarea class="inp" id="lynote" rows="4" placeholder="예) 흰색 로고 사용, 행사명보다 크게 보이지 않게">${esc(e.note||'')}</textarea>`,[['취소','sec'],['저장','pri',()=>{lySet(id,'note',$('#lynote').value.trim());closeModal()}]])}
+function lySumHTML(){
+  const ss=(FORM.slides||[]);if(!ss.length)return '<span class="muted">제작물을 고르면 생겨요</span>';
+  return `<div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">${ss.map((s,i)=>`<div style="text-align:center;cursor:pointer" onclick="${s.did?`FORM.tab='${s.did}';render()`:`lyOpenFull('${s.id}')`}"><div class="ly-mini" data-sid="${s.id}" data-w="70" data-h="64" style="${s.did===FORM.tab?'outline:2px solid #009BDF;outline-offset:2px;border-radius:3px':''}"></div><div class="small ${s.els.length?'':'muted'}" style="margin-top:3px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i+1} ${esc(slideName(s))}</div></div>`).join('')}</div>
+   <button class="small" style="color:#009BDF;font-weight:600;margin-top:8px" onclick="lyOpenFull()">⤢ 크게 편집</button>`;
+}
+/* PPT형 편집기 */
+function lyFullTitle(){const p=projOf(FORM);return `구성안 편집 — ${esc(p?p.name:'새 요청')} <span class="small muted" style="font-weight:500">${FORM.slides.length}장 · 작성 ${lyCount()}장</span>`}
+function lyOpenFull(sid){
+  if(!FORM)return;lyEnsureSlides();if(!FORM.slides.length)return toast('제작물을 먼저 골라 주세요','err');
+  if(sid)LY.sid=sid;LY.full=true;LY.zoom=1;
+  let o=$('#lyfull');if(!o){o=document.createElement('div');o.id='lyfull';document.body.appendChild(o)}
+  const tools=[['select','↖','선택'],['text','T','텍스트'],['title','H','제목'],'|',['image','▭','이미지 자리'],['logo','◎','로고 자리'],['qr','▦','QR 자리'],['ref','🖼','레퍼런스'],'|',['rect','◼','사각형'],['ellipse','●','원'],['line','╱','선'],['memo','🗒','메모']];
+  o.innerHTML=`<div class="lyf-top"><img src="${esc(CONFIG.LOGO_URL||'')}" style="height:18px" onerror="this.remove()"><span style="color:#D1D5DB">|</span><div class="b" style="font-size:16px" id="lyfTitle">${lyFullTitle()}</div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="zm"><button onclick="lyZoom(-1)">−</button><span id="lyzl">100%</span><button onclick="lyZoom(1)">＋</button><button onclick="lyZoom(0)" style="width:auto;padding:0 8px">맞춤</button></span>
+    <button class="btn sec sm" onclick="lyPrint(lyExport(true),'${esc((projOf(FORM)||{}).name||'구성안')}',FORM.vals)">📄 PDF로 저장</button><button class="btn sec sm" onclick="lyShow(lyExport(true),FORM.vals,FORM.slides.findIndex(s=>s.id===LY.sid))">▶ 슬라이드쇼</button><button class="btn pri" onclick="lyCloseFull()">완료하고 요청서로</button></div></div>
+   <div class="lyf-rib">${tools.map(t=>t==='|'?'<span class="sp"></span>':`<button onclick="${t[0]==='select'?'LY.sel=null;lyRefresh()':`lyAdd('${t[0]}')`}"><i>${t[1]}</i>${t[2]}</button>`).join('')}<span class="sp"></span>
+    <button onclick="LY.sel&&lyDup(LY.sel)"><i>⧉</i>복제</button><button onclick="LY.sel&&lyOrder(LY.sel,true)"><i>⬆</i>앞으로</button><button onclick="LY.sel&&lyOrder(LY.sel,false)"><i>⬇</i>뒤로</button><button onclick="lyUndo()"><i>↶</i>되돌리기</button><button onclick="lyRedo()"><i>↷</i>다시</button>
+    <span class="small muted" style="margin-left:auto">더블클릭 글 수정 · Delete 삭제 · Ctrl+D 복제 · 방향키 이동 · Ctrl+V 이미지 붙여넣기</span></div>
+   <div class="lyf-body"><div class="lyf-slides" id="lyfSlides"></div>
+    <div class="lyf-center"><div class="ly-host lyf-stage" data-host="full" id="lyfStage"></div><div class="lyf-tpls" id="lyfTpls"></div></div>
+    <div class="lyf-props" id="lyfProps"></div></div>`;
+  lyRefresh();
+}
+function lyCloseFull(){LY.full=false;const o=$('#lyfull');if(o)o.remove();const s=lyCur();if(s&&s.did)FORM.tab=s.did;render()}
+function lyZoom(d){LY.zoom=d===0?1:Math.min(3,Math.max(.3,LY.zoom*(d>0?1.2:1/1.2)));lyRefresh()}
+function lySlidesHTML(){
+  return `<div class="small muted b" style="padding:0 4px 6px">슬라이드 (제작물)</div>${FORM.slides.map((s,i)=>{const sz=slideSize(s,FORM.vals,true);return `<div class="lyf-sl ${s.id===LY.sid?'on':''}" onclick="lyGoSlide('${s.id}')"><span>${i+1}</span><div style="min-width:0;flex:1"><div class="ly-mini" data-sid="${s.id}" data-w="118" data-h="110"></div><div class="lyf-sn">${esc(slideName(s))}${s.did?` · ${sz.w}×${sz.h}`:''}</div></div>${s.did?'':`<button class="muted" onclick="event.stopPropagation();lyDelSlide('${s.id}')" title="삭제">✕</button>`}</div>`}).join('')}
+   <button class="lyf-add" onclick="lyAddSlide()">＋ 슬라이드 추가<br><span>(참고 페이지 · 무드보드)</span></button>`;
+}
+function lyTplStripHTML(){
+  const s=lyCur();if(!s)return '';const tpls=lyTplsFor(s,FORM.vals);const d=delivOf(s.did);
+  return `<div style="width:120px;flex:none"><div class="b" style="font-size:13px">${esc(d?d.name:'슬라이드')} 템플릿</div><div class="small muted" style="margin-top:3px;line-height:1.4">누르면 이 슬라이드에 배치돼요</div>${isAdmin()&&s.did?`<button class="small" style="color:#009BDF;font-weight:600;margin-top:6px" onclick="lySaveTpl()">＋ 지금 구성을 템플릿으로</button>`:''}</div>
+   ${tpls.map((t,i)=>`<div class="lyf-tpl" onclick="lyApplyTpl(${i})" title="${esc(t.name)}">${lyThumb({id:'tp'+i,did:s.did,bg:t.bg,els:t.els},70,78,FORM.vals,true)}<div class="small" style="margin-top:3px;white-space:nowrap">${t.custom?'★ ':''}${esc(t.name)}${t.custom&&isAdmin()?` <button class="muted" onclick="event.stopPropagation();lyDelTpl('${s.did}','${t.id}')">✕</button>`:''}</div></div>`).join('')}
+   <div class="lyf-tpl" onclick="if(!lyCur().els.length||confirm('모든 요소를 지울까요?')){lyPush();lyCur().els=[];LY.sel=null;lyRefresh()}"><div style="width:40px;height:78px;border:1.5px dashed #D1D5DB;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#9CA3AF">∅</div><div class="small muted" style="margin-top:3px">빈 화면</div></div>`;
+}
+function lyPropsHTML(){
+  const s=lyCur();if(!s)return '';const e=lyEl(LY.sel);const sz=slideSize(s,FORM.vals,true);const vals=FORM.vals[s.did]||{};
+  if(!e){
+    return `<div class="b" style="font-size:14px">슬라이드</div><div class="small muted" style="margin:2px 0 14px">${esc(slideName(s))}</div>
+     ${s.did?'':`<div class="lyp"><div class="fl">이름</div><input class="inp" value="${esc(s.title||'')}" oninput="lyCur().title=this.value;$('#lyfSlides').innerHTML=lySlidesHTML();lyRefreshCanvas()"></div>`}
+     <div class="lyp"><div class="fl">크기</div><div class="small">${sz.w} × ${sz.h} ${sz.unit}${s.did?' <span class="muted">(기획안 사이즈 칸 기준)</span>':''}</div></div>
+     <div class="lyp"><div class="fl">배경</div><div style="display:flex;gap:6px;flex-wrap:wrap">${LY_BGS.map(([k,c,n])=>`<span class="ly-sw ${s.bg===k?'on':''}" title="${n}" style="background:${c}" onclick="lySetBg('${k}')"></span>`).join('')}<label class="ly-sw" title="직접 고르기" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative"><input type="color" style="opacity:0;width:100%;height:100%;position:absolute;inset:0" onchange="lySetBg(this.value)"></label></div></div>
+     <div class="lyp"><div class="fl">요소</div><div class="small">${s.els.length}개${s.els.length?` · ${[...new Set(s.els.map(x=>LY_TYPES[x.type].nm))].join(', ')}`:''}</div></div>
+     <div style="border-top:1px solid #EEF0F2;padding-top:12px;font-size:12px;color:#6B7280;line-height:1.6">요소를 누르면 여기서 자세히 바꿀 수 있어요.<br>제목·텍스트를 추가하면 기획안 문구 칸과 자동으로 연결돼요.</div>`;
+  }
+  const txt=['title','text','rect','ellipse','memo'].includes(e.type);
+  const U=v=>Math.round(v);const unit=sz.unit;
+  return `<div class="b" style="font-size:14px">선택한 요소</div><div class="small muted" style="margin:2px 0 14px">${LY_TYPES[e.type].ic} ${LY_TYPES[e.type].nm}</div>
+   ${e.type!=='line'?`<div class="lyp"><div class="fl">${txt?'글 내용':'이름 (디자이너에게 보이는 설명)'}</div><textarea class="inp" rows="${txt?3:2}" oninput="lySetText('${e.id}',this.value)">${esc(lyText(e,vals))}</textarea>${e.bind?`<div class="small" style="color:#009BDF;margin-top:4px">🔗 기획안 칸과 연결됨 · <button class="small muted" onclick="lyUnbind('${e.id}')">연결 끊기</button></div>`:''}</div>`:''}
+   ${txt?`<div class="lyp"><div class="fl">글자</div><div style="display:flex;gap:6px;align-items:center"><button class="btn sec sm" onclick="lyFs('${e.id}',.88)">A−</button><span class="small" style="min-width:34px;text-align:center">${Math.round((e.fs||.05)*1000)}</span><button class="btn sec sm" onclick="lyFs('${e.id}',1.14)">A+</button><button class="btn sm ${e.bold?'pri':'sec'}" onclick="lySet('${e.id}','bold',${!e.bold})"><b>B</b></button></div></div>
+    <div class="lyp"><div class="fl">정렬</div><div class="seg2">${[['left','좌'],['center','가운데'],['right','우']].map(([k,n])=>`<button class="${(e.align||'left')===k?'on':''}" onclick="lySet('${e.id}','align','${k}')">${n}</button>`).join('')}</div></div>
+    <div class="lyp"><div class="fl">글자색</div><div style="display:flex;gap:6px">${LY_TXT_COLORS.map(c=>`<span class="ly-sw ${ (e.color||'')===c?'on':''}" title="${c||'자동'}" style="background:${c||'linear-gradient(135deg,#fff 50%,#111 50%)'}" onclick="lySet('${e.id}','color','${c}')"></span>`).join('')}</div></div>`:''}
+   ${['rect','ellipse','line'].includes(e.type)?`<div class="lyp"><div class="fl">채우기</div><div style="display:flex;gap:6px;flex-wrap:wrap">${LY_FILLS.map(c=>`<span class="ly-sw ${(e.fill||'')===c?'on':''}" title="${c||'자동'}" style="background:${c||'repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)'}" onclick="lySet('${e.id}','fill','${c}')"></span>`).join('')}</div></div>`:''}
+   ${['logo','image','ref'].includes(e.type)?`<div class="lyp"><div class="fl">${e.type==='logo'?'로고 파일 첨부':'이미지 첨부'}</div><div style="display:flex;gap:6px;align-items:center"><span class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.fileName?'📎 '+esc(e.fileName):'<span class="muted">없음</span>'}</span><button class="btn sec sm" onclick="lyAttach('${e.id}')">${e.fileName?'변경':'첨부'}</button>${e.fileName?`<button class="btn sec sm" onclick="lyPush();const x=lyEl('${e.id}');delete x.file;delete x.fileName;delete x._url;delete x._pending;lyRefresh()">✕</button>`:''}</div></div>`:''}
+   ${e.type==='qr'?`<div class="lyp"><div class="fl">연결 링크</div><input class="inp" value="${esc(e.link||'')}" placeholder="https://" onchange="lySet('${e.id}','link',this.value.trim())"></div>`:''}
+   <div class="lyp"><div class="fl">위치 · 크기 (${unit})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${[['x','X',sz.w],['y','Y',sz.h],['w','W',sz.w],['h','H',sz.h]].map(([k,n,m])=>`<label class="lynum"><span>${n}</span><input type="number" value="${U(e[k]*m)}" onchange="lySet('${e.id}','${k}',Math.max(0,+this.value)/${m})"></label>`).join('')}</div></div>
+   ${e.type!=='memo'?`<div class="lyp"><div class="fl">디자이너 메모</div><textarea class="inp" rows="3" placeholder="예) 흰색 로고 사용, 행사명보다 크게 보이지 않게" onchange="lySet('${e.id}','note',this.value.trim())">${esc(e.note||'')}</textarea></div>`:''}
+   <div style="display:flex;gap:6px;margin-top:4px"><button class="btn sec sm" onclick="lyDup('${e.id}')">⧉ 복제</button><button class="btn sec sm" onclick="lyOrder('${e.id}',true)">⬆ 앞</button><button class="btn sec sm" onclick="lyOrder('${e.id}',false)">⬇ 뒤</button><button class="btn danger sm" style="margin-left:auto" onclick="lyDel('${e.id}')">삭제</button></div>`;
+}
+
+/* ---------- 마우스 · 키보드 ---------- */
+document.addEventListener('pointerdown',ev=>{
+  const sl=ev.target.closest&&ev.target.closest('.ly-sl.edit');if(!sl||!FORM)return;
+  if(ev.target.closest('[contenteditable=true]'))return;
+  if(sl.dataset.sid!==LY.sid){LY.sid=sl.dataset.sid}
+  const s=lyCur();if(!s)return;
+  const hEl=ev.target.closest('.ly-h');const node=ev.target.closest('.ly-el');
+  if(!node){if(LY.sel){LY.sel=null;lyRefresh()}return}
+  const e=s.els.find(x=>x.id===node.dataset.eid);if(!e)return;
+  ev.preventDefault();
+  const b=sl.getBoundingClientRect();const P=q=>[(q.clientX-b.left)/b.width,(q.clientY-b.top)/b.height];
+  const [px,py]=P(ev);const o={x:e.x,y:e.y,w:e.w,h:e.h};const mode=hEl?hEl.dataset.h:'move';
+  const before=JSON.stringify(FORM.slides);let moved=false;
+  if(LY.sel!==e.id){LY.sel=e.id;lyRefresh()}
+  const nodes=()=>$$(`.ly-sl[data-sid="${s.id}"].edit .ly-el[data-eid="${e.id}"]`);
+  const mv=q=>{const [x,y]=P(q);let dx=x-px,dy=y-py;if(!moved&&Math.abs(dx*b.width)+Math.abs(dy*b.height)<3)return;
+    if(!moved){LY.undo.push(before);LY.redo=[];moved=true}
+    if(mode==='move'){e.x=Math.min(.98,Math.max(-o.w+.02,o.x+dx));e.y=Math.min(.98,Math.max(-o.h+.02,o.y+dy))}
+    else{let x0=o.x,y0=o.y,x1=o.x+o.w,y1=o.y+o.h;if(mode.includes('w'))x0+=dx;if(mode.includes('e'))x1+=dx;if(mode.includes('n'))y0+=dy;if(mode.includes('s'))y1+=dy;
+      if(q.shiftKey){const ar=o.h/o.w;const nw=Math.abs(x1-x0);if(mode.includes('n'))y0=y1-nw*ar;else y1=y0+nw*ar}
+      e.x=Math.min(x0,x1);e.y=Math.min(y0,y1);e.w=Math.max(.01,Math.abs(x1-x0));e.h=Math.max(.005,Math.abs(y1-y0))}
+    nodes().forEach(n=>{n.style.left=e.x*100+'%';n.style.top=e.y*100+'%';n.style.width=e.w*100+'%';n.style.height=e.h*100+'%'})};
+  const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);if(moved){s.touched=true;lyRefresh()}};
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+});
+document.addEventListener('dblclick',ev=>{const node=ev.target.closest&&ev.target.closest('.ly-sl.edit .ly-el');if(!node||!FORM)return;const e=lyEl(node.dataset.eid);if(!e)return;
+  if(['title','text','memo','rect','ellipse'].includes(e.type))lyEditText(e.id);else if(['logo','image','ref'].includes(e.type))lyAttach(e.id)});
+document.addEventListener('keydown',ev=>{
+  if(!FORM||route().parts[0]!=='new'||$('#ov')||MK)return;
+  const ae=document.activeElement;const typing=ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
+  if(ev.key==='Escape'&&!typing){if(LY.sel){LY.sel=null;lyRefresh()}else if(LY.full)lyCloseFull();return}
+  if(typing)return;
+  const k=ev.key.toLowerCase();const c=ev.ctrlKey||ev.metaKey;
+  if(c&&k==='z'&&(LY.full||LY.sel||LY.undo.length)){ev.preventDefault();ev.shiftKey?lyRedo():lyUndo();return}
+  if(c&&k==='y'){ev.preventDefault();lyRedo();return}
+  if(!LY.sel)return;
+  if(c&&k==='d'){ev.preventDefault();lyDup(LY.sel);return}
+  if(ev.key==='Delete'||ev.key==='Backspace'){ev.preventDefault();lyDel(LY.sel);return}
+  if(ev.key==='Enter'){ev.preventDefault();lyEditText(LY.sel);return}
+  const ar={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+  if(ar){ev.preventDefault();const e=lyEl(LY.sel);if(!e)return;const st=ev.shiftKey?.02:.004;if(!LY._nudge){lyPush();LY._nudge=true;setTimeout(()=>LY._nudge=false,600)}e.x+=ar[0]*st;e.y+=ar[1]*st;lyRefreshCanvas()}
+});
+document.addEventListener('paste',ev=>{
+  if(!FORM||route().parts[0]!=='new'||$('#ov'))return;
+  const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA/.test(ae.tagName)||ae.isContentEditable))return;
+  const f=[...(ev.clipboardData&&ev.clipboardData.files||[])].find(x=>/^image\//.test(x.type));
+  if(f&&lyCur()){ev.preventDefault();lyAdd('ref',new File([f],f.name&&f.name!=='image.png'?f.name:`붙여넣은_이미지_${Date.now()}.png`,{type:f.type}));toast('레퍼런스 이미지를 붙였어요')}
+});
+window.addEventListener('resize',()=>{if(FORM&&route().parts[0]==='new')lyRefreshCanvas()});
+
+/* ---------- 저장 ---------- */
+function lyExport(keepTemp){
+  return (FORM.slides||[]).filter(s=>s.els&&s.els.length).map(s=>{const sz=slideSize(s,FORM.vals,true);const c=JSON.parse(JSON.stringify(s));Object.assign(c,{w:sz.w,h:sz.h,unit:sz.unit});delete c.touched;
+    if(!keepTemp)c.els.forEach(e=>{delete e._url});return c});
+}
+async function lyUploadPending(saved){
+  const pend=[];(saved.slides||[]).forEach(s=>(s.els||[]).forEach(e=>{if(e._pending&&LY.files[e.id])pend.push(e)}));
+  for(let i=0;i<pend.length;i++){const e=pend[i];busyMsg(`구성안 파일 업로드 ${i+1}/${pend.length} — ${e.fileName}`);
+    e.file=await API.upload(LY.files[e.id],saved,'구성안');delete e._pending;delete e._url}
+  (saved.slides||[]).forEach(s=>(s.els||[]).forEach(e=>{delete e._pending;delete e._url}));
+  return pend.length;
+}
+
+/* ---------- 보기 전용 (상세 화면) ---------- */
+function lyViewBox(s,vals,maxW,maxH,hl){const sz=slideSize(s,vals);const W=Math.round(Math.min(maxW,maxH*sz.w/sz.h));return lyRender(s,W,{vals,size:sz,hl})}
+function layoutCardHTML(r){
+  const ss=(r.slides||[]).filter(s=>s.els&&s.els.length);if(!ss.length)return '';
+  const cur=ss[Math.min(DS.ls||0,ss.length-1)];const vals=(r.vals||{})[cur.did]||{};
+  const items=(cur.els||[]).filter(e=>e.type!=='line'&&!(['rect','ellipse'].includes(e.type)&&!e.text&&!e.note));
+  return `<div class="card" style="padding:16px 18px">
+   <div class="h2" style="margin-bottom:10px">구성안 <span class="small muted" style="font-weight:500">${ss.length}장 · ${esc(mname(r.requesterId))}</span>
+    <span style="margin-left:auto;display:flex;gap:4px"><button class="btn sec sm" onclick="lyShow(byId('requests','${r.id}').slides.filter(s=>s.els&&s.els.length),byId('requests','${r.id}').vals,DS.ls||0)">▶</button><button class="btn sec sm" onclick="lyPrint(byId('requests','${r.id}').slides.filter(s=>s.els&&s.els.length),'${esc(reqTitle(r))}',byId('requests','${r.id}').vals)">📄 PDF</button></span></div>
+   <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">${ss.map((s,i)=>`<div style="cursor:pointer;text-align:center" onclick="DS.ls=${i};if(DS.lm==='design')DS.lm='layout';render()"><div style="${i===(DS.ls||0)?'outline:2px solid #009BDF;outline-offset:2px;border-radius:3px':''}">${lyThumb(s,96,80,r.vals)}</div><div class="small ${i===(DS.ls||0)?'':'muted'}" style="margin-top:3px">${i+1} ${esc(slideName(s))}</div></div>`).join('')}</div>
+   <div class="fl" style="margin-top:14px">${esc(slideName(cur))} 구성 요소 ${items.length}개</div>
+   <div style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto">${items.map(e=>`<div class="lyitem ${e.type==='memo'?'memo':''}" onmouseenter="DS.lhl='${e.id}';lyHL()" onmouseleave="DS.lhl=null;lyHL()"><span>${LY_TYPES[e.type].ic}</span><div style="flex:1;min-width:0"><b>${esc(lyText(e,vals)||LY_TYPES[e.type].nm)}</b>${e.bind?` <span class="small muted">· 기획안 문구</span>`:''}${['title','text'].includes(e.type)?` <span class="small muted">· ${Math.round((e.fs||.05)*1000)}${e.bold||e.type==='title'?' 굵게':''}</span>`:''}
+     ${e.note?`<div class="small" style="color:#92400E;margin-top:2px">🗒 ${esc(e.note)}</div>`:''}${e.link?`<div class="small muted">🔗 ${esc(e.link)}</div>`:''}${e.file?`<div class="small"><a style="color:#009BDF;cursor:pointer" onclick="lyDlFile('${r.id}','${cur.id}','${e.id}')">📎 ${esc(e.file.name||e.fileName)} ⬇</a></div>`:e.fileName?`<div class="small muted">📎 ${esc(e.fileName)}</div>`:''}</div></div>`).join('')||'<div class="small muted">요소 없음</div>'}</div>
+  </div>`;
+}
+function lyHL(){$$('.ly-sl:not(.edit) .ly-el').forEach(n=>n.classList.toggle('hl',n.dataset.eid===DS.lhl))}
+async function lyDlFile(rid,sid,eid){const r=byId('requests',rid);const s=(r.slides||[]).find(x=>x.id===sid);const e=s&&s.els.find(x=>x.id===eid);if(!e||!e.file)return;const f=e.file;
+  if(f.local){const u=await blobUrl(f.id);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}else window.open(driveUrls(f).view,'_blank')}
+
+/* ---------- 슬라이드쇼 ---------- */
+let SHOW=null;
+function lyShow(slides,vals,start){
+  slides=(slides||[]).filter(s=>s.els&&s.els.length);if(!slides.length)return toast('그린 구성안이 없어요','err');
+  SHOW={slides,vals,i:Math.max(0,Math.min(slides.length-1,start||0))};
+  let o=$('#lyshow');if(!o){o=document.createElement('div');o.id='lyshow';document.body.appendChild(o)}
+  o.onclick=ev=>{if(ev.target.closest('button'))return;lyShowGo(1)};lyShowDraw();
+}
+function lyShowDraw(){const o=$('#lyshow');if(!o||!SHOW)return;const s=SHOW.slides[SHOW.i];
+  o.innerHTML=`<div class="lys-stage">${lyViewBox(s,SHOW.vals,innerWidth-120,innerHeight-110)}</div><div class="lys-bar"><button onclick="lyShowGo(-1)">‹</button><span>${SHOW.i+1} / ${SHOW.slides.length} · ${esc(slideName(s))}</span><button onclick="lyShowGo(1)">›</button><button onclick="lyShowClose()" style="margin-left:14px">닫기 (Esc)</button></div>`;hydrate();lyFit(o)}
+function lyShowGo(d){if(!SHOW)return;const n=SHOW.i+d;if(n<0||n>=SHOW.slides.length){if(n>=SHOW.slides.length)lyShowClose();return}SHOW.i=n;lyShowDraw()}
+function lyShowClose(){SHOW=null;const o=$('#lyshow');if(o)o.remove()}
+document.addEventListener('keydown',ev=>{if(!SHOW)return;if(ev.key==='Escape'){ev.stopPropagation();lyShowClose()}else if(['ArrowRight',' ','PageDown','Enter'].includes(ev.key)){ev.preventDefault();lyShowGo(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(ev.key)){ev.preventDefault();lyShowGo(-1)}},true);
+window.addEventListener('resize',()=>{if(SHOW)lyShowDraw()});
+
+/* ---------- PDF (인쇄) ---------- */
+async function lyPrint(slides,title,vals){
+  slides=(slides||[]).filter(s=>s.els&&s.els.length);if(!slides.length)return toast('그린 구성안이 없어요','err');
+  let body='';
+  for(const [i,s] of slides.entries()){
+    const sz=slideSize(s,vals,!s.w);const v=(vals||{})[s.did]||{};
+    const notes=(s.els||[]).filter(e=>e.note||e.type==='memo'||e.link||e.fileName||(e.file&&e.file.name));
+    const maxW=notes.length?640:960,maxH=560;
+    let html=lyRender(s,Math.round(Math.min(maxW,maxH*sz.w/sz.h)),{vals,size:sz});
+    body+=`<section class="pg"><div class="cap"><b>${esc(title)}</b> · ${i+1}/${slides.length} ${esc(slideName(s))} <span>${sz.w} × ${sz.h} ${sz.unit}</span></div><div class="row"><div class="stage">${html}</div>${notes.length?`<div class="notes"><div class="nt">메모 · 요청 사항</div>${notes.map(e=>`<div class="n"><b>${LY_TYPES[e.type].ic} ${esc(lyText(e,v)||LY_TYPES[e.type].nm)}</b>${e.note?`<div>🗒 ${esc(e.note)}</div>`:''}${e.link?`<div>🔗 ${esc(e.link)}</div>`:''}${e.fileName||(e.file&&e.file.name)?`<div>📎 ${esc(e.fileName||e.file.name)}</div>`:''}</div>`).join('')}</div>`:''}</div></section>`;
+  }
+  for(const m of body.matchAll(/data-lf="([^"]+)"/g)){const u=await blobUrl(m[1]);if(u)body=body.split(`data-lf="${m[1]}"`).join(`src="${u}"`)}
+  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)} 구성안</title><style>${css}
+   @page{size:A4 landscape;margin:10mm}body{background:#fff;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   .pg{page-break-after:always;padding:6px 4px;height:186mm;display:flex;flex-direction:column}.pg:last-child{page-break-after:auto}
+   .cap{font-size:13px;color:#374151;margin-bottom:10px}.cap span{color:#9CA3AF;margin-left:6px}
+   .row{flex:1;display:flex;gap:18px;align-items:center;justify-content:center}.stage{display:flex;align-items:center;justify-content:center}
+   .ly-sl{box-shadow:0 0 0 1px #E5E7EB}.notes{width:270px;font-size:12px;line-height:1.5;color:#111827;align-self:stretch;overflow:hidden}.nt{font-weight:800;margin-bottom:8px}.n{border:1px solid #E5E7EB;border-radius:8px;padding:7px 9px;margin-bottom:6px}.n div{color:#6B7280}
+  </style></head><body>${body}<script>(${lyFit.toString()})(document)<\/script></body></html>`;
+  const ifr=document.createElement('iframe');ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(ifr);
+  const d=ifr.contentDocument;d.open();d.write(doc);d.close();
+  toast('인쇄 창에서 ‘PDF로 저장’을 골라 주세요');
+  setTimeout(()=>{try{ifr.contentWindow.focus();ifr.contentWindow.print()}catch(e){toast('이 화면에서는 인쇄 창을 열 수 없어요. 크롬에서 열어 주세요','err')}setTimeout(()=>ifr.remove(),60000)},900);
 }
 
 /* ---------- 파일 선택 ---------- */
@@ -895,7 +1377,7 @@ function kcard(r){
   return `<div class="kcard" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${r.id}')" onclick="go('#/r/${r.id}')" style="${r.prio==='urgent'&&r.status==='requested'?'border-left:3px solid #E5484D':''}${r.status==='revision'?';border-color:#F8CFAE':''}">
    ${showThumb?fileThumb(reqCover(r),'',r.status==='revision'?`v${v.v} → v${v.v+1}`:'v'+v.v).replace('class="th ','style="height:'+(r.status==='done'?70:96)+'px;margin-bottom:10px" class="th '):''}
    <div class="pj">${esc(p?p.name:'')} · ${esc(r.no)}</div><div class="tt">${esc(itemsNames(r))}</div>
-   ${r.status==='requested'?`<div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap">${prioTag(r.prio)}<span class="tag">${esc(r.common&&r.common.variants||1)}안</span></div>`:''}
+   ${r.status==='requested'?`<div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap">${prioTag(r.prio)}<span class="tag">${esc(r.common&&r.common.variants||1)}안</span>${lyHasLayout(r)?`<span class="tag" style="background:#E8F6FD;color:#0084C2">구성안 ${(r.slides||[]).filter(s=>s.els&&s.els.length).length}장</span>`:''}</div>`:''}
    ${lastRev?(()=>{const ms=revMarks(r,lastRev.id);const dn=ms.filter(m=>m.done).length;return `<div style="font-size:12px;background:#FFF7F0;border-radius:7px;padding:8px;color:#9A4A0B;line-height:1.5;margin-bottom:8px">${ms.length?`<b>✏ 수정 표시 ${ms.length}건 · ${dn}/${ms.length} 반영</b><br>`:''}“${esc(lastRev.text.slice(0,60))}${lastRev.text.length>60?'…':''}” — ${esc(mname(lastRev.by))}</div>`})():''}
    <div style="display:flex;align-items:center;gap:8px">${r.designerId?avatar(r.designerId,24):`<span class="small muted">요청 ${esc(mname(r.requesterId))}</span>`}
     ${r.status==='delivered'&&v?`<span class="small muted">${ago(v.at)} 업로드</span>`:''}
@@ -923,7 +1405,7 @@ function curFile(r){const ver=(r.versions||[]).find(x=>x.v===DS.v)||lastVer(r);i
 function pgDetail(id){
   const r=byId('requests',id);
   if(!r){shell('요청을 찾을 수 없어요','',`<div class="card empty">삭제되었거나 아직 불러오지 못한 요청이에요. <a href="#/" style="color:var(--blue)">대시보드로</a></div>`);return}
-  if(DS.id!==id) DS={id,v:null,variant:null,idx:0,compare:false,showAll:false,draft:'',marks:true,hl:null};
+  if(DS.id!==id) DS={id,v:null,variant:null,idx:0,compare:false,showAll:false,draft:'',marks:true,hl:null,lm:null,ls:0,lhl:null};
   if(MK&&MK.rid!==id){MK=null;mkCloseFull(true)}
   const editing=!!MK;
   const vers=r.versions||[];
@@ -963,6 +1445,9 @@ function pgDetail(id){
   const prevFile=prevVer?((prevVer.files||[]).find(f=>(f.variant||'-')===DS.variant)||(prevVer.files||[])[0]):null;
   const verMarks=ver?(r.marks||[]).filter(m=>(ver.files||[]).some(f=>f.id===m.fileId)).length:0;
   const markCnt=f=>(r.marks||[]).filter(m=>m.fileId===f.id).length;
+  const lyss=(r.slides||[]).filter(s=>s.els&&s.els.length);const lyOn=lyss.length>0&&!editing;
+  if(DS.lm==null)DS.lm=vers.length?'design':'layout';if(!vers.length)DS.lm='layout';if((DS.ls||0)>=lyss.length)DS.ls=0;
+  const lsl=lyOn?lyss[DS.ls||0]:null;
   const viewer=ver?`
    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
     ${(editing?[ver]:vers).map(x=>`<button class="tag" style="padding:6px 12px;${x.v===DS.v?'background:#111;color:#fff':'background:#fff;border:1px solid #E5E7EB'}" onclick="DS.v=${x.v};DS.variant=null;DS.compare=false;DS.hl=null;render()">v${x.v} · ${fmtDT(x.at)}${r.final&&r.final.v===x.v?' ★':''}${x.fixes&&x.fixes.total?` · 수정 ${x.fixes.done}/${x.fixes.total} 반영`:''}</button>`).join('')}
@@ -972,7 +1457,7 @@ function pgDetail(id){
    <div class="viewer">
     ${editing?`<div style="display:flex;justify-content:center;margin-bottom:12px">${markable(cur)?mkToolbarHTML(false):'<div class="small" style="color:#FBBF24;padding:8px">이 파일은 이미지가 아니라 위에 표시할 수 없어요. 오른쪽 전체 코멘트에 적어 주세요.</div>'}</div>`:''}
     <div class="stage" id="stage">
-     ${!editing&&DS.compare&&prevFile?`<div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#9CA3AF;margin-bottom:6px">v${prevVer.v} (이전)</div>${mainView(prevFile,r,false)}</div><div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#fff;margin-bottom:6px">v${ver.v} (현재)</div>${mainView(cur,r,false)}</div>`:mainView(cur,r,editing)}
+     ${lyOn&&DS.lm==='compare'&&cur?`<div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#9CA3AF;margin-bottom:8px">구성안 (기획 · ${esc(mname(r.requesterId))})</div><div style="display:flex;justify-content:center">${lyViewBox(lsl,r.vals,Math.max(220,(lyAvail()-90)/2),520,DS.lhl)}</div></div><div style="color:#6B7280;font-size:22px;flex:none">⇄</div><div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#fff;margin-bottom:8px">시안 v${ver.v}${cur.variant&&cur.variant!=='-'?' '+vlabel(cur.variant):''} (디자인 · ${esc(mname(ver.by))})</div>${mainView(cur,r,false)}</div>`:!editing&&DS.compare&&prevFile?`<div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#9CA3AF;margin-bottom:6px">v${prevVer.v} (이전)</div>${mainView(prevFile,r,false)}</div><div style="flex:1;text-align:center;min-width:0"><div class="small" style="color:#fff;margin-bottom:6px">v${ver.v} (현재)</div>${mainView(cur,r,false)}</div>`:mainView(cur,r,editing)}
     </div>
     <div class="strip">
      ${files.map((f,i)=>{const n=editing?MK.items.filter(x=>x.fileId===f.id).length:markCnt(f);return `<div onclick="DS.idx=${i};${editing?'MK.sel=null;':''}render();if(MK&&MK.full)renderFull()" title="${esc(f.name)}" style="position:relative">${fileThumb(f,i===DS.idx?'on':'')}${n?`<span class="nb sm" style="position:absolute;right:-4px;top:-4px;background:#EA6A0C">${n}</span>`:''}</div>`}).join('')}
@@ -1019,8 +1504,9 @@ function pgDetail(id){
      :`<div class="kv" style="margin-top:6px"><span class="k">요청 내용</span><span class="v" style="display:-webkit-box;-webkit-line-clamp:${ckl?2:3};-webkit-box-orient:vertical;overflow:hidden">${esc(r.common&&r.common.detail||'')}</span></div>`}
      <button class="small" style="color:var(--blue);font-weight:600;margin-top:8px" onclick="DS.showAll=!DS.showAll;render()">${DS.showAll?'접기 ‹':`기획안 전체 보기 ›${(r.refs||[]).length?` (첨부 ${(r.refs||[]).length})`:''}`}</button>
     </div>
+    ${lyOn?layoutCardHTML(r):''}
     ${ckl}
-    <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;height:${DS.showAll||ckl?'460px':'calc(100vh - 470px)'};min-height:380px">
+    <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;height:${DS.showAll||ckl||lyOn?'460px':'calc(100vh - 470px)'};min-height:380px">
      <div class="h2" style="margin-bottom:12px">피드백 · 히스토리</div>
      <div class="tl" id="tl">${tl.length?tl.map(x=>{
        if(x.kind==='h') return `<div class="sys">— ${esc(x.text)} · ${esc(mname(x.by))} · ${fmtDT(x.at)} —</div>`;
@@ -1034,12 +1520,22 @@ function pgDetail(id){
   }
   shell('','',`
   <div style="display:grid;grid-template-columns:1fr 370px;gap:20px;align-items:start">
-   <div style="display:flex;flex-direction:column;gap:14px;min-width:0">${viewer}</div>
+   <div style="display:flex;flex-direction:column;gap:14px;min-width:0">${lyOn?lyDetailBar(r,lyss,!!ver)+(DS.lm==='layout'?lyDetailBig(r,lsl,ver,isD):viewer):viewer}</div>
    <div style="display:flex;flex-direction:column;gap:14px;${DS.showAll?'':'position:sticky;top:0'}">${right}</div>
   </div>`,{topLeft:`<a class="crumb" href="${VIEW==='planner'?'#/my':'#/board'}">${VIEW==='planner'?'내 요청':'작업 보드'} ›</a><h1>${esc(reqTitle(r))}</h1>${stChip(r)}<span class="crumb">${esc(r.no)}</span>`,topRight:`<div style="margin-left:auto;display:flex;gap:8px">${acts}</div>`,noSearch:true});
   const t=$('#tl');if(t)t.scrollTop=t.scrollHeight;
   bindDrop($('#vdrop'),fs=>act.upload(r.id,fs));
   mkLayers();
+  if(lyOn)lyFit();
+}
+function lyDetailBar(r,lyss,hasVer){
+  return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="seg2" style="width:320px;background:#E9EBEF">${[['layout','구성안만'],['compare','구성안 ↔ 시안'],['design','시안만']].map(([k,n])=>`<button class="${DS.lm===k?'on':''}" ${!hasVer&&k!=='layout'?'disabled title="아직 시안이 없어요"':''} onclick="DS.lm='${k}';render()">${n}</button>`).join('')}</div>
+   ${DS.lm!=='design'?`<span style="display:flex;gap:4px;margin-left:6px;flex-wrap:wrap">${lyss.map((s,i)=>`<button class="tag" style="padding:6px 10px;${i===(DS.ls||0)?'background:#111;color:#fff':'background:#fff;border:1px solid #E5E7EB'}" onclick="DS.ls=${i};render()">${i+1} ${esc(slideName(s))}</button>`).join('')}</span>`:''}</div>`;
+}
+function lyDetailBig(r,s,ver,isD){
+  const sz=slideSize(s,r.vals);
+  return `<div class="viewer"><div class="stage" style="flex-direction:column;gap:10px">${lyViewBox(s,r.vals,lyAvail(),ver?560:500,DS.lhl)}<div class="small" style="color:#9CA3AF">${esc(slideName(s))} · ${sz.w} × ${sz.h} ${sz.unit} · 구성안 (기획 · ${esc(mname(r.requesterId))})</div></div></div>
+   ${ver?'':`<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="font-size:24px">🎨</div><div style="flex:1"><div class="b">아직 올라온 시안이 없어요</div><div class="small muted">${r.status==='requested'?(r.designerId?`${esc(mname(r.designerId))}님에게 배정됐어요`:'디자인팀이 요청을 확인하고 있어요'):r.status==='wip'?`${esc(mname(r.designerId))}님이 작업 중이에요`:''} · 시안이 올라오면 구성안과 나란히 비교할 수 있어요</div></div>${isD&&['wip','revision','requested'].includes(r.status)&&r.designerId?`<button class="btn pri sm" onclick="act.upload('${r.id}')">⬆ 시안 업로드</button>`:''}</div>`}`;
 }
 function imgTag(f,idAttr){
   const id=idAttr?` id="${idAttr}"`:'';
@@ -1692,6 +2188,12 @@ function openPwModal(){
 
 /* ---------- 초기 데이터 ---------- */
 async function ensureSeed(){
+  if(ME&&ME.role==='admin'){
+    for(const dd of DEFAULT_DELIVS){const e=byId('deliverables',dd.id);if(!e||e.lyMig)continue;
+      const keys=new Set((e.fields||[]).map(f=>f.k));const add=dd.fields.filter(f=>!keys.has(f.k));
+      const x=JSON.parse(JSON.stringify(e));x.lyMig=1;if(add.length){const at=Math.min(2,(x.fields||[]).length);x.fields=(x.fields||[]).slice(0,at).concat(JSON.parse(JSON.stringify(add)),(x.fields||[]).slice(at))}
+      try{await API.save('deliverables',x)}catch(err){console.warn(err)}}
+  }
   if(!col('deliverables').length){
     for(const d of DEFAULT_DELIVS){ upsertLocal('deliverables',JSON.parse(JSON.stringify(d))) }
     cacheDB();
@@ -1773,7 +2275,7 @@ async function boot(){
     setInterval(async()=>{
       if(document.hidden||!ME) return;
       const typing=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-      try{ const changed=await API.load(); if(changed&&!$('#ov')&&!typing&&!MK&&route().parts[0]!=='new') render(); }catch(e){}
+      try{ const changed=await API.load(); if(changed&&!$('#ov')&&!typing&&!MK&&!SHOW&&route().parts[0]!=='new') render(); }catch(e){}
     },CONFIG.POLL_MS);
   }
 }
