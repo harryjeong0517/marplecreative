@@ -382,6 +382,12 @@ const API = {
     upsertLocal(c,saved); cacheDB();
     return saved;
   },
+  async saveMany(c,items){
+    const t=now();items.forEach(it=>{it.updatedAt=t;upsertLocal(c,it)});cacheDB();
+    if(DEMO) return items;
+    const saved=await API.call('saveMany',{col:c,items});
+    (saved||[]).forEach(it=>upsertLocal(c,it));cacheDB();return saved;
+  },
   async remove(c,id){
     DB[c] = col(c).filter(x=>x.id!==id); cacheDB();
     if(!DEMO) await API.call('remove',{col:c,id});
@@ -1474,14 +1480,25 @@ function openProjectModal(id,fromForm){
 
 /* ---------- 설정: 멤버 ---------- */
 function pgMembers(){
-  const list=col('members').slice().sort((a,b)=>(a.role>b.role?1:-1));
+  const order={admin:0,planner:1,designer:2};
+  const list=col('members').slice().sort((a,b)=>((a.active===false)-(b.active===false))||(order[a.role]-order[b.role])||String(a.dept||'').localeCompare(String(b.dept||''))||String(a.name).localeCompare(String(b.name)));
   shell('멤버 관리','MARPLE WORKS 직원 계정 기준 · 역할을 정하면 화면이 바뀌어요',`
+   <div class="drop" id="mdrop" style="margin-bottom:16px;padding:20px;display:flex;align-items:center;gap:16px;text-align:left" onclick="pickFiles(importMembers)">
+    <div style="font-size:30px">📊</div>
+    <div style="flex:1"><div class="b" style="color:#111827;font-size:14px">엑셀 파일을 여기로 끌어놓으면 멤버가 한 번에 들어가요</div>
+     <div class="small" style="margin-top:3px">ID · 이름 · 직급 · 이메일 · 권한 · 팀 · 본부 열을 알아서 찾아요 (.xlsx, .csv) · 들어가기 전에 미리보기로 확인해요</div></div>
+    <span class="btn sec sm">엑셀 불러오기</span>
+   </div>
    <div class="card" style="overflow:hidden">
-    <div style="display:flex;align-items:center;padding:14px 18px"><div class="h2">멤버 ${list.length}명</div><button class="btn pri sm" style="margin-left:auto" onclick="openMemberModal()">＋ 멤버 추가</button></div>
-    <table><tr><th>이름</th><th>아이디</th><th>역할</th><th>팀</th><th>상태</th><th></th></tr>
-    ${list.map(m=>`<tr><td><span style="display:inline-flex;align-items:center;gap:8px">${avatar(m.id,26)}<b>${esc(m.name)}</b></span></td><td class="muted">${esc(m.loginId)}</td><td>${ROLES[m.role]}</td><td>${esc(m.team||'')}</td>
+    <div style="display:flex;align-items:center;padding:14px 18px"><div class="h2">멤버 ${list.length}명</div>
+     <span class="small muted" style="margin-left:10px">관리자 ${list.filter(m=>m.role==='admin').length} · 기획 ${list.filter(m=>m.role==='planner').length} · 디자인 ${list.filter(m=>m.role==='designer').length}</span>
+     <button class="btn pri sm" style="margin-left:auto" onclick="openMemberModal()">＋ 멤버 추가</button></div>
+    <table><tr><th>이름</th><th>아이디</th><th>직급</th><th>팀</th><th>본부</th><th>역할</th><th>이메일</th><th>상태</th><th></th></tr>
+    ${list.map(m=>`<tr style="${m.active===false?'opacity:.5':''}"><td><span style="display:inline-flex;align-items:center;gap:8px">${avatar(m.id,26)}<b>${esc(m.name)}</b></span></td><td class="muted">${esc(m.loginId)}</td><td>${esc(m.position||'')}</td><td>${esc(m.team||'')}</td><td class="muted">${esc(m.dept||'')}</td>
+     <td><span class="tag" style="${m.role==='designer'?'background:#F1ECFE;color:#7C3AED':m.role==='admin'?'background:#111;color:#fff':'background:#E8F6FD;color:#0084C2'}">${ROLES[m.role]}</span></td><td class="small muted">${esc(m.email||'')}</td>
      <td><span class="chip ${m.active!==false?'c-done':'c-req'}">${m.active!==false?'사용':'중지'}</span></td><td style="text-align:right"><button class="btn sec sm" onclick="openMemberModal('${m.id}')">편집</button></td></tr>`).join('')}</table>
    </div>`);
+  bindDrop($('#mdrop'),importMembers);
 }
 function openMemberModal(id){
   const m=id?byId('members',id):null;
@@ -1489,17 +1506,133 @@ function openMemberModal(id){
     <div><div class="fl">이름 <span class="rq">*</span></div><input class="inp" id="mm_name" value="${esc(m?m.name:'')}"></div>
     <div><div class="fl">아이디 <span class="rq">*</span></div><input class="inp" id="mm_id" value="${esc(m?m.loginId:'')}" placeholder="MARPLE WORKS 아이디"></div>
     <div><div class="fl">역할</div><select class="inp" id="mm_role">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}" ${m&&m.role===k?'selected':''}>${t}</option>`).join('')}</select></div>
-    <div><div class="fl">팀</div><input class="inp" id="mm_team" value="${esc(m?m.team||'':'')}" placeholder="예) 기획본부"></div>
-    <div style="grid-column:span 2"><div class="fl">프로필 색</div><div style="display:flex;gap:6px">${PALETTE.map(c=>`<label><input type="radio" name="mm_color" value="${c}" ${(m?m.color:PALETTE[0])===c?'checked':''} style="display:none"><span class="sw" style="background:${c}" onclick="$$('.swsel').forEach(x=>x.style.outline='');this.style.outline='2px solid #111';this.classList.add('swsel')"></span></label>`).join('')}</div></div>
+    <div><div class="fl">직급</div><input class="inp" id="mm_pos" value="${esc(m?m.position||'':'')}" placeholder="예) 대리"></div>
+    <div><div class="fl">팀</div><input class="inp" id="mm_team" value="${esc(m?m.team||'':'')}" placeholder="예) 기획1팀"></div>
+    <div><div class="fl">본부</div><input class="inp" id="mm_dept" value="${esc(m?m.dept||'':'')}" placeholder="예) 기획본부"></div>
+    <div style="grid-column:span 2"><div class="fl">이메일</div><input class="inp" id="mm_email" value="${esc(m?m.email||'':'')}" placeholder="@marple.co.kr"></div>
+    <div style="grid-column:span 2"><div class="fl">프로필 색</div><div style="display:flex;gap:6px">${PALETTE.map(c=>`<label><input type="radio" name="mm_color" value="${c}" ${(m?m.color:PALETTE[0])===c?'checked':''} style="display:none"><span class="sw" style="background:${c};${(m?m.color:PALETTE[0])===c?'outline:2px solid #111':''}" onclick="$$('.sw').forEach(x=>x.style.outline='');this.style.outline='2px solid #111'"></span></label>`).join('')}</div></div>
     ${m?`<label style="font-size:13px"><input type="checkbox" id="mm_active" ${m.active!==false?'checked':''}> 사용</label><label style="font-size:13px"><input type="checkbox" id="mm_reset"> 비밀번호를 1234로 초기화</label>`:`<div class="small muted" style="grid-column:span 2">처음 비밀번호는 1234 예요. 로그인 후 바꾸게 안내해 주세요.</div>`}
    </div>`,
    [['취소','sec'],['저장','pri',async()=>{
      const name=$('#mm_name').value.trim(),loginId=$('#mm_id').value.trim();if(!name||!loginId)return toast('이름과 아이디를 입력해 주세요','err');
      if(col('members').some(x=>x.loginId===loginId&&(!m||x.id!==m.id)))return toast('이미 있는 아이디예요','err');
      const x=m?Object.assign({},m):{id:'m_'+uid(),active:true,pwHash:await sha256('1234')};
-     Object.assign(x,{name,loginId,role:$('#mm_role').value,team:$('#mm_team').value.trim(),color:($('input[name=mm_color]:checked')||{}).value||x.color||PALETTE[0]});
+     Object.assign(x,{name,loginId,role:$('#mm_role').value,position:$('#mm_pos').value.trim(),team:$('#mm_team').value.trim(),dept:$('#mm_dept').value.trim(),email:$('#mm_email').value.trim(),color:($('input[name=mm_color]:checked')||{}).value||x.color||PALETTE[0]});
      if(m){x.active=$('#mm_active').checked;if($('#mm_reset').checked)x.pwHash=await sha256('1234')}
-     try{await API.save('members',x);if(x.id===ME.id)ME=byId('members',x.id);closeModal();render();toast('저장했어요')}catch(e){toast(e.message,'err')}}]]);
+     try{await API.save('members',x);if(x.id===ME.id)ME=byId('members',x.id);closeModal();render();toast('저장했어요')}catch(e){toast(e.message,'err')}}]],{wide:true});
+}
+
+/* ---------- 엑셀로 멤버 한 번에 추가 ---------- */
+async function unzipEntries(buf,want){
+  const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+  let eocd=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error('엑셀(.xlsx) 파일이 아니에요');
+  const n=dv.getUint16(eocd+10,true);let p=dv.getUint32(eocd+16,true);const out={};const td=new TextDecoder();
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nlen=dv.getUint16(p+28,true),elen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    const name=td.decode(buf.subarray(p+46,p+46+nlen));p+=46+nlen+elen+clen;
+    if(!want(name))continue;
+    const s=lho+30+dv.getUint16(lho+26,true)+dv.getUint16(lho+28,true);const data=buf.subarray(s,s+csize);
+    let bytes;
+    if(method===0)bytes=data;
+    else if(method===8){if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저는 엑셀을 직접 못 읽어요. 크롬 최신 버전을 쓰거나 CSV로 저장해 주세요');bytes=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+    else continue;
+    out[name]=td.decode(bytes);
+  }
+  return out;
+}
+function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+async function readSheet(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  if(/\.csv$/i.test(file.name)||buf[0]!==0x50){let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))try{t=new TextDecoder('euc-kr').decode(buf)}catch(e){}return parseCSV(t.replace(/^﻿/,''))}
+  const z=await unzipEntries(buf,n=>/^xl\/(sharedStrings\.xml|workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/sheet\d+\.xml)$/.test(n));
+  const X=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=z['xl/sharedStrings.xml']?[...X(z['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  let path='xl/worksheets/sheet1.xml';
+  try{const wb=X(z['xl/workbook.xml']);const sh=wb.getElementsByTagName('sheet')[0];const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');const rels=X(z['xl/_rels/workbook.xml.rels']);const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);if(rel){let t=rel.getAttribute('Target').replace(/^\/?xl\//,'').replace(/^\//,'');path='xl/'+t}}catch(e){}
+  const xml=z[path]||z[Object.keys(z).find(k=>/worksheets\/sheet\d+\.xml$/.test(k))];
+  if(!xml)throw new Error('시트를 찾지 못했어요');
+  const colIdx=ref=>{const m=/^([A-Z]+)/.exec(ref||'');let n=0;if(m)for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1};
+  const rows=[];
+  for(const r of X(xml).getElementsByTagName('row')){
+    const ri=(+r.getAttribute('r')||rows.length+1)-1;const arr=[];
+    for(const c of r.getElementsByTagName('c')){
+      const t=c.getAttribute('t');const v=c.getElementsByTagName('v')[0];let val='';
+      if(t==='s')val=ss[+(v&&v.textContent)]||'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else val=v?v.textContent:'';
+      arr[colIdx(c.getAttribute('r'))]=val;
+    }
+    rows[ri]=arr;
+  }
+  return rows.map(r=>Array.from(r||[],x=>x==null?'':String(x).trim()));
+}
+let MIMPORT=[];
+async function importMembers(files){
+  const f=files&&files[0];if(!f)return;
+  if(ME.role!=='admin')return toast('멤버 추가는 관리자만 할 수 있어요','err');
+  let rows;try{rows=await readSheet(f)}catch(e){return toast('파일을 읽지 못했어요: '+e.message,'err')}
+  rows=rows.filter(r=>r&&r.some(x=>x));
+  if(!rows.length)return toast('파일에 내용이 없어요','err');
+  const norm=s=>String(s||'').trim().toLowerCase().replace(/\s/g,'');
+  let hi=rows.slice(0,6).findIndex(r=>r.some(x=>/^(id|아이디|사번|loginid|계정)$/.test(norm(x)))&&r.some(x=>/^(name|이름|성명)$/.test(norm(x))));
+  const H=hi>=0?rows[hi].map(norm):[];const data=rows.slice(hi+1);
+  const width=Math.max(...rows.map(r=>r.length));
+  const find=(...keys)=>H.findIndex(h=>h&&keys.some(k=>h===k||h.includes(k)));
+  const ci={id:find('id','아이디','사번','계정'),name:find('name','이름','성명'),pos:find('position','직급','직책','직위'),email:find('email','이메일','메일'),role:find('권한','role','역할'),team:find('team','팀','부서'),dept:find('본부','division','dept')};
+  if(hi<0){ci.id=0;ci.name=1;if(width>2)ci.pos=2}
+  const used=new Set(Object.values(ci).filter(i=>i>=0));
+  for(let c=0;c<width;c++){ if(used.has(c))continue;
+    const vals=data.map(r=>r[c]).filter(Boolean);if(!vals.length)continue;
+    const share=re=>vals.filter(v=>re.test(v)).length/vals.length;
+    if(ci.email<0&&share(/@/)>.6){ci.email=c;used.add(c);continue}
+    if(ci.role<0&&share(/^(ceo|일반|관리자|대표|admin|사용자|임원)$/i)>.7){ci.role=c;used.add(c);continue}
+    if(ci.dept<0&&share(/(본부|실|센터|부문)$/)>.6){ci.dept=c;used.add(c);continue}
+    if(ci.team<0&&share(/(팀|선택 없음|없음)$/)>.6){ci.team=c;used.add(c);continue}
+  }
+  const get=(r,k)=>ci[k]>=0?String(r[ci[k]]||'').trim():'';
+  const clean=v=>/^(선택\s*없음|없음|-)$/.test(v)?'':v;
+  MIMPORT=data.map(r=>{
+    const loginId=get(r,'id'),name=get(r,'name');if(!loginId||!name)return null;
+    const roleRaw=get(r,'role'),team=clean(get(r,'team')),dept=clean(get(r,'dept'));
+    const role=/^(ceo|관리자|대표|admin)$/i.test(roleRaw)?'admin':(/(디자인|크리에이티브|design|creative)/i.test(team+' '+dept)?'designer':'planner');
+    const ex=col('members').find(m=>m.loginId===loginId);
+    return {loginId,name,position:(get(r,'pos').split(/\s+/)[0]||''),email:get(r,'email'),team,dept,roleRaw,role,ex:ex?ex.id:null,on:true};
+  }).filter(Boolean);
+  if(!MIMPORT.length)return toast('아이디·이름 열을 찾지 못했어요. 첫 줄에 ID, Name(이름) 제목을 넣어 주세요','err');
+  drawImport(f.name);
+}
+function drawImport(fname){
+  const nNew=MIMPORT.filter(x=>x.on&&!x.ex).length,nUp=MIMPORT.filter(x=>x.on&&x.ex).length;
+  const body=`<div class="small muted" style="margin-bottom:10px">📄 ${esc(fname)} · ${MIMPORT.length}명 읽음 · 역할은 팀·본부·권한을 보고 자동으로 정했어요 (바꿀 수 있어요)</div>
+   <div style="max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px">
+   <table style="font-size:12.8px"><tr><th style="width:34px"><input type="checkbox" ${MIMPORT.every(x=>x.on)?'checked':''} onchange="MIMPORT.forEach(x=>x.on=this.checked);drawImport('${esc(fname)}')"></th><th>이름</th><th>아이디</th><th>직급</th><th>팀 · 본부</th><th>이메일</th><th>역할</th><th>상태</th></tr>
+   ${MIMPORT.map((x,i)=>`<tr style="${x.on?'':'opacity:.45'}"><td><input type="checkbox" ${x.on?'checked':''} onchange="MIMPORT[${i}].on=this.checked;drawImport('${esc(fname)}')"></td>
+    <td class="b">${esc(x.name)}</td><td class="muted">${esc(x.loginId)}</td><td>${esc(x.position)}</td><td>${esc([x.team,x.dept].filter(Boolean).join(' · '))}</td><td class="small muted">${esc(x.email)}</td>
+    <td><select class="inp" style="padding:4px 6px;font-size:12px;width:86px" onchange="MIMPORT[${i}].role=this.value;drawImport('${esc(fname)}')">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}" ${x.role===k?'selected':''}>${t}</option>`).join('')}</select></td>
+    <td>${x.ex?'<span class="tag" style="background:#FFF1E6;color:#EA6A0C">이미 있음 · 업데이트</span>':'<span class="tag" style="background:#E7F7EE;color:#16A34A">신규</span>'}</td></tr>`).join('')}
+   </table></div>
+   <div class="small muted" style="margin-top:10px">새 멤버의 처음 비밀번호는 <b>1234</b>예요. 이미 있는 멤버는 이름·직급·팀·역할만 바뀌고 비밀번호는 그대로예요.</div>`;
+  const ov=$('#ov');
+  if(ov&&ov.dataset.kind==='mimport'){ov.querySelector('.mb').innerHTML=body;const b=ov.querySelector('.mf .btn.pri');b.textContent=importBtnText(nNew,nUp);b.disabled=!(nNew+nUp);return}
+  modal('엑셀로 멤버 추가 — 미리보기',body,[['취소','sec'],[importBtnText(nNew,nUp),'pri',saveImport]],{wide:true});
+  $('#ov').dataset.kind='mimport';$('#ov .modal').style.width='900px';
+}
+function importBtnText(a,b){return `${a?`${a}명 추가`:''}${a&&b?' · ':''}${b?`${b}명 업데이트`:''}${!a&&!b?'선택된 사람 없음':''}`}
+async function saveImport(btn){
+  const sel=MIMPORT.filter(x=>x.on);if(!sel.length)return;
+  btn.disabled=true;btn.textContent='저장 중…';
+  const h=await sha256('1234');let k=col('members').length;
+  const items=sel.map(x=>{
+    if(x.ex){const m=byId('members',x.ex);const o=Object.assign({},m,{name:x.name,position:x.position,email:x.email||m.email,team:x.team,dept:x.dept,role:x.role});delete o.pwHash;return o}
+    return {id:'m_'+uid(),loginId:x.loginId,name:x.name,position:x.position,email:x.email,team:x.team,dept:x.dept,role:x.role,active:true,color:PALETTE[(k++)%PALETTE.length],pwHash:h};
+  });
+  try{
+    await API.saveMany('members',items);
+    if(ME)ME=byId('members',ME.id)||ME;
+    closeModal();render();
+    const a=sel.filter(x=>!x.ex).length,b=sel.length-a;
+    toast(`${a?a+'명 추가':''}${a&&b?', ':''}${b?b+'명 업데이트':''}했어요`);
+  }catch(e){btn.disabled=false;btn.textContent=importBtnText(sel.filter(x=>!x.ex).length,sel.filter(x=>x.ex).length);toast('저장하지 못했어요: '+e.message,'err')}
 }
 function openPwModal(){
   MENU_OPEN=false;
