@@ -2812,8 +2812,14 @@ async function ensureSeed(){
   }
   if(ME&&ME.role==='admin'&&col('deliverables').length){
     for(const nid of ['d_tent']){if(byId('deliverables',nid)||LS.getItem('mc_added_'+nid))continue;
-      const dd=JSON.parse(JSON.stringify(DEFAULT_DELIVS.find(x=>x.id===nid)));dd.order=Math.max(0,...col('deliverables').map(x=>x.order||0))+1;dd.lyMig=2;
+      const dd=JSON.parse(JSON.stringify(DEFAULT_DELIVS.find(x=>x.id===nid)));const bd=byId('deliverables','d_badge');dd.order=bd?(bd.order||0)+.5:Math.max(0,...col('deliverables').map(x=>x.order||0))+1;dd.lyMig=2;
       try{await API.save('deliverables',dd);LS.setItem('mc_added_'+nid,'1')}catch(err){console.warn(err)}}
+  }
+  if(ME&&ME.role==='admin'){ /* 기타 직접입력은 항상 맨 끝 */
+    const tt=byId('deliverables','d_tent'),bd=byId('deliverables','d_badge');
+    if(tt&&bd&&!LS.getItem('mc_tentpos')){const others=col('deliverables').filter(x=>!['d_tent','d_etc'].includes(x.id)).map(x=>x.order||0);if((tt.order||0)>Math.max(0,...others)){const x=JSON.parse(JSON.stringify(tt));x.order=(bd.order||0)+.5;try{await API.save('deliverables',x)}catch(err){console.warn(err)}}LS.setItem('mc_tentpos','1')}
+    const et=byId('deliverables','d_etc');const mx=Math.max(0,...col('deliverables').filter(x=>x.id!=='d_etc').map(x=>x.order||0));
+    if(et&&(et.order||0)<=mx){const x=JSON.parse(JSON.stringify(et));x.order=Math.floor(mx)+1;try{await API.save('deliverables',x)}catch(err){console.warn(err)}}
   }
   if(!col('deliverables').length){
     for(const d of DEFAULT_DELIVS){ upsertLocal('deliverables',JSON.parse(JSON.stringify(d))) }
