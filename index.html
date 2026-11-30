@@ -356,6 +356,10 @@ async function pingServer(){
   try{const r=await fetch(CONFIG.GAS_URL);const j=await r.json();if(!j.ok)throw new Error();el.innerHTML='<span style="color:#16A34A">● 서버 연결됨 (구글 드라이브)</span>'}
   catch(e){el.innerHTML=`<span style="color:#E5484D">● ${esc(NET_MSG())}</span>`}
 }
+function applyRemoveSub(r,kind,subId,by){
+  if(kind==='comment'){const c=(r.comments||[]).find(x=>x.id===subId);r.comments=(r.comments||[]).filter(x=>x.id!==subId);r.marks=(r.marks||[]).filter(m=>m.revId!==subId);(r.history=r.history||[]).push({id:uid(),at:now(),by,type:'delete',text:`${c&&c.type==='revision'?'수정 요청':'코멘트'}을 삭제했어요`})}
+  if(kind==='version'){const v=(r.versions||[]).find(x=>x.id===subId);const fids=v?(v.files||[]).map(f=>f.id):[];r.versions=(r.versions||[]).filter(x=>x.id!==subId);r.marks=(r.marks||[]).filter(m=>!fids.includes(m.fileId));if(v&&r.final&&r.final.v===v.v)delete r.final;(r.history=r.history||[]).push({id:uid(),at:now(),by,type:'delete',text:`v${v?v.v:''} 시안을 삭제했어요`})}
+}
 const API = {
   async call(action,payload={}){
     let r,j;
@@ -387,6 +391,15 @@ const API = {
     if(DEMO) return items;
     const saved=await API.call('saveMany',{col:c,items});
     (saved||[]).forEach(it=>upsertLocal(c,it));cacheDB();return saved;
+  },
+  async removeMany(c,ids){
+    DB[c]=col(c).filter(x=>!ids.includes(x.id));cacheDB();
+    if(!DEMO) await API.call('removeMany',{col:c,ids});
+  },
+  async removeSub(rid,kind,subId){
+    const r=JSON.parse(JSON.stringify(byId('requests',rid)));applyRemoveSub(r,kind,subId,ME.id);upsertLocal('requests',r);cacheDB();
+    if(DEMO) return r;
+    const saved=await API.call('removeSub',{rid,kind,subId});upsertLocal('requests',saved);cacheDB();return saved;
   },
   async remove(c,id){
     DB[c] = col(c).filter(x=>x.id!==id); cacheDB();
@@ -422,6 +435,8 @@ function reqTitle(r){const p=projOf(r);return `${p?p.name:'프로젝트 미지�
 function mem(id){return byId('members',id)}
 function mname(id){const m=mem(id);return m?m.name:'—'}
 function avatar(id,size=28){const m=mem(id);if(!m)return `<span class="av" style="width:${size}px;height:${size}px;background:#D1D5DB;font-size:${Math.round(size*.36)}px">?</span>`;const nm=/[A-Za-z0-9]$/.test(m.name)?m.name.slice(-1).toUpperCase():(m.name.length>2?m.name.slice(-2):m.name);return `<span class="av" title="${esc(m.name)}" style="width:${size}px;height:${size}px;background:${m.color||'#009BDF'};font-size:${Math.round(size*.36)}px">${esc(nm)}</span>`}
+function isAdmin(){return !!ME&&ME.role==='admin'}
+function nextV(r){return Math.max(0,...(r.versions||[]).map(x=>+x.v||0))+1}
 function lastVer(r){const v=r.versions||[];return v[v.length-1]}
 function stChip(r){const s=ST[r.status]||ST.requested;let t=s.t;if(r.status==='delivered'){t=(VIEW==='designer'?'시안 전달':'시안 도착')+' v'+((r.versions||[]).length)}return `<span class="chip ${s.c}">${t}</span>`}
 function prioTag(p){const x=PRIO[p||'normal'];return p&&p!=='normal'?`<span class="tag" style="background:${x.bg};color:${x.c}">${x.t}</span>`:''}
@@ -921,18 +936,19 @@ function pgDetail(id){
   if(DS.idx>=files.length) DS.idx=0;
   const cur=files[DS.idx];
   const p=projOf(r);
-  const isD=VIEW==='designer'&&canDesign();
-  const isP=VIEW==='planner'&&canPlan(r);
+  const isD=canDesign()&&(VIEW==='designer'||r.designerId===ME.id);
+  const isP=canPlan(r);
   // 액션 버튼
   let acts='';
   if(editing){
     acts=`<button class="btn sec" onclick="mkCancel()">✕ 표시 취소</button><button class="btn sec" onclick="mkOpenFull()">⤢ 크게 표시</button><button class="btn orange" onclick="mkSend()"><span>수정 요청 보내기 (<span class="mkcount">${MK.items.length}</span>건)</span></button>`;
   }else{
+    if(isAdmin()) acts+=`<button class="btn danger" title="관리자 전용" onclick="act.delReq('${r.id}')">🗑 요청 삭제</button>`;
     if(isD){
       if(r.status==='requested'&&!r.designerId) acts+=`<button class="btn sec" onclick="act.assign('${r.id}')">배정</button><button class="btn pri" onclick="act.take('${r.id}')">내가 맡기</button>`;
       else if(r.status==='requested') acts+=`<button class="btn sec" onclick="act.assign('${r.id}')">담당 변경</button><button class="btn pri" onclick="act.start('${r.id}')">작업 시작</button>`;
-      else if(['wip','revision'].includes(r.status)) acts+=`<button class="btn sec" onclick="act.assign('${r.id}')">담당 변경</button><button class="btn pri" onclick="act.upload('${r.id}')">⬆ ${r.status==='revision'?'반영본':'시안'} 업로드 (v${vers.length+1})</button>`;
-      else if(r.status==='delivered') acts+=`<button class="btn sec" onclick="act.upload('${r.id}')">⬆ 새 버전 올리기 (v${vers.length+1})</button>`;
+      else if(['wip','revision'].includes(r.status)) acts+=`<button class="btn sec" onclick="act.assign('${r.id}')">담당 변경</button><button class="btn pri" onclick="act.upload('${r.id}')">⬆ ${r.status==='revision'?'반영본':'시안'} 업로드 (v${nextV(r)})</button>`;
+      else if(r.status==='delivered') acts+=`<button class="btn sec" onclick="act.upload('${r.id}')">⬆ 새 버전 올리기 (v${nextV(r)})</button>`;
     }
     if(isP){
       if(r.status==='delivered') acts+=`<button class="btn warn" onclick="mkStart('${r.id}')">✏ 수정 요청</button><button class="btn ok" onclick="act.confirm('${r.id}')">✓ 이 시안으로 컨펌</button>`;
@@ -971,7 +987,7 @@ function pgDetail(id){
    ${editing?'':`<div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <div class="h2" style="font-size:14px;margin-right:4px">다운로드</div>
     ${(ver.files||[]).map(f=>`<button class="btn sec sm" title="${esc(f.name)} · ${fsize(f.size)}" onclick="dlFile('${r.id}','${f.id}')">⬇ ${f.variant&&f.variant!=='-'?f.variant+'안 ':''}${esc(ext(f.name))}</button>`).join('')}
-    <span style="margin-left:auto;display:flex;gap:6px">${r.folderUrl?`<a class="btn sec sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">구글 드라이브 폴더 열기</a>`:''}<button class="btn pri sm" onclick="dlAll('${r.id}',${ver.v})">⬇ v${ver.v} 전체 (${(ver.files||[]).length}개)</button></span>
+    <span style="margin-left:auto;display:flex;gap:6px">${isAdmin()?`<button class="btn danger sm" title="관리자 전용" onclick="act.delVersion('${r.id}','${ver.id}')">🗑 v${ver.v} 삭제</button>`:''}${r.folderUrl?`<a class="btn sec sm" href="${esc(r.folderUrl)}" target="_blank" rel="noopener">구글 드라이브 폴더 열기</a>`:''}<button class="btn pri sm" onclick="dlAll('${r.id}',${ver.v})">⬇ v${ver.v} 전체 (${(ver.files||[]).length}개)</button></span>
    </div>
    ${ver.note?`<div class="card" style="padding:12px 16px;font-size:13px"><b>v${ver.v} 디자이너 메모</b> · <span style="white-space:pre-wrap">${esc(ver.note)}</span></div>`:''}`}`
   :`<div class="card" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:460px;text-align:center">
@@ -1009,7 +1025,7 @@ function pgDetail(id){
      <div class="tl" id="tl">${tl.length?tl.map(x=>{
        if(x.kind==='h') return `<div class="sys">— ${esc(x.text)} · ${esc(mname(x.by))} · ${fmtDT(x.at)} —</div>`;
        const mine=x.by===ME.id;const ms=x.type==='revision'?revMarks(r,x.id):[];
-       return `<div class="msg ${mine?'me':''}">${avatar(x.by,26)}<div class="bub ${x.type==='revision'?'rev':''}">${x.type==='revision'?`<b style="color:#EA6A0C">수정 요청${ms.length?` · 표시 ${ms.length}건`:''}</b><br>`:''}${x.v?`<span class="tag" style="font-size:10.5px;padding:1px 5px;margin-right:4px">v${x.v}</span>`:''}${esc(x.text)}${ms.length?`<div style="margin-top:6px;display:flex;flex-direction:column;gap:3px">${ms.map(m=>`<span style="cursor:pointer" onclick="jumpMark('${r.id}','${m.id}')"><span class="nb sm" style="background:${m.done?'#16A34A':m.color}">${m.done?'✓':m.n}</span>${esc(m.text||'(설명 없음)')}</span>`).join('')}</div>`:''}<div class="small muted" style="margin-top:3px">${mine?'':esc(mname(x.by))+' · '}${fmtDT(x.at)}</div></div></div>`}).join(''):'<div class="sys">아직 대화가 없어요</div>'}</div>
+       return `<div class="msg ${mine?'me':''}">${avatar(x.by,26)}<div class="bub ${x.type==='revision'?'rev':''}">${x.type==='revision'?`<b style="color:#EA6A0C">수정 요청${ms.length?` · 표시 ${ms.length}건`:''}</b><br>`:''}${x.v?`<span class="tag" style="font-size:10.5px;padding:1px 5px;margin-right:4px">v${x.v}</span>`:''}${esc(x.text)}${ms.length?`<div style="margin-top:6px;display:flex;flex-direction:column;gap:3px">${ms.map(m=>`<span style="cursor:pointer" onclick="jumpMark('${r.id}','${m.id}')"><span class="nb sm" style="background:${m.done?'#16A34A':m.color}">${m.done?'✓':m.n}</span>${esc(m.text||'(설명 없음)')}</span>`).join('')}</div>`:''}<div class="small muted" style="margin-top:3px">${mine?'':esc(mname(x.by))+' · '}${fmtDT(x.at)}${isAdmin()?` · <button class="small" style="color:#E5484D" title="관리자 전용" onclick="act.delComment('${r.id}','${x.id}')">삭제</button>`:''}</div></div></div>`}).join(''):'<div class="sys">아직 대화가 없어요</div>'}</div>
      <div style="border:1px solid #E5E7EB;border-radius:10px;padding:8px 10px;margin-top:10px;display:flex;align-items:flex-end;gap:8px">
       <div style="flex:1"><textarea id="cmt" rows="1" style="width:100%;border:0;outline:none;resize:none;font-size:13px;line-height:1.5;max-height:120px" placeholder="코멘트 남기기 (Shift+Enter 줄바꿈)" oninput="DS.draft=this.value;this.style.height='auto';this.style.height=this.scrollHeight+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();act.comment('${r.id}')}">${esc(DS.draft)}</textarea></div>
       <button style="color:var(--blue);font-weight:700;padding:4px" onclick="act.comment('${r.id}')">전송</button>
@@ -1048,7 +1064,7 @@ function mainView(f,r,edit){
 function checklistHTML(r){
   const rev=lastMarkRev(r); if(!rev) return '';
   const ms=revMarks(r,rev.id); const done=ms.filter(m=>m.done).length;
-  const can=canDesign()&&VIEW==='designer'&&!['done','canceled'].includes(r.status);
+  const can=canDesign()&&(VIEW==='designer'||r.designerId===ME.id)&&!['done','canceled'].includes(r.status);
   return `<div class="card" style="padding:16px 18px">
    <div class="h2">수정 체크리스트 <span class="small" style="margin-left:auto;font-weight:700;color:${done===ms.length?'#16A34A':'#EA6A0C'}">${done} / ${ms.length} 반영</span></div>
    <div style="height:6px;background:#EEF0F2;border-radius:4px;margin:10px 0 6px"><div style="width:${ms.length?done/ms.length*100:0}%;height:100%;background:#16A34A;border-radius:4px"></div></div>
@@ -1304,7 +1320,7 @@ async function dlAll(rid,vn){const r=byId('requests',rid);const v=(r.versions||[
 
 /* ---------- 액션 ---------- */
 const act = {
-  async _save(r,msg){try{await API.save('requests',r);if(msg)toast(msg);render()}catch(e){toast('저장하지 못했어요: '+e.message,'err');render()}},
+  async _save(r,msg){const pr=API.save('requests',r);render();try{await pr;if(msg)toast(msg);render()}catch(e){toast('저장하지 못했어요: '+e.message,'err');render()}},
   _get(id){return JSON.parse(JSON.stringify(byId('requests',id)))},
   take(id){const r=this._get(id);r.designerId=ME.id;r.status='wip';r.startedAt=now();addHist(r,'take','작업을 맡았어요');this._save(r,'작업을 맡았어요')},
   start(id){const r=this._get(id);if(!r.designerId)r.designerId=ME.id;r.status='wip';r.startedAt=r.startedAt||now();addHist(r,'start','작업을 시작했어요');this._save(r,'작업 중으로 바꿨어요')},
@@ -1314,7 +1330,7 @@ const act = {
       [['취소','sec'],['지정','pri',()=>{const v=($('input[name=asg]:checked')||{}).value;if(!v)return toast('디자이너를 골라 주세요','err');const x=this._get(id);x.designerId=v;addHist(x,'assign',`${mname(v)}님에게 배정했어요`);closeModal();this._save(x,`${mname(v)}님에게 배정했어요`)}]]);
   },
   upload(id,initial){
-    const r=byId('requests',id);const n=(r.versions||[]).length+1;const nv=+(r.common&&r.common.variants)||1;
+    const r=byId('requests',id);const n=nextV(r);const nv=+(r.common&&r.common.variants)||1;
     let rows=[];
     const guess=name=>{const m=/(?:^|[_\-\s(])([A-E])안?(?:[_\-\s).]|$)/i.exec(name.replace(/\.[^.]+$/,'')+' ');return m?m[1].toUpperCase():(nv>1?'A':'-')};
     const add=fs=>{fs.forEach(f=>rows.push({file:f,variant:guess(f.name),p:0}));draw()};
@@ -1322,7 +1338,7 @@ const act = {
       <select class="inp" style="width:84px;padding:4px 6px;font-size:12px" onchange="UPROWS[${i}].variant=this.value">${VARIANTS.map(v=>`<option value="${v}" ${x.variant===v?'selected':''}>${vlabel(v)}</option>`).join('')}</select>
       <span class="pg"><i id="upg${i}" style="width:${x.p*100}%"></i></span><button class="muted" onclick="UPROWS.splice(${i},1);UPDRAW()">✕</button></div>`).join('')||'<div class="small muted" style="margin-top:8px">추가된 파일이 없어요</div>'};
     window.UPROWS=rows;window.UPDRAW=draw;
-    const orv=lastMarkRev(r);const oms=orv&&orv.v===n-1?revMarks(r,orv.id):[];const odone=oms.filter(m=>m.done).length;
+    const orv=lastMarkRev(r);const oms=orv&&lastVer(r)&&orv.v===lastVer(r).v?revMarks(r,orv.id):[];const odone=oms.filter(m=>m.done).length;
     modal(`시안 업로드 — v${n}`,`
       ${oms.length?`<div style="background:#FFF7F0;border:1px solid #F8D3B3;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.6"><b style="color:#EA6A0C">v${orv.v} 수정 체크리스트 ${oms.length}건 중 ${odone}건 반영 체크됨</b>${odone<oms.length?`<br><label style="cursor:pointer"><input type="checkbox" id="upfixall"> 남은 ${oms.length-odone}건도 모두 반영 완료로 체크하고 올리기</label>`:''}</div>`:''}
       <div class="small muted" style="margin-bottom:10px">${esc(reqTitle(r))} · 요청 시안 수 ${nv}안 · 파일마다 몇 번째 안인지 골라 주세요 (파일명에 _A, B안 등이 있으면 자동 선택)</div>
@@ -1338,7 +1354,7 @@ const act = {
           for(let i=0;i<rows.length;i++){const x=rows[i];const meta=await API.upload(x.file,r,'v'+n,p=>{x.p=p;const e=$('#upg'+i);e&&(e.style.width=(p*100)+'%')});meta.variant=x.variant;files.push(meta)}
           const cur=this._get(id);if(r.folderUrl)cur.folderUrl=r.folderUrl;
           let fixes=null;const rv=lastMarkRev(cur);
-          if(rv&&rv.v===n-1){const ms=(cur.marks||[]).filter(m=>m.revId===rv.id);if(fixAll)ms.forEach(m=>{if(!m.done){m.done=true;m.doneBy=ME.id;m.doneAt=now()}});fixes={revId:rv.id,total:ms.length,done:ms.filter(m=>m.done).length}}
+          if(rv&&lastVer(r)&&rv.v===lastVer(r).v){const ms=(cur.marks||[]).filter(m=>m.revId===rv.id);if(fixAll)ms.forEach(m=>{if(!m.done){m.done=true;m.doneBy=ME.id;m.doneAt=now()}});fixes={revId:rv.id,total:ms.length,done:ms.filter(m=>m.done).length}}
           cur.versions=(cur.versions||[]).concat({id:uid(),v:n,at:now(),by:ME.id,note,files,fixes});
           if(!cur.designerId)cur.designerId=ME.id;
           cur.status='delivered';addHist(cur,'deliver',`v${n} 시안을 올렸어요 (파일 ${files.length}개${fixes?` · 수정 ${fixes.done}/${fixes.total} 반영`:''})`);
@@ -1349,6 +1365,21 @@ const act = {
     window.UPADD=add;bindDrop($('#updrop'),add);draw();if(initial)add(initial);
   },
   revise(id){mkStart(id)},
+  delReq(id){
+    const r=byId('requests',id);const nf=(r.versions||[]).reduce((a,v)=>a+(v.files||[]).length,0)+(r.refs||[]).length;
+    modal('요청 삭제',`<div style="line-height:1.7"><b>${esc(reqTitle(r))}</b> (${esc(r.no)})<br>요청과 시안 ${(r.versions||[]).length}개 버전, 코멘트·수정 표시가 모두 지워져요.${DEMO?'':`<br>구글 드라이브의 이 요청 폴더(파일 ${nf}개)는 휴지통으로 옮겨져요 (30일 안에는 드라이브에서 복구 가능).`}<br><span style="color:#E5484D;font-weight:700">앱에서는 되돌릴 수 없어요.</span></div>`,
+      [['취소','sec'],['삭제','danger',async(b)=>{b.disabled=true;try{await API.removeMany('requests',[id]);closeModal();toast('요청을 삭제했어요');go('#/all')}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]]);
+  },
+  delVersion(rid,vid){
+    const r=byId('requests',rid);const v=(r.versions||[]).find(x=>x.id===vid);if(!v)return;
+    modal(`v${v.v} 시안 삭제`,`<div style="line-height:1.7">v${v.v}에 올린 파일 ${(v.files||[]).length}개와 이 버전에 표시한 수정 표시가 지워져요.${DEMO?'':'<br>구글 드라이브의 파일은 휴지통으로 옮겨져요.'}<br><span style="color:#E5484D;font-weight:700">앱에서는 되돌릴 수 없어요.</span></div>`,
+      [['취소','sec'],['삭제','danger',async(b)=>{b.disabled=true;try{await API.removeSub(rid,'version',vid);DS.v=null;DS.variant=null;closeModal();render();toast(`v${v.v}를 삭제했어요`)}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]]);
+  },
+  delComment(rid,cid){
+    const r=byId('requests',rid);const c=(r.comments||[]).find(x=>x.id===cid);if(!c)return;const nm=revMarks(r,cid).length;
+    modal(c.type==='revision'?'수정 요청 삭제':'코멘트 삭제',`<div style="line-height:1.7">“${esc(c.text.slice(0,80))}”${nm?`<br>이 수정 요청에 딸린 수정 표시 ${nm}건도 함께 지워져요.`:''}</div>`,
+      [['취소','sec'],['삭제','danger',async(b)=>{b.disabled=true;try{await API.removeSub(rid,'comment',cid);closeModal();render();toast('삭제했어요')}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]]);
+  },
   markDone(rid,mid){const x=this._get(rid);const m=(x.marks||[]).find(z=>z.id===mid);if(!m)return;m.done=!m.done;m.doneBy=ME.id;m.doneAt=now();m.at=m.at||now();this._save(x,m.done?`${m.n}번 반영 완료`:`${m.n}번 체크 해제`)},
   markReply(rid,mid){const r=byId('requests',rid);const m=(r.marks||[]).find(z=>z.id===mid);if(!m)return;
     modal(`${m.n}번 수정 사항에 답글`,`<div class="small muted" style="margin-bottom:8px">“${esc(m.text||'(설명 없음)')}”</div><textarea class="inp" id="mrp" rows="3" placeholder="예) 굵기는 Bold → SemiBold로 갈게요"></textarea>`,
@@ -1367,7 +1398,7 @@ const act = {
   reopen(id){const x=this._get(id);x.status=(x.versions||[]).length?'revision':'requested';delete x.final;addHist(x,'reopen','요청을 다시 열었어요');this._save(x,'다시 열었어요')},
   async delDraft(id){if(!confirm('임시저장한 요청을 삭제할까요?'))return;await API.remove('requests',id);FORM=null;FORM_KEY=null;toast('삭제했어요');go('#/my')},
   comment(id){
-    const el=$('#cmt');const t=(el?el.value:'').trim();if(!t)return;
+    const el=$('#cmt');const t=(el?el.value:'').trim();if(!t)return;el.value='';
     const x=this._get(id);const v=lastVer(x);
     const c={id:uid(),by:ME.id,at:now(),text:t,v:DS.v||(v?v.v:null),type:'comment'};
     if(DS.pending){Object.assign(c,DS.pending);DS.pending=null;DS.pin=false}
@@ -1422,16 +1453,17 @@ function pgDelivs(){
      <td><span class="tag">${d.cat} · ${CAT_KO[d.cat]||''}</span></td><td class="b">${esc(d.name)}</td><td class="muted">${esc(d.spec||'')}</td>
      <td class="small">${(d.fields||[]).map(f=>esc(f.label)+(f.req?'*':'')).join(', ')||'<span class="muted">없음</span>'}</td>
      <td><button class="chip ${d.active!==false?'c-done':'c-req'}" onclick="toggleDeliv('${d.id}')">${d.active!==false?'사용':'숨김'}</button></td>
-     <td style="text-align:right"><button class="btn sec sm" onclick="openDelivModal('${d.id}')">편집</button></td></tr>`).join('')}</table>
+     <td style="text-align:right;white-space:nowrap">${isAdmin()?`<button class="btn danger sm" onclick="delDeliv('${d.id}')">삭제</button> `:''}<button class="btn sec sm" onclick="openDelivModal('${d.id}')">편집</button></td></tr>`).join('')}</table>
    </div>`);
 }
 async function moveDeliv(id,dir){const list=col('deliverables').slice().sort((a,b)=>(a.order||0)-(b.order||0));const i=list.findIndex(d=>d.id===id);const j=i+dir;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];const changed=[];list.forEach((d,k)=>{if(d.order!==k){d.order=k;changed.push(d)}});render();try{for(const d of changed)await API.save('deliverables',d)}catch(e){toast(e.message,'err')}}
 async function toggleDeliv(id){const d=byId('deliverables',id);d.active=d.active===false;render();try{await API.save('deliverables',d)}catch(e){toast(e.message,'err')}}
+function delDeliv(id){const d=byId('deliverables',id);modal('제작물 삭제',`<div style="line-height:1.7"><b>${esc(d.name)}</b>을(를) 제작물 리스트에서 삭제할까요?<br>이미 이 제작물로 들어온 요청은 그대로 남아요.<br><span class="small muted">잠시 안 쓰는 거라면 ‘숨김’으로 바꾸는 방법도 있어요.</span></div>`,[['취소','sec'],['삭제','danger',async(b)=>{b.disabled=true;try{await API.removeMany('deliverables',[id]);closeModal();render();toast('삭제했어요')}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]])}
 let DF=null;
 function openDelivModal(id){
   const d=id?byId('deliverables',id):null;
   DF=d?JSON.parse(JSON.stringify(d)):{id:'d_'+uid(),cat:'ONSITE',name:'',spec:'',fields:[],order:col('deliverables').length,active:true};
-  modal(d?'제작물 편집':'제작물 추가',`<div id="dfbody"></div>`,[...(d?[['삭제','danger',async()=>{if(!confirm('이 제작물을 삭제할까요? 기존 요청 기록에는 남아 있어요.'))return;await API.remove('deliverables',d.id);closeModal();render();toast('삭제했어요')}]]:[]),['취소','sec'],['저장','pri',async()=>{
+  modal(d?'제작물 편집':'제작물 추가',`<div id="dfbody"></div>`,[...(d&&isAdmin()?[['삭제','danger',()=>{closeModal();delDeliv(d.id)}]]:[]),['취소','sec'],['저장','pri',async()=>{
     readDF();if(!DF.name.trim())return toast('제작물 이름을 입력해 주세요','err');
     DF.fields=DF.fields.filter(f=>f.label.trim());DF.fields.forEach((f,i)=>{if(!f.k)f.k='f'+uid().slice(-5)});
     try{await API.save('deliverables',DF);closeModal();render();toast('저장했어요')}catch(e){toast(e.message,'err')}}]],{wide:true});
@@ -1462,8 +1494,18 @@ function pgProjects(){
     <div style="display:flex;align-items:center;padding:14px 18px"><div class="h2">프로젝트 ${list.length}개</div><button class="btn pri sm" style="margin-left:auto" onclick="openProjectModal()">＋ 프로젝트 추가</button></div>
     ${list.length?`<table><tr><th>프로젝트</th><th>코드</th><th>클라이언트</th><th>요청</th><th>상태</th><th></th></tr>
     ${list.map(p=>{const rs=col('requests').filter(r=>r.projectId===p.id);return `<tr><td class="b">${esc(p.name)}</td><td class="muted">${esc(p.code||'')}</td><td>${esc(p.client||'')}</td><td>${rs.length}건 <span class="small muted">(진행 ${rs.filter(r=>ACTIVE_ST.includes(r.status)).length})</span></td>
-     <td><span class="chip ${p.active!==false?'c-done':'c-req'}">${p.active!==false?'진행':'종료'}</span></td><td style="text-align:right"><button class="btn sec sm" onclick="openProjectModal('${p.id}')">편집</button></td></tr>`}).join('')}</table>`:'<div class="empty">프로젝트를 추가해 주세요</div>'}
+     <td><span class="chip ${p.active!==false?'c-done':'c-req'}">${p.active!==false?'진행':'종료'}</span></td><td style="text-align:right;white-space:nowrap">${isAdmin()?`<button class="btn danger sm" onclick="delProject('${p.id}')">삭제</button> `:''}<button class="btn sec sm" onclick="openProjectModal('${p.id}')">편집</button></td></tr>`}).join('')}</table>`:'<div class="empty">프로젝트를 추가해 주세요</div>'}
    </div>`);
+}
+function delProject(id){
+  const p=byId('projects',id);const rs=col('requests').filter(r=>r.projectId===id);
+  modal('프로젝트 삭제',`<div style="line-height:1.7"><b>${esc(p.name)}</b> 프로젝트를 삭제할까요?</div>
+   ${rs.length?`<div style="margin-top:12px;padding:12px;background:#F7F8FA;border-radius:10px;font-size:13px;line-height:1.9">이 프로젝트에 요청이 <b>${rs.length}건</b> 있어요.<br>
+    <label><input type="radio" name="pjdel" value="keep" checked> 프로젝트만 삭제 (요청은 남기고 ‘프로젝트 미지정’으로 표시)</label><br>
+    <label><input type="radio" name="pjdel" value="all"> 요청 ${rs.length}건까지 모두 삭제${DEMO?'':' (드라이브 폴더는 휴지통으로)'}</label></div>`:''}
+   <div style="margin-top:10px;color:#E5484D;font-weight:700;font-size:13px">앱에서는 되돌릴 수 없어요.</div>`,
+   [['취소','sec'],['삭제','danger',async(b)=>{const all=($('input[name=pjdel]:checked')||{}).value==='all';b.disabled=true;
+     try{if(all&&rs.length)await API.removeMany('requests',rs.map(r=>r.id));await API.removeMany('projects',[id]);closeModal();render();toast(all?`프로젝트와 요청 ${rs.length}건을 삭제했어요`:'프로젝트를 삭제했어요')}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]]);
 }
 function openProjectModal(id,fromForm){
   const p=id?byId('projects',id):null;
@@ -1472,7 +1514,7 @@ function openProjectModal(id,fromForm){
     <div><div class="fl">프로젝트 코드</div><input class="inp" id="pj_code" value="${esc(p?p.code||'':'')}" placeholder="MARPLE WORKS 코드 (예) LG0001)"></div>
     <div><div class="fl">클라이언트</div><input class="inp" id="pj_client" value="${esc(p?p.client||'':'')}" placeholder="예) 메가존클라우드"></div>
     ${p?`<label style="font-size:13px"><input type="checkbox" id="pj_active" ${p.active!==false?'checked':''}> 진행 중 (끄면 요청 화면 목록에서 숨겨져요)</label>`:''}</div>`,
-   [['취소','sec'],['저장','pri',async()=>{const name=$('#pj_name').value.trim();if(!name)return toast('프로젝트 이름을 입력해 주세요','err');
+   [...(p&&isAdmin()?[['삭제','danger',()=>delProject(p.id)]]:[]),['취소','sec'],['저장','pri',async()=>{const name=$('#pj_name').value.trim();if(!name)return toast('프로젝트 이름을 입력해 주세요','err');
      const x=p?Object.assign({},p):{id:'p_'+uid(),createdAt:now(),createdBy:ME.id,active:true};
      Object.assign(x,{name,code:$('#pj_code').value.trim(),client:$('#pj_client').value.trim()});if(p)x.active=$('#pj_active').checked;
      try{await API.save('projects',x);closeModal();if(fromForm&&FORM)FORM.projectId=x.id;render();toast('저장했어요')}catch(e){toast(e.message,'err')}}]]);
@@ -1496,9 +1538,15 @@ function pgMembers(){
     <table><tr><th>이름</th><th>아이디</th><th>직급</th><th>팀</th><th>본부</th><th>역할</th><th>이메일</th><th>상태</th><th></th></tr>
     ${list.map(m=>`<tr style="${m.active===false?'opacity:.5':''}"><td><span style="display:inline-flex;align-items:center;gap:8px">${avatar(m.id,26)}<b>${esc(m.name)}</b></span></td><td class="muted">${esc(m.loginId)}</td><td>${esc(m.position||'')}</td><td>${esc(m.team||'')}</td><td class="muted">${esc(m.dept||'')}</td>
      <td><span class="tag" style="${m.role==='designer'?'background:#F1ECFE;color:#7C3AED':m.role==='admin'?'background:#111;color:#fff':'background:#E8F6FD;color:#0084C2'}">${ROLES[m.role]}</span></td><td class="small muted">${esc(m.email||'')}</td>
-     <td><span class="chip ${m.active!==false?'c-done':'c-req'}">${m.active!==false?'사용':'중지'}</span></td><td style="text-align:right"><button class="btn sec sm" onclick="openMemberModal('${m.id}')">편집</button></td></tr>`).join('')}</table>
+     <td><span class="chip ${m.active!==false?'c-done':'c-req'}">${m.active!==false?'사용':'중지'}</span></td><td style="text-align:right;white-space:nowrap">${isAdmin()&&m.id!==ME.id?`<button class="btn danger sm" onclick="delMember('${m.id}')">삭제</button> `:''}<button class="btn sec sm" onclick="openMemberModal('${m.id}')">편집</button></td></tr>`).join('')}</table>
    </div>`);
   bindDrop($('#mdrop'),importMembers);
+}
+function delMember(id){
+  const m=byId('members',id);if(!m)return;if(id===ME.id)return toast('내 계정은 삭제할 수 없어요','err');
+  const n=col('requests').filter(r=>r.requesterId===id||r.designerId===id).length;
+  modal('멤버 삭제',`<div style="line-height:1.7"><b>${esc(m.name)}</b> (${esc(m.loginId)}) 계정을 삭제할까요? 더 이상 로그인할 수 없어요.${n?`<br>이 사람이 요청했거나 담당한 요청 ${n}건은 그대로 남고, 이름은 ‘—’로 보여요.`:''}<br><span class="small muted">잠시 쉬는 경우라면 삭제 대신 편집에서 ‘사용’ 체크를 끄는 게 좋아요.</span><br><span style="color:#E5484D;font-weight:700">앱에서는 되돌릴 수 없어요.</span></div>`,
+   [['취소','sec'],['삭제','danger',async(b)=>{b.disabled=true;try{await API.removeMany('members',[id]);closeModal();render();toast(`${m.name}님을 삭제했어요`)}catch(e){b.disabled=false;toast('삭제하지 못했어요: '+e.message,'err')}}]]);
 }
 function openMemberModal(id){
   const m=id?byId('members',id):null;
@@ -1513,7 +1561,7 @@ function openMemberModal(id){
     <div style="grid-column:span 2"><div class="fl">프로필 색</div><div style="display:flex;gap:6px">${PALETTE.map(c=>`<label><input type="radio" name="mm_color" value="${c}" ${(m?m.color:PALETTE[0])===c?'checked':''} style="display:none"><span class="sw" style="background:${c};${(m?m.color:PALETTE[0])===c?'outline:2px solid #111':''}" onclick="$$('.sw').forEach(x=>x.style.outline='');this.style.outline='2px solid #111'"></span></label>`).join('')}</div></div>
     ${m?`<label style="font-size:13px"><input type="checkbox" id="mm_active" ${m.active!==false?'checked':''}> 사용</label><label style="font-size:13px"><input type="checkbox" id="mm_reset"> 비밀번호를 1234로 초기화</label>`:`<div class="small muted" style="grid-column:span 2">처음 비밀번호는 1234 예요. 로그인 후 바꾸게 안내해 주세요.</div>`}
    </div>`,
-   [['취소','sec'],['저장','pri',async()=>{
+   [...(m&&isAdmin()&&m.id!==ME.id?[['삭제','danger',()=>delMember(m.id)]]:[]),['취소','sec'],['저장','pri',async()=>{
      const name=$('#mm_name').value.trim(),loginId=$('#mm_id').value.trim();if(!name||!loginId)return toast('이름과 아이디를 입력해 주세요','err');
      if(col('members').some(x=>x.loginId===loginId&&(!m||x.id!==m.id)))return toast('이미 있는 아이디예요','err');
      const x=m?Object.assign({},m):{id:'m_'+uid(),active:true,pwHash:await sha256('1234')};
