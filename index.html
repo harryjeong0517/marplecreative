@@ -308,6 +308,14 @@ button.v3pill:hover{background:rgba(17,24,39,.92)}.v3pill.on{background:#009BDF;
 .v3hqbtn{background:#111827;color:#fff;border-color:#111827}.v3hqbtn:hover{background:#000}
 .v3load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#CBD5E1;font-size:13px;z-index:2;background:#0E121B;text-align:center;padding:20px}.v3load b{color:#fff;font-size:15px}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#009BDF;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.v3seg{display:inline-flex;background:rgba(255,255,255,.95);border-radius:999px;padding:3px;gap:2px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.v3seg button{font-size:12.5px;font-weight:800;color:#4B5563;padding:6px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}.v3seg button.on{background:#111827;color:#fff}
+.v3seg i{font-style:normal;font-size:9.5px;background:#F59E0B;color:#fff;border-radius:4px;padding:1px 4px}.v3seg em{font-style:normal;color:#16A34A}.v3seg button.on em{color:#86EFAC}
+.v3flat.rv{background:#FFFBEB;box-shadow:inset 0 0 0 1px #FCD34D}.v3flat.rv b{color:#92400E}
+.v3d.v3cmp{display:grid;grid-template-columns:1fr 1fr;gap:2px}.v3half{position:relative;min-width:0;overflow:hidden;background:#0E121B}
+.v3tag{background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.18)}.v3tag.rv{background:#F59E0B;color:#fff}
+.v3cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}.v3cbar select{height:32px;padding:0 8px;font-size:13px;font-weight:700;width:auto;min-width:110px;flex:none}.v3cbar>*{flex:none}
+.v3note{font-size:12px;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:6px 10px}
 .v3list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .v3it{display:flex;gap:10px;align-items:center;padding:7px;border-radius:11px;cursor:pointer;border:1px solid transparent}.v3it:hover{background:#F6F7F9}.v3it.on{background:#E8F6FD;border-color:#009BDF}
 .v3it b{font-size:13px}.v3th{width:84px;height:56px;border-radius:7px;background:#E5E7EB;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9CA3AF}.v3th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2193,9 +2201,14 @@ function screenMat(art){return new T.MeshStandardMaterial({color:0x000000,emissi
 /* ---------- 장면 ----------  P={img, w, h (m), env}  → {s, fov, pos, look, face} */
 const SC={
  xb(P){const w=P.w||.6,h=P.h||1.8;const s=stage('hall',P.env);wall(s,-3,'#E7EAEE');const g=new T.Group();const art=crop(P.img,w/h);
-   const b=printBox(w,h,.004,art);b.position.set(0,h/2+.1,0);g.add(b);const pm=std({color:'#1F2937',metalness:.7,roughness:.3});const L=Math.hypot(w,h);
-   [1,-1].forEach(a=>g.add(mesh(new T.CylinderGeometry(.008,.008,L,8),pm,{y:h/2+.1,z:-.04,rz:Math.atan2(w,h)*a})));
-   g.add(mesh(new T.CylinderGeometry(.012,.012,.6,8),pm,{y:.32,z:-.05}));[0,2.1,4.2].forEach(r=>g.add(mesh(new T.CylinderGeometry(.008,.008,.42,8),pm,{x:Math.sin(r)*.18,y:.08,z:-.05+Math.cos(r)*.18,rx:Math.cos(r)*1.15,rz:-Math.sin(r)*1.15})));
+   const b0=.16;const b=printBox(w,h,.004,art);b.position.set(0,h/2+b0,0);g.add(b);const pm=std({color:'#C9CED6',metalness:.85,roughness:.28}),cap=std({color:'#2B2F36',roughness:.6});
+   const V=(x,y,z)=>new T.Vector3(x,y,z),hub=V(0,b0+h*.42,-.075),z0=-.012;const rod=pts=>g.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),48,.0075,10),pm,{}));
+   [-1,1].forEach(a=>{const tp=V(a*(w/2-.012),b0+h-.012,z0),bt=V(a*(w/2-.012),b0+.012,z0),ft=V(a*(w/2+.07),.012,.06);
+     const m1=hub.clone().lerp(tp,.5);m1.z-=.035;rod([hub.clone(),m1,tp]);const m2=hub.clone().lerp(bt,.5);m2.z-=.03;rod([hub.clone(),m2,bt,ft]);
+     g.add(mesh(new T.SphereGeometry(.013,12,8),cap,{x:ft.x,y:ft.y,z:ft.z}));
+     [tp,bt].forEach(p=>g.add(mesh(new T.CylinderGeometry(.011,.011,.014,14),pm,{x:p.x,y:p.y,z:p.z+.002,rx:Math.PI/2})))});
+   const rf=V(0,.012,-Math.max(.38,h*.24)),rm=hub.clone().lerp(rf,.5);rm.z-=.02;rod([hub.clone(),rm,rf]);g.add(mesh(new T.SphereGeometry(.013,12,8),cap,{x:rf.x,y:rf.y,z:rf.z}));
+   g.add(mesh(new T.CylinderGeometry(.026,.026,.034,20),std({color:'#4B5563',metalness:.6,roughness:.35}),{y:hub.y,z:hub.z,rx:Math.PI/2}));
    g.rotation.y=-.35;s.add(g);spot(s,0,1,0);
    return {s,fov:30,pos:[1.3,1.3,4.0],look:[0,h*.5+.05,0],face:-.35}},
  banner(P){const w=P.w||5,h=P.h||.9;const s=stage('hall',P.env);wall(s,-.02,'#DCD8D0');const cy=Math.max(2.3,h/2+1.5);const b=printBox(w,h,.004,crop(P.img,w/h,2600),{edge:'#eee'});b.position.set(0,cy,.02);s.add(b);
@@ -2329,7 +2342,7 @@ async function hq(key,P,W,H,o={},onp){await ensurePT();const cvs=document.create
     return cvs.toDataURL(o.type||'image/png',o.q)}
   finally{try{pt.dispose()}catch(e){}dispose(sc.s);r.dispose();try{r.forceContextLoss()}catch(e){}}}
 /* 상호작용 뷰어 */
-function viewer(host){let r=null,sc=null,cam=null,ctl=null,raf=0,cur=null;
+function viewer(host){let r=null,sc=null,cam=null,ctl=null,raf=0,cur=null,hook=null,syncing=false;
   const fit=()=>{const W=host.clientWidth||800,H=host.clientHeight||500;return [W,H]};
   const draw=()=>{if(r&&sc&&cam)paint(r,sc,cam)};
   const loop=()=>{raf=0;if(ctl&&ctl.update())draw()};
@@ -2338,7 +2351,7 @@ function viewer(host){let r=null,sc=null,cam=null,ctl=null,raf=0,cur=null;
       if(r.domElement.parentNode!==host)host.appendChild(r.domElement);r.setSize(W,H,false);
       const prev=keepCam&&cam&&cur===key?{p:cam.position.clone(),t:ctl.target.clone()}:null;if(sc)dispose(sc.s);sc=SC[key](P);cur=key;
       cam=camOf(sc,W,H);if(ctl)ctl.dispose();ctl=new OC(cam,r.domElement);ctl.target.set(...sc.look);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;
-      const dist=cam.position.distanceTo(ctl.target);ctl.minDistance=dist*.35;ctl.maxDistance=dist*2.2;ctl.addEventListener('change',()=>{draw();if(!raf)raf=requestAnimationFrame(loop)});
+      const dist=cam.position.distanceTo(ctl.target);ctl.minDistance=dist*.35;ctl.maxDistance=dist*2.2;ctl.addEventListener('change',()=>{draw();if(!raf)raf=requestAnimationFrame(loop);if(hook&&!syncing)hook()});
       if(prev){cam.position.copy(prev.p);ctl.target.copy(prev.t)}ctl.update();draw()},
     attach(h){host=h;if(r&&r.domElement.parentNode!==host){host.appendChild(r.domElement);this.resize()}},
     resize(){if(!r)return;const [W,H]=fit();r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();draw()},
@@ -2347,6 +2360,8 @@ function viewer(host){let r=null,sc=null,cam=null,ctl=null,raf=0,cur=null;
     zoom(f){if(!cam)return;const d=cam.position.clone().sub(ctl.target).multiplyScalar(f);const L=d.length();if(L<ctl.minDistance||L>ctl.maxDistance)return;cam.position.copy(ctl.target).add(d);ctl.update();draw()},
     png(){draw();return r?r.domElement.toDataURL('image/png'):''},
     cam(){return cam&&ctl?{p:cam.position.toArray(),t:ctl.target.toArray()}:null},
+    onMove(fn){hook=fn},
+    setCam(c){if(!cam||!ctl||!c)return;syncing=true;cam.position.fromArray(c.p);ctl.target.fromArray(c.t);ctl.update();draw();syncing=false},
     get key(){return cur},get host(){return host}
   }}
 return {ensure,ensurePT,keyOf,still,hq,viewer,SCENE_NM,get ready(){return !!T}};
@@ -2354,15 +2369,22 @@ return {ensure,ensurePT,keyOf,still,hq,viewer,SCENE_NM,get ready(){return !!T}};
 
 /* ---------- 3D 미리보기 (상세 화면) ---------- */
 let V3=null,V3SIG='',V3ERR={};const V3IMG={},V3TH={};
-function v3State(){if(!DS.v3)DS.v3={on:false,did:null,env:'auto'};return DS.v3}
-function v3Items(r){const files=finalFiles(r);const pool=files.filter(f=>isImg(f)||!f.local);
+function v3State(){if(!DS.v3)DS.v3={on:false,did:null,env:'auto',v:null,cmp:false,cv:null,sync:true};return DS.v3}
+function v3Vers(r){return (r.versions||[]).map(x=>x.v)}
+function v3IsFinal(r,v){return r.status==='done'&&!!r.final&&r.final.v===v}
+function v3Ver(r){const st=v3State(),vs=v3Vers(r);const fk=r.status==='done'&&r.final?r.final.v:null;if(st.fk!==fk){if(fk!=null&&st.fk!==undefined)st.v=fk;st.fk=fk}if(!vs.includes(st.v))st.v=(r.status==='done'&&r.final&&vs.includes(r.final.v))?r.final.v:(vs.includes(DS.v)?DS.v:vs[vs.length-1]);return st.v}
+function v3CmpVer(r){const st=v3State(),v=v3Ver(r),c=v3Vers(r).filter(x=>x!==v);if(!c.includes(st.cv)){const lo=c.filter(x=>x<v);st.cv=lo.length?lo[lo.length-1]:c[0]}return st.cv}
+function v3Files(r,v){const x=(r.versions||[]).find(y=>y.v===v)||lastVer(r);if(!x)return [];let fs=x.files||[];if(r.final&&r.final.v===x.v&&r.final.variant&&r.final.variant!=='*'){const f=fs.filter(y=>(y.variant||'-')===r.final.variant||(y.variant||'-')==='-');if(f.length)fs=f}return fs}
+function v3FileById(r,id){for(const x of r.versions||[]){const f=(x.files||[]).find(y=>y.id===id);if(f)return f}return null}
+const v3EK=(slot,it)=>slot+'|'+it.did+'|'+(it.f&&it.f.id);
+function v3Items(r,v){const files=v3Files(r,v??v3Ver(r));const pool=files.filter(f=>isImg(f)||!f.local);
   return (r.items||[]).map((did,i)=>{const d=delivOf(did);const pick=(r.m3d||{})[did];let f=files.find(x=>x.id===pick);
     if(!f&&d){const nm=d.name.replace(/\s/g,'').split('·')[0];f=pool.find(x=>(x.name||'').replace(/\s/g,'').includes(nm))}
     if(!f)f=pool[i%Math.max(1,pool.length)]||files[0];return {did,d,f,key:M3D.keyOf(d)}})}
 function v3Params(r,it,img){const sz=slideSize({did:it.did},r.vals||{},true);const P={img,env:v3State().env==='auto'?null:v3State().env};
   if(sz.unit==='mm'){P.w=sz.w/1000;P.h=sz.h/1000}else{P.asp=sz.w/sz.h;P.px=true}if(it.key==='leaf'&&!(P.w>.25)){P.w=.297;P.h=.21}return P}
 function v3SizeText(r,did){const s=slideSize({did},r.vals||{},true);return `${s.w} × ${s.h} ${s.unit}`}
-async function v3Img(r,f){if(!f)throw new Error('컨펌된 시안 파일이 없어요');if(V3IMG[f.id])return V3IMG[f.id];
+async function v3Img(r,f){if(!f)throw new Error('시안 파일이 없어요');if(V3IMG[f.id])return V3IMG[f.id];
   V3IMG[f.id]=(async()=>{let url;
     if(f.local){if(!isImg(f))throw new Error('이미지(JPG·PNG) 시안만 3D로 볼 수 있어요');url=await blobUrl(f.id);if(!url)throw new Error('이 브라우저에 파일이 없어요')}
     else{let d;try{d=await API.call('imageData',{fileId:f.fileId,w:2048})}catch(e){if(/알 수 없는 요청/.test(e.message))throw new Error('Code.gs를 새 버전으로 배포하면 3D 미리보기를 쓸 수 있어요');throw e}url=`data:${d.mime};base64,${d.b64}`}
@@ -2370,32 +2392,49 @@ async function v3Img(r,f){if(!f)throw new Error('컨펌된 시안 파일이 없�
     const k=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c})();
   V3IMG[f.id].catch(()=>delete V3IMG[f.id]);return V3IMG[f.id]}
 function v3Tabs(r){const st=v3State();return `<div class="v3tabs"><button class="${st.on?'':'on'}" onclick="v3State().on=false;render()">${ic('image',15)} 시안 · 구성안</button><button class="${st.on?'on':''}" onclick="v3State().on=true;render()">${ic('expand',15)} 3D 미리보기 <i>NEW</i></button></div>`}
-function v3HTML(r){const st=v3State();const its=v3Items(r);if(!its.length)return '<div class="card empty">제작물이 없어요</div>';
-  if(!its.some(x=>x.did===st.did))st.did=its[0].did;const it=its.find(x=>x.did===st.did);const fin=(r.versions||[]).find(v=>v.v===(r.final&&r.final.v));
-  return `<div class="v3d" id="v3d"><div class="v3c" id="v3c"></div>
-   <div class="v3ov tl">${[['auto','기본 장면'],['studio','흰 배경'],['dark','어두운 행사장']].map(([k,n])=>`<button class="v3chip ${st.env===k?'on':''}" onclick="v3State().env='${k}';render()">${n}</button>`).join('')}</div>
-   <div class="v3ov bc"><span class="v3pill" title="마우스로 끌면 돌아가요 · 휠로 확대">${ic('undo',14)} 드래그로 회전</span><button class="v3pill" onclick="V3&&V3.view('front')">정면</button><button class="v3pill" onclick="V3&&V3.view('diag')">45°</button><button class="v3pill" onclick="V3&&V3.view('side')">측면</button><button class="v3pill" onclick="V3&&V3.zoom(1.2)">${ic('minus',14)}</button><button class="v3pill" onclick="V3&&V3.zoom(.83)">${ic('plus',14)}</button></div>
-   <div class="v3ov bl v3flat">${it.f?`<span class="v3ft" data-v3flat="${it.f.id}"></span>`:''}<div><b>컨펌 시안 v${r.final?r.final.v:''}</b><br><span>${fin?fmtD(r.doneAt||fin.at):''} ${esc(mname((r.history||[]).filter(h=>h.type==='done').slice(-1)[0]?.by||r.requesterId))} 컨펌 · ${esc(M3D.SCENE_NM[it.key]||'')}</span></div></div>
-   <div class="v3load" id="v3load">${V3ERR[it.did]?`<b>3D를 만들지 못했어요</b><span>${esc(V3ERR[it.did])}</span>`:`<span class="spin"></span><span>3D 장면을 만드는 중…</span>`}</div>
-  </div>
-  <div class="card" style="padding:14px 16px"><div class="h2" style="margin-bottom:10px">이 요청의 제작물 <span class="small muted" style="font-weight:600">${its.length}종 · 컨펌된 시안이 자동으로 입혀져요</span></div>
+function v3HTML(r){const st=v3State();const v=v3Ver(r),vs=v3Vers(r);const its=v3Items(r,v);if(!its.length)return '<div class="card empty">제작물이 없어요</div>';
+  if(!its.some(x=>x.did===st.did))st.did=its[0].did;const it=its.find(x=>x.did===st.did);const fin=v3IsFinal(r,v);const cmp=st.cmp&&vs.length>1;
+  const vinfo=vv=>{const x=(r.versions||[]).find(y=>y.v===vv);const f=v3IsFinal(r,vv);const dn=(r.history||[]).filter(h=>h.type==='done').slice(-1)[0];return f?`${fmtD(r.doneAt||(x&&x.at)||'')} ${esc(mname(dn?.by||r.requesterId))} 컨펌`:`${x?fmtD(x.at):''} ${esc(mname((x&&x.by)||r.designerId))} 업로드`};
+  const badge=(vv,ii,top)=>{const f=v3IsFinal(r,vv);return `<div class="v3ov bl v3flat ${f?'':'rv'}"${top?' style="top:56px;bottom:auto"':''}>${ii&&ii.f?`<span class="v3ft" data-v3flat="${ii.f.id}"></span>`:''}<div><b>${f?`컨펌 시안 v${vv}`:`검토 중 시안 v${vv}`}</b>${f?'':' · 아직 컨펌 전'}<br><span>${vinfo(vv)} · ${esc(M3D.SCENE_NM[it.key]||'')}</span></div></div>`};
+  const load=(id,ek)=>`<div class="v3load" id="${id}">${V3ERR[ek]?`<b>3D를 만들지 못했어요</b><span>${esc(V3ERR[ek])}</span>`:`<span class="spin"></span><span>3D 장면을 만드는 중…</span>`}</div>`;
+  const envs=[['auto','기본 장면'],['studio','흰 배경'],['dark','어두운 행사장']].map(([k,n])=>`<button class="v3chip ${st.env===k?'on':''}" onclick="v3State().env='${k}';render()">${n}</button>`).join('');
+  const views=`<span class="v3pill" title="마우스로 끌면 돌아가요 · 휠로 확대">${ic('undo',14)} 드래그로 회전</span><button class="v3pill" onclick="v3View('front')">정면</button><button class="v3pill" onclick="v3View('diag')">45°</button><button class="v3pill" onclick="v3View('side')">측면</button><button class="v3pill" onclick="v3Zoom(1.2)">${ic('minus',14)}</button><button class="v3pill" onclick="v3Zoom(.83)">${ic('plus',14)}</button>`;
+  const last=vs[vs.length-1];
+  const seg=`<div class="v3seg">${vs.map(x=>`<button class="${x===v?'on':''}" onclick="v3State().v=${x};render()">v${x}${v3IsFinal(r,x)?' <em>✓</em>':x===last?' <i>최신</i>':''}</button>`).join('')}</div>${vs.length>1?`<button class="v3pill" onclick="v3State().cmp=true;render()">⇆ 버전 비교</button>`:''}`;
+  let top='',stage='';
+  if(cmp){const cv=v3CmpVer(r);const itB=v3Items(r,cv).find(x=>x.did===it.did)||it;
+    top=`<div class="card v3cbar"><b style="font-size:14px">버전 비교</b><select class="inp" onchange="v3State().cv=+this.value;render()">${vs.filter(x=>x!==v).map(x=>`<option value="${x}" ${x===cv?'selected':''}>v${x}${v3IsFinal(r,x)?' (컨펌)':''}</option>`).join('')}</select><span class="muted">⇆</span><select class="inp" onchange="v3State().v=+this.value;render()">${vs.filter(x=>x!==cv).map(x=>`<option value="${x}" ${x===v?'selected':''}>v${x}${v3IsFinal(r,x)?' (컨펌)':x===last?' (최신)':''}</option>`).join('')}</select>
+      <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700"><input type="checkbox" ${st.sync?'checked':''} onchange="v3State().sync=this.checked;v3SyncBind()"> 같이 돌리기</label><span class="small muted">한쪽을 돌리면 다른 쪽도 같은 각도로 따라와요</span>
+      <div style="margin-left:auto;display:flex;gap:6px;align-items:center">${envs.replace(/v3chip/g,'v3chip')}<button class="btn sec sm" onclick="v3State().cmp=false;render()">비교 닫기</button></div></div>`;
+    stage=`<div class="v3d v3cmp" id="v3d"><div class="v3half"><div class="v3c" id="v3cB"></div><div class="v3ov tl"><span class="v3tag ${v3IsFinal(r,cv)?'':'rv'}">v${cv}</span></div>${badge(cv,itB,1)}${load('v3loadB',v3EK('B',itB))}</div>
+      <div class="v3half"><div class="v3c" id="v3c"></div><div class="v3ov tl"><span class="v3tag ${fin?'':'rv'}">v${v}${v===last&&!fin?' 최신':''}</span></div>${badge(v,it,1)}${load('v3load',v3EK('A',it))}</div><div class="v3ov" style="left:50%;transform:translateX(-50%);bottom:14px">${views}</div></div>`}
+  else stage=`<div class="v3d" id="v3d"><div class="v3c" id="v3c"></div><div class="v3ov tl">${seg}</div><div class="v3ov tr">${envs}</div><div class="v3ov bc">${views}</div>${badge(v,it)}${load('v3load',v3EK('A',it))}</div>`;
+  return `${top}${stage}
+  <div class="card" style="padding:14px 16px"><div class="h2" style="margin-bottom:10px">이 요청의 제작물 <span class="small muted" style="font-weight:600">${its.length}종 · v${v} 시안이 자동으로 입혀져요${fin?'':' (검토 중)'}</span></div>
    <div class="v3list">${its.map(x=>`<div class="v3it ${x.did===st.did?'on':''}" onclick="v3State().did='${x.did}';render()"><div class="v3th" data-v3th="${x.did}"></div><div style="min-width:0;flex:1"><b>${esc(x.d?x.d.name:'제작물')}</b><div class="small muted">${v3SizeText(r,x.did)}</div>
-     ${finalFiles(r).length>1?`<select class="inp v3sel" onclick="event.stopPropagation()" onchange="v3Pick('${r.id}','${x.did}',this.value)" title="입힐 시안 파일">${finalFiles(r).map(f=>`<option value="${f.id}" ${x.f&&x.f.id===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}</div></div>`).join('')}</div></div>
-  <div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="h2" style="font-size:14px;margin-right:6px">내보내기</div>
+     ${v3Files(r,v).length>1?`<select class="inp v3sel" onclick="event.stopPropagation()" onchange="v3Pick('${r.id}','${x.did}',this.value)" title="입힐 시안 파일">${v3Files(r,v).map(f=>`<option value="${f.id}" ${x.f&&x.f.id===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}</div></div>`).join('')}</div></div>
+  <div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="h2" style="font-size:14px;margin-right:6px">내보내기${cmp?` <span class="small muted" style="font-weight:600">· 오른쪽 v${v} 기준</span>`:''}</div>
    <button class="btn v3hqbtn" onclick="v3Hq('${r.id}')" title="지금 돌려 놓은 각도 그대로, 빛 반사를 실제처럼 계산해서 그려요">✦ <span>고화질 렌더 (지금 각도)</span></button>
    <button class="btn pri" onclick="v3Pdf('${r.id}')">${ic('pdf',15)}<span>PDF 다운로드 (제작물 ${its.length}종)</span></button><button class="btn sec" onclick="v3Png('${r.id}')">${ic('image',15)}<span>지금 화면 PNG 저장</span></button>
    <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" ${st.hqPdf!==false?'checked':''} onchange="v3State().hqPdf=this.checked"> PDF 큰 컷을 고화질로</label>
-   <span class="small muted" style="margin-left:auto">제작물마다 1장 · 3D 큰 컷 + 정면·45°·측면 + 컨펌 시안 + 사양표</span></div>`}
-async function v3Pick(rid,did,fid){const r=byId('requests',rid);if(!r)return;const x=JSON.parse(JSON.stringify(r));x.m3d=Object.assign({},x.m3d||{},{[did]:fid});delete V3ERR[did];try{await API.save('requests',x)}catch(e){toast(e.message,'err')}render()}
-async function v3Mount(r){const host=$('#v3c');if(!host)return;if(V3HQ&&!$('#v3hq')){if(V3HQ.did===v3State().did&&V3HQ.html)v3HqBox(V3HQ.html,V3HQ.done);else v3HqClose()}const st=v3State();const it=v3Items(r).find(x=>x.did===st.did);if(!it)return;
-  $$('[data-v3flat]').forEach(async e=>{try{const c=await v3Img(r,it.f);e.innerHTML='';const k=document.createElement('img');k.src=c.toDataURL('image/jpeg',.7);e.appendChild(k)}catch(_){}});
-  const sig=[r.id,it.did,it.f&&it.f.id,st.env,JSON.stringify((r.vals||{})[it.did]||{})].join('|');
-  if(!V3){try{await M3D.ensure()}catch(e){V3ERR[it.did]='3D 엔진을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요';const l=$('#v3load');if(l)l.innerHTML=`<b>3D를 만들지 못했어요</b><span>${esc(V3ERR[it.did])}</span>`;return}V3=M3D.viewer(host)}
-  V3.attach(host);
-  if(sig===V3SIG&&!V3ERR[it.did]){const l=$('#v3load');if(l)l.style.display='none';V3.resize()}
-  else{V3SIG=sig;try{const img=await v3Img(r,it.f);if(V3SIG!==sig)return;const keep=V3.key===it.key&&V3._did===it.did;await V3.show(it.key,v3Params(r,it,img),keep);V3._did=it.did;delete V3ERR[it.did];const l=$('#v3load');if(l)l.style.display='none'}
-    catch(e){V3ERR[it.did]=e.message;V3SIG='';const l=$('#v3load');if(l)l.innerHTML=`<b>3D를 만들지 못했어요</b><span>${esc(e.message)}</span>`}}
-  v3Thumbs(r)}
+   ${fin?`<span class="small muted" style="margin-left:auto">제작물마다 1장 · 3D 큰 컷 + 정면·45°·측면 + 시안 + 사양표</span>`:`<span class="v3note" style="margin-left:auto">컨펌 전이라 PDF·이미지에 <b>"검토용 (컨펌 전)"</b> 표시가 들어가요</span>`}</div>`}
+async function v3Pick(rid,did,fid){const r=byId('requests',rid);if(!r)return;const x=JSON.parse(JSON.stringify(r));x.m3d=Object.assign({},x.m3d||{},{[did]:fid});try{await API.save('requests',x)}catch(e){toast(e.message,'err')}render()}
+let V3B=null;
+function v3View(n){const st=v3State();if(V3)V3.view(n);if(st.cmp&&V3B&&$('#v3cB')&&!st.sync)V3B.view(n)}
+function v3Zoom(f){const st=v3State();if(V3)V3.zoom(f);if(st.cmp&&V3B&&$('#v3cB')&&!st.sync)V3B.zoom(f)}
+function v3SyncBind(){const st=v3State();const on=!!(st.cmp&&st.sync&&V3&&V3B&&$('#v3cB'));if(V3)V3.onMove(on?()=>{if($('#v3cB'))V3B.setCam(V3.cam())}:null);if(V3B)V3B.onMove(on?()=>{if($('#v3c'))V3.setCam(V3B.cam())}:null);if(on)V3B.setCam(V3.cam())}
+async function v3Show(slot,host,lid,r,it){const st=v3State();let V=slot==='A'?V3:V3B;if(!V){V=M3D.viewer(host);if(slot==='A')V3=V;else V3B=V}
+  V.attach(host);const ek=v3EK(slot,it);const sig=[r.id,it.did,it.f&&it.f.id,st.env,JSON.stringify((r.vals||{})[it.did]||{})].join('|');
+  if(sig===V._sig&&!V3ERR[ek]){const l=$(lid);if(l)l.style.display='none';V.resize();return}
+  V._sig=sig;try{const img=await v3Img(r,it.f);if(V._sig!==sig)return;const keep=V.key===it.key&&V._did===it.did;await V.show(it.key,v3Params(r,it,img),keep);V._did=it.did;delete V3ERR[ek];const l=$(lid);if(l)l.style.display='none'}
+  catch(e){V3ERR[ek]=e.message;V._sig='';const l=$(lid);if(l)l.innerHTML=`<b>3D를 만들지 못했어요</b><span>${esc(e.message)}</span>`}}
+async function v3Mount(r){const host=$('#v3c');if(!host)return;if(V3HQ&&!$('#v3hq')){if(V3HQ.did===v3State().did&&V3HQ.html)v3HqBox(V3HQ.html,V3HQ.done);else v3HqClose()}
+  const st=v3State();const v=v3Ver(r);const it=v3Items(r,v).find(x=>x.did===st.did);if(!it)return;
+  $$('[data-v3flat]').forEach(async e=>{const f=v3FileById(r,e.dataset.v3flat);if(!f)return;try{const c=await v3Img(r,f);e.innerHTML='';const k=document.createElement('img');k.src=c.toDataURL('image/jpeg',.7);e.appendChild(k)}catch(_){}});
+  try{await M3D.ensure()}catch(e){const m='3D 엔진을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요';$$('.v3load').forEach(l=>l.innerHTML=`<b>3D를 만들지 못했어요</b><span>${esc(m)}</span>`);return}
+  await v3Show('A',host,'#v3load',r,it);
+  const hb=$('#v3cB');if(hb&&st.cmp){const itB=v3Items(r,v3CmpVer(r)).find(x=>x.did===st.did);if(itB)await v3Show('B',hb,'#v3loadB',r,itB)}
+  v3SyncBind();v3Thumbs(r)}
 let V3TQ=false;
 async function v3Thumbs(r){if(V3TQ)return;V3TQ=true;try{for(const it of v3Items(r)){const box=$(`[data-v3th="${it.did}"]`);const k=[it.did,it.f&&it.f.id].join('|');
     if(V3TH[k]){if(box&&!box.firstChild)box.innerHTML=`<img src="${V3TH[k]}">`;continue}
@@ -2413,9 +2452,12 @@ async function v3Hq(rid){const r=byId('requests',rid);if(!r||!V3)return;const it
     if(job.cancel||V3HQ!==job)return;job.url=url;
     v3HqBox(`<img class="res" src="${url}"><div class="bar"><div><b>✦ 고화질 렌더 완료</b><div class="s">${esc(it.d?it.d.name:'')} · ${W}×${H}px · ${Math.round((Date.now()-t0)/1000)}초</div></div><div class="acts"><button class="v3pill on" onclick="v3HqSave('${r.id}')">PNG 저장</button><button class="v3pill" onclick="v3HqClose()">닫고 계속 돌려보기</button></div></div>`,true)}
   catch(e){if(job.cancel||e.message==='CANCEL')return;v3HqClose();toast('고화질 렌더를 하지 못했어요: '+(/WebGL|context|shader/i.test(e.message)?'이 컴퓨터의 그래픽 기능이 지원하지 않아요 (크롬 최신 버전 권장)':e.message),'err')}}
-function v3HqSave(rid){const r=byId('requests',rid);if(!V3HQ||!V3HQ.url)return;const it=v3Items(r).find(x=>x.did===v3State().did);const a=document.createElement('a');a.href=V3HQ.url;a.download=`${reqTitle(r)}_${it&&it.d?it.d.name:'3D'}_고화질.png`.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();a.remove()}
-function v3Png(rid){const r=byId('requests',rid);if(!V3)return;const it=v3Items(r).find(x=>x.did===v3State().did);const a=document.createElement('a');a.href=V3.png();a.download=`${reqTitle(r)}_${it&&it.d?it.d.name:'3D'}_3D.png`.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();a.remove()}
-async function v3Pdf(rid){const r=byId('requests',rid);if(!r)return;const its=v3Items(r);const p=projOf(r);const fin=r.final?r.final.v:'';const pages=[];
+async function v3Stamp(url,text){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const fs=Math.max(14,Math.round(c.width/55));x.font=`800 ${fs}px Pretendard, sans-serif`;const w=x.measureText(text).width+fs*1.4,h=fs*2,px=fs*.9,py=c.height-h-fs*.9;x.fillStyle='rgba(245,158,11,.95)';x.beginPath();x.roundRect?x.roundRect(px,py,w,h,h/4):x.rect(px,py,w,h);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.fillText(text,px+fs*.7,py+h/2);return c.toDataURL('image/png')}
+function v3Dl(url,name){const a=document.createElement('a');a.href=url;a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();a.remove()}
+async function v3HqSave(rid){const r=byId('requests',rid);if(!V3HQ||!V3HQ.url)return;const it=v3Items(r).find(x=>x.did===v3State().did);const v=v3Ver(r);let u=V3HQ.url;if(!v3IsFinal(r,v))u=await v3Stamp(u,`검토용 (컨펌 전) · v${v}`);v3Dl(u,`${reqTitle(r)}_${it&&it.d?it.d.name:'3D'}_v${v}_고화질.png`)}
+async function v3Png(rid){const r=byId('requests',rid);if(!V3)return;const it=v3Items(r).find(x=>x.did===v3State().did);const v=v3Ver(r);let u=V3.png();if(!v3IsFinal(r,v))u=await v3Stamp(u,`검토용 (컨펌 전) · v${v}`);v3Dl(u,`${reqTitle(r)}_${it&&it.d?it.d.name:'3D'}_v${v}_3D.png`)}
+async function v3Pdf(rid){const r=byId('requests',rid);if(!r)return;const vv=v3Ver(r),isF=v3IsFinal(r,vv);const its=v3Items(r,vv);const p=projOf(r);const pages=[];
   try{busy(true,'3D PDF 만드는 중…');await M3D.ensure();
     for(let i=0;i<its.length;i++){const it=its[i];busyMsg(`3D PDF 만드는 중… ${i+1}/${its.length} ${it.d?it.d.name:''}`);let img;try{img=await v3Img(r,it.f)}catch(e){pages.push({it,err:e.message});continue}
       const P=v3Params(r,it,img);P.env=null;let main=null;
@@ -2423,14 +2465,14 @@ async function v3Pdf(rid){const r=byId('requests',rid);if(!r)return;const its=v3
       if(!main)main=await M3D.still(it.key,P,1500,880,{zoom:1.08,type:'image/jpeg',q:.9});busyMsg(`3D PDF 만드는 중… ${i+1}/${its.length} ${it.d?it.d.name:''} · 3방향`);const ang=[];for(const v of ['front','diag','side'])ang.push(await M3D.still(it.key,P,640,400,{view:v,zoom:1.1,type:'image/jpeg',q:.85}));
       const k=Math.min(1,900/Math.max(img.width,img.height));const fc=document.createElement('canvas');fc.width=img.width*k;fc.height=img.height*k;fc.getContext('2d').drawImage(img,0,0,fc.width,fc.height);pages.push({it,main,ang,flat:fc.toDataURL('image/jpeg',.88)})}
   }catch(e){busy(false);return toast('PDF를 만들지 못했어요: '+e.message,'err')}
-  busy(false);const title=`${reqTitle(r)} · 제작물 3D 미리보기`;
-  const spec=it=>{const v=(r.vals||{})[it.did]||{};return [['제작물',it.d?it.d.name:''],['사이즈',v3SizeText(r,it.did)],['수량',v.qty?v.qty+'개':'—'],['사양',v.type||v.spec||v.format||(it.d&&it.d.spec)||'—'],['컨펌',`v${fin} · ${fmtD(r.doneAt||'')}`],['디자인',r.designerId?mname(r.designerId):'—'],['기획',mname(r.requesterId)],['프로젝트',p?`${p.name}${p.code?' ('+p.code+')':''}`:'—']]};
-  const body=pages.map((g,i)=>`<section class="pg"><div class="hd">${CONFIG.LOGO_URL?`<img src="${CONFIG.LOGO_URL}" class="lg">`:''}<span class="cr">CREATIVE</span><b>${esc(p?p.name:'')} · 제작물 3D 미리보기</b><span class="pn">${fmtD(new Date().toISOString())} · ${i+1} / ${pages.length}</span></div>
+  busy(false);const title=`${reqTitle(r)} · 제작물 3D 미리보기${isF?'':` · 검토용 v${vv}`}`;
+  const spec=it=>{const v=(r.vals||{})[it.did]||{};return [['제작물',it.d?it.d.name:''],['사이즈',v3SizeText(r,it.did)],['수량',v.qty?v.qty+'개':'—'],['사양',v.type||v.spec||v.format||(it.d&&it.d.spec)||'—'],isF?['컨펌',`v${vv} · ${fmtD(r.doneAt||'')}`]:['버전',`v${vv} · 검토 중 (컨펌 전)`],['디자인',r.designerId?mname(r.designerId):'—'],['기획',mname(r.requesterId)],['프로젝트',p?`${p.name}${p.code?' ('+p.code+')':''}`:'—']]};
+  const body=pages.map((g,i)=>`<section class="pg"><div class="hd">${CONFIG.LOGO_URL?`<img src="${CONFIG.LOGO_URL}" class="lg">`:''}<span class="cr">CREATIVE</span><b>${esc(p?p.name:'')} · 제작물 3D 미리보기</b>${isF?'':`<span class="stp">검토용 (컨펌 전) · v${vv}</span>`}<span class="pn">${fmtD(new Date().toISOString())} · ${i+1} / ${pages.length}</span></div>
     ${g.err?`<div class="er">${esc(g.it.d?g.it.d.name:'')} — ${esc(g.err)}</div>`:`<div class="bd"><div class="lf"><img class="mn" src="${g.main}"><div class="an">${g.ang.map((a,j)=>`<figure><img src="${a}"><figcaption>${['정면','45°','측면'][j]}</figcaption></figure>`).join('')}</div></div>
-    <div class="rt"><div class="t">컨펌 시안 (평면)</div><div class="fl"><img src="${g.flat}"></div><table>${spec(g.it).map(([a,b])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</table><div class="nt">※ 3D 이미지는 실제 사이즈 비율로 만든 참고용 시뮬레이션이에요. 색상은 출력 소재에 따라 달라질 수 있어요.</div></div></div>`}</section>`).join('');
+    <div class="rt"><div class="t">${isF?'컨펌 시안 (평면)':`검토 중 시안 v${vv} (평면)`}</div><div class="fl"><img src="${g.flat}"></div><table>${spec(g.it).map(([a,b])=>`<tr><td>${a}</td><td><b>${esc(b)}</b></td></tr>`).join('')}</table>${isF?'':'<div class="wm">검토용 · 컨펌 전</div>'}<div class="nt">※ 3D 이미지는 실제 사이즈 비율로 만든 참고용 시뮬레이션이에요. 색상은 출력 소재에 따라 달라질 수 있어요.</div></div></div>`}</section>`).join('');
   const doc=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
    @page{size:A4 landscape;margin:9mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Pretendard,sans-serif;color:#111827;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-   .pg{height:190mm;display:flex;flex-direction:column;page-break-after:always}.pg:last-child{page-break-after:auto}
+   .pg{height:190mm;display:flex;flex-direction:column;page-break-after:always;position:relative}.stp{margin-left:10px;font-size:10px;font-weight:800;color:#B45309;background:#FEF3C7;border:1px solid #FCD34D;border-radius:4px;padding:1px 6px}.wm{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:60px;font-weight:900;color:rgba(180,83,9,.09);transform:rotate(-12deg);pointer-events:none}.pg:last-child{page-break-after:auto}
    .hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid #111;padding-bottom:8px}.lg{height:15px}.cr{font-size:9px;font-weight:800;color:#009BDF;letter-spacing:.14em}.hd b{margin-left:10px;font-size:15px}.pn{margin-left:auto;font-size:10px;color:#6B7280}
    .bd{flex:1;display:grid;grid-template-columns:1fr 62mm;gap:6mm;padding-top:5mm;min-height:0}.lf{display:flex;flex-direction:column;gap:3mm;min-height:0}.mn{width:100%;height:120mm;object-fit:cover;border-radius:5px}
    .an{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.an img{width:100%;height:44mm;object-fit:cover;border-radius:4px;display:block}figcaption{font-size:9px;color:#6B7280;text-align:center;margin-top:1mm}
@@ -2439,7 +2481,7 @@ async function v3Pdf(rid){const r=byId('requests',rid);if(!r)return;const its=v3
   </style></head><body>${body}</body></html>`;
   const ifr=document.createElement('iframe');ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(ifr);const dd=ifr.contentDocument;dd.open();dd.write(doc);dd.close();
   toast('인쇄 창에서 ‘PDF로 저장’을 골라 주세요');setTimeout(()=>{try{ifr.contentWindow.focus();ifr.contentWindow.print()}catch(e){toast('이 화면에서는 인쇄 창을 열 수 없어요. 크롬에서 열어 주세요','err')}setTimeout(()=>ifr.remove(),60000)},1200)}
-window.addEventListener('resize',()=>{if(V3&&$('#v3c'))V3.resize()});
+window.addEventListener('resize',()=>{if(V3&&$('#v3c'))V3.resize();if(V3B&&$('#v3cB'))V3B.resize()});
 
 /* ---------- 요청 상세 ---------- */
 let DS={id:null,v:null,variant:null,idx:0,compare:false,showAll:false,draft:'',marks:true,hl:null};
@@ -2565,7 +2607,7 @@ function pgDetail(id){
      </div>
     </div>`;
   }
-  const v3on=r.status==='done'&&!!ver&&!editing;if(!v3on&&DS.v3)DS.v3.on=false;
+  const v3on=!!ver&&!editing;if(!v3on&&DS.v3)DS.v3.on=false;
   shell('','',`
   <div style="display:grid;grid-template-columns:1fr 370px;gap:20px;align-items:start">
    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">${v3on?v3Tabs(r):''}${v3on&&v3State().on?v3HTML(r):(lyOn?lyDetailBar(r,lyss,!!ver)+(DS.lm==='layout'?lyDetailBig(r,lsl,ver,isD):viewer):viewer)}</div>
