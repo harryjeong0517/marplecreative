@@ -316,6 +316,14 @@ button.v3pill:hover{background:rgba(17,24,39,.92)}.v3pill.on{background:#009BDF;
 .v3tag{background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.18)}.v3tag.rv{background:#F59E0B;color:#fff}
 .v3cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}.v3cbar select{height:32px;padding:0 8px;font-size:13px;font-weight:700;width:auto;min-width:110px;flex:none}.v3cbar>*{flex:none}
 .v3note{font-size:12px;color:#92400E;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:6px 10px}
+.lp3{position:fixed;right:20px;bottom:92px;width:380px;z-index:1200;background:#0E121B;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;color:#E5E7EB}
+.lp3.big{width:min(960px,72vw)}.lp3.left{right:auto;left:20px}
+.lp3-hd{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;background:#141A26;border-bottom:1px solid rgba(255,255,255,.06)}.lp3-hd b{font-size:13px;color:#fff;white-space:nowrap}.lp3-hd .nm{font-size:11.5px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lp3-hd .bt{margin-left:auto;display:flex;gap:4px;flex:none}.lp3-hd button{font-size:11.5px;font-weight:700;color:#CBD5E1;background:rgba(255,255,255,.07);border-radius:7px;padding:5px 8px;display:inline-flex;align-items:center;gap:3px}.lp3-hd button:hover{background:rgba(255,255,255,.16);color:#fff}
+.lp3-c{position:relative;height:250px}.lp3-hd{cursor:move;user-select:none}.lp3.big .lp3-c{height:min(560px,62vh)}.lp3-c canvas{cursor:grab}
+.lp3-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12.5px;color:#94A3B8;background:#0E121B;z-index:2;text-align:center;padding:16px}
+.lp3-ft{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:11px;color:#94A3B8;background:#141A26}.lp3-ft .dot{width:7px;height:7px;border-radius:50%;background:#22C55E}.lp3-ft .dot.busy{background:#F59E0B}
+.lp3-ft select{margin-left:auto;background:#1F2937;color:#E5E7EB;border:0;border-radius:6px;font-size:11px;padding:3px 6px}
 .v3list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .v3it{display:flex;gap:10px;align-items:center;padding:7px;border-radius:11px;cursor:pointer;border:1px solid transparent}.v3it:hover{background:#F6F7F9}.v3it.on{background:#E8F6FD;border-color:#009BDF}
 .v3it b{font-size:13px}.v3th{width:84px;height:56px;border-radius:7px;background:#E5E7EB;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9CA3AF}.v3th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1210,6 +1218,7 @@ const LI={
  dash:'<path d="M3 12h3.5M10.25 12h3.5M17.5 12H21"/>',
  thick:'<path d="M4 6h16" stroke-width="1"/><path d="M4 11.5h16" stroke-width="2.2"/><path d="M4 18h16" stroke-width="3.6"/>',
  head:'<path d="M4 12h15M14 7l5 5-5 5"/>',
+ cube:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
  slides:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
  star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
  empty:'<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/>',
@@ -1703,6 +1712,51 @@ function lyCntText(s){const n=(s.els||[]).length;const m=(s.els||[]).filter(e=>e
 /* 요청 화면이 다시 그려지지 않아도 되는 부분만 맞춤 */
 function lySyncPage(){const b=$('#nrSum');if(b)b.innerHTML=nrSumHTML();$$('[data-dot]').forEach(i=>{const z=(FORM.slides||[]).find(x=>x.did===i.dataset.dot);i.classList.toggle('ok',!!(z&&z.els.length))});$$('[data-d][data-k]').forEach(x=>{const w=x.closest('[id^="fld_"]');if(!w)return;const s=FORM.slides.find(z=>z.did===x.dataset.d);w.classList.toggle('fb',!!(s&&s.els.some(e=>e.bind===x.dataset.k)))})}
 
+/* ---------- 구성안 → 이미지 (3D 입히기용) ---------- */
+let LYCSS='';
+function lyCssText(){if(LYCSS)return LYCSS;let t='';for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}for(const r of rs||[]){const sel=r.selectorText||'';if(/\.ly-|^:root|^\.ic\b/.test(sel))t+=r.cssText+'\n'}}return LYCSS=t}
+function lyToData(blob){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(blob)})}
+async function lySnap(s,vals,W){
+  const s2=Object.assign({},s,{els:(s.els||[]).filter(e=>e.type!=='memo')});const sz=slideSize(s2,vals,true);W=Math.round(W);const H=Math.max(20,Math.round(W*sz.h/sz.w));
+  const box=document.createElement('div');box.style.cssText=`position:fixed;left:-30000px;top:0;width:${W}px;pointer-events:none`;box.innerHTML=lyRender(s2,W,{vals,live:true,size:sz});document.body.appendChild(box);
+  try{lyFit(box);box.querySelectorAll('.ly-note,.ly-h').forEach(x=>x.remove());
+    for(const im of [...box.querySelectorAll('img')]){try{const host=im.closest('[data-eid],[data-meid]');const id=host&&(host.dataset.eid||host.dataset.meid);const e=s2.els.find(x=>x.id===id);let d=null;
+        if(e&&e._url)d=await lyToData(await (await fetch(e._url)).blob());
+        else if(e&&e.file){const c=await v3Img(null,e.file);d=c.toDataURL('image/jpeg',.88)}
+        else if(im.dataset.lf){const u=await blobUrl(im.dataset.lf);if(u)d=await lyToData(await (await fetch(u)).blob())}
+        if(!d)throw 0;im.setAttribute('src',d);im.removeAttribute('data-lf');im.removeAttribute('onerror')}catch(_){im.remove()}}
+    const xml=new XMLSerializer().serializeToString(box.firstElementChild);const ff=getComputedStyle(document.body).fontFamily.replace(/"/g,"'");
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*2}" height="${H*2}" viewBox="0 0 ${W} ${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:${ff};width:${W}px;height:${H}px;letter-spacing:-0.01em"><style><![CDATA[${lyCssText()}]]></style>${xml}</div></foreignObject></svg>`;
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c}
+  finally{box.remove()}}
+/* ---------- 구성안 3D 미리보기 창 (작성하면서 바로 확인) ---------- */
+const LP3={on:false,v:null,sig:'',iv:0,busy:false,big:false,left:false,sid:null,env:'auto',pos:null};
+function lp3Toggle(v){LP3.on=v===undefined?!LP3.on:!!v;if(!LP3.on){clearInterval(LP3.iv);LP3.iv=0;const p=$('#lp3');if(p)p.remove();LP3.sig='';return}
+  let p=$('#lp3');if(!p){p=document.createElement('div');p.id='lp3';document.body.appendChild(p)}
+  p.className='lp3'+(LP3.big?' big':'')+(LP3.left?' left':'');p.style.cssText=LP3.pos?`left:${LP3.pos[0]}px;top:${LP3.pos[1]}px;right:auto;bottom:auto`:'';
+  p.innerHTML=`<div class="lp3-hd">${ic('cube',15)}<b>3D 미리보기</b><span class="nm" id="lp3nm"></span><div class="bt"><button onclick="LP3.v&&LP3.v.view('front')">정면</button><button onclick="LP3.v&&LP3.v.view('diag')">45°</button><button onclick="LP3.v&&LP3.v.view('side')">측면</button><button title="왼쪽/오른쪽 아래로 옮기기 (머리줄을 끌어서 옮길 수도 있어요)" onclick="LP3.left=!LP3.left;LP3.pos=null;lp3Toggle(true)">⇆</button><button title="크게/작게" onclick="LP3.big=!LP3.big;lp3Toggle(true)">${ic(LP3.big?'zout':'expand',13)}</button><button title="닫기" onclick="lp3Toggle(false)">${ic('x',13)}</button></div></div>
+   <div class="lp3-c" id="lp3c"><div class="lp3-ld" id="lp3ld"><span class="spin"></span><span>3D 장면을 만드는 중…</span></div></div>
+   <div class="lp3-ft"><i class="dot" id="lp3dot"></i><span id="lp3st">구성안을 고치면 바로 따라 바뀌어요 · 드래그로 회전</span><select onchange="LP3.env=this.value;LP3.sig=''">${[['auto','기본 장면'],['studio','흰 배경'],['dark','어두운 행사장']].map(([k,n])=>`<option value="${k}" ${LP3.env===k?'selected':''}>${n}</option>`).join('')}</select></div>`;
+  p.querySelector('.lp3-hd').onpointerdown=ev=>{if(ev.target.closest('button'))return;const r=p.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top;
+    const mv=e=>{const x=Math.max(0,Math.min(innerWidth-r.width,e.clientX-ox)),y=Math.max(0,Math.min(innerHeight-60,e.clientY-oy));LP3.pos=[x,y];p.style.left=x+'px';p.style.top=y+'px';p.style.right='auto';p.style.bottom='auto'};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up);ev.preventDefault()};
+  LP3.sig='';if(LP3.v)LP3.v._k=null;clearInterval(LP3.iv);LP3.iv=setInterval(lp3Tick,900);lp3Tick()}
+function lp3Cur(){if(!FORM)return null;if(LY.full)return lyCur();const f=FORM;const faces=(f.slides||[]).filter(x=>x.did===f.tab);return faces.find(x=>x.id===LY.isid)||faces[0]||lyCur()}
+async function lp3Tick(){if(!LP3.on)return;if(!FORM||(!$('#lyc')&&!LY.full)){lp3Toggle(false);return}if(LP3.busy)return;
+  const s=lp3Cur();const nm=$('#lp3nm'),ld=$('#lp3ld');
+  if(!s||!s.did){if(nm)nm.textContent='';if(ld){ld.style.display='';ld.innerHTML='<span>제작물 구성안을 고르면 3D로 보여줘요<br><span style="font-size:11px">참고 페이지는 3D가 없어요</span></span>'}LP3.sig='';return}
+  const sig=JSON.stringify([s.id,s.els,s.bg,s.fold,(FORM.vals||{})[s.did],LP3.env,LP3.big]);if(sig===LP3.sig)return;
+  LP3.busy=true;const dot=$('#lp3dot');if(dot)dot.classList.add('busy');
+  try{await M3D.ensure();const d=delivOf(s.did);const key=M3D.keyOf(d);const sz=slideSize(s,FORM.vals,true);
+    if(nm)nm.textContent=`${slideName(s)} · ${sz.w}×${sz.h}${sz.unit} · ${M3D.SCENE_NM[key]||''}`;
+    const img=await lySnap(s,FORM.vals,Math.min(1400,Math.max(600,sz.w>=sz.h?1400:1400*sz.w/sz.h)));
+    const host=$('#lp3c');if(!host||!LP3.on)return;if(!LP3.v)LP3.v=M3D.viewer(host);LP3.v.attach(host);
+    const P=v3Params({vals:FORM.vals},{did:s.did,key},img);P.env=LP3.env==='auto'?null:LP3.env;
+    const keep=LP3.v._k===key&&LP3.sid===s.id;await LP3.v.show(key,P,keep);LP3.v._k=key;LP3.sid=s.id;LP3.sig=sig;
+    const l=$('#lp3ld');if(l)l.style.display='none';const st=$('#lp3st');if(st)st.textContent='구성안을 고치면 바로 따라 바뀌어요 · 드래그로 회전'}
+  catch(e){const l=$('#lp3ld');if(l){l.style.display='';l.innerHTML=`<span>3D를 만들지 못했어요<br><span style="font-size:11px">${esc(e&&e.message||'인터넷 연결을 확인해 주세요')}</span></span>`}LP3.sig=sig}
+  finally{LP3.busy=false;const dt=$('#lp3dot');if(dt)dt.classList.remove('busy')}}
 /* ---------- 요청 화면 (C안: 입력 왼쪽 · 미리보기 오른쪽 고정) ---------- */
 const LY_ADDS=[['text','텍스트'],['title','제목'],['table','표 · 아젠다'],['memo','메모'],['image','이미지 자리'],['logo','로고 자리'],['qr','QR 자리'],['ref','레퍼런스 사진'],['rect','사각형'],['ellipse','원'],['arrow','화살표'],['line','선']];
 function lyInlineHTML(){
@@ -1711,7 +1765,7 @@ function lyInlineHTML(){
   LY.sid=s.id;const sz=slideSize(s,f.vals,true);const tpls=lyTplsFor(s,f.vals);
   return `<div class="lyc" id="lyc">
    <div class="lyc-hd"><div style="min-width:0"><b>구성안 미리보기</b><div class="small muted" id="lycSz" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(slideName(s))} · ${sz.w} × ${sz.h} ${sz.unit} · 실제 비율</div></div>
-    <div class="lyc-act"><button class="ib" title="실행 취소 (Ctrl+Z)" onclick="lyUndo()">${ic('undo',16)}</button><button class="ib" title="다시 실행 (Ctrl+Y)" onclick="lyRedo()">${ic('redo',16)}</button><button class="ib" title="슬라이드쇼" onclick="lyShow(lyExport(true),FORM.vals,FORM.slides.findIndex(x=>x.id===LY.sid))">${ic('play',15)}</button><button class="btn pri sm" onclick="lyOpenFull()">${ic('expand',14)}<span>크게 편집</span></button></div></div>
+    <div class="lyc-act"><button class="ib" title="실행 취소 (Ctrl+Z)" onclick="lyUndo()">${ic('undo',16)}</button><button class="ib" title="다시 실행 (Ctrl+Y)" onclick="lyRedo()">${ic('redo',16)}</button><button class="ib" title="슬라이드쇼" onclick="lyShow(lyExport(true),FORM.vals,FORM.slides.findIndex(x=>x.id===LY.sid))">${ic('play',15)}</button><button class="btn sec sm" onclick="lp3Toggle()" title="지금 그리는 구성안을 실제 제작물 모양으로 바로 확인">${ic('cube',14)}<span>3D</span></button><button class="btn pri sm" onclick="lyOpenFull()">${ic('expand',14)}<span>크게 편집</span></button></div></div>
    <div class="lyc-tabs">${f.slides.filter(x=>x.did).map(x=>`<button class="${x.id===s.id?'on':''}" onclick="FORM.tab='${x.did}';LY.isid='${x.id}';render()">${esc(slideName(x))}<i data-dot="${x.did}" class="${x.els.length?'ok':''}"></i></button>`).join('')}<button class="add" title="이 제작물에 면 추가 (앞·뒷면, 안쪽면)" onclick="lyAddFace()">${ic('plus',13)} 면</button></div>
    <div class="lyc-ctx ly-ctx dock" id="lycCtx"></div>
    <div class="lyc-stage dots"><div class="ly-host" data-host="inline" data-sid="${s.id}"></div>
@@ -1747,7 +1801,7 @@ function lyOpenFull(sid){
   let o=$('#lyfull');if(!o){o=document.createElement('div');o.id='lyfull';document.body.appendChild(o)}
   o.innerHTML=`<div class="lyf-top"><img src="${esc(CONFIG.LOGO_URL||'')}" style="height:18px" onerror="this.remove()"><span class="lyf-sep"></span><div class="b" style="font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="lyfTitle"></div>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="zm"><button onclick="lyZoom(-1)" title="축소">${ic('zout',16)}</button><span id="lyzl">100%</span><button onclick="lyZoom(1)" title="확대">${ic('zin',16)}</button><button onclick="lyZoom(0)" class="fit">맞춤</button></span>
-    <button class="btn sec sm" onclick="lyPrint(lyExport(true),'${esc((projOf(FORM)||{}).name||'구성안')}',FORM.vals)">${ic('pdf',15)}<span>PDF</span></button><button class="btn sec sm" onclick="lyShow(lyExport(true),FORM.vals,FORM.slides.findIndex(s=>s.id===LY.sid))">${ic('play',14)}<span>슬라이드쇼</span></button><button class="btn pri" onclick="lyCloseFull()">${ic('check',16)}<span>완료하고 요청서로</span></button></div></div>
+    <button class="btn sec sm" onclick="lyPrint(lyExport(true),'${esc((projOf(FORM)||{}).name||'구성안')}',FORM.vals)">${ic('pdf',15)}<span>PDF</span></button><button class="btn sec sm" onclick="lp3Toggle()">${ic('cube',15)}<span>3D 미리보기</span></button><button class="btn sec sm" onclick="lyShow(lyExport(true),FORM.vals,FORM.slides.findIndex(s=>s.id===LY.sid))">${ic('play',14)}<span>슬라이드쇼</span></button><button class="btn pri" onclick="lyCloseFull()">${ic('check',16)}<span>완료하고 요청서로</span></button></div></div>
    <div class="lyf-rib" id="lyfRib"></div>
    <div class="lyf-body"><div class="lyf-slides" id="lyfSlides"></div>
     <div class="lyf-center"><div class="ly-host lyf-stage dots" data-host="full" id="lyfStage"></div><div class="ly-ctx float" id="lyfCtx"></div><div class="lyf-status" id="lyfStatus"></div></div>
