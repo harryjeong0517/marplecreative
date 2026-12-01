@@ -1726,7 +1726,7 @@ function lySyncPage(){const b=$('#nrSum');if(b)b.innerHTML=nrSumHTML();$$('[data
 
 /* ---------- 구성안 → 이미지 (3D 입히기용) ---------- */
 let LYCSS='';
-function lyCssText(){if(LYCSS)return LYCSS;let t='';for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}for(const r of rs||[]){const sel=r.selectorText||'';if(/\.ly-|^:root|^\.ic\b/.test(sel))t+=r.cssText+'\n'}}return LYCSS=t}
+function lyCssText(){if(LYCSS)return LYCSS;let t='*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}\nsvg{display:inline-block}\n';for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}for(const r of rs||[]){const sel=r.selectorText||'';if(/\.ly-|^:root|^\.ic\b|^button\b|^input\b/.test(sel))t+=r.cssText+'\n'}}return LYCSS=t}
 function lyToData(blob){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(blob)})}
 async function lySnap(s,vals,W){
   const s2=Object.assign({},s,{els:(s.els||[]).filter(e=>e.type!=='memo')});const sz=slideSize(s2,vals,true);W=Math.round(W);const H=Math.max(20,Math.round(W*sz.h/sz.w));
@@ -2211,7 +2211,7 @@ function keyOf(d){const m={d_xb:'xb',d_banner:'banner',d_photo:'photo',d_led:'le
   if(!d)return 'etc';if(m[d.id])return m[d.id];return {ONSITE:'etc',PRINT:'pop',ONLINE:'sns',BRAND:'kv',DOC:'ppt',VIDEO:'video',ETC:'etc'}[d.cat]||'etc'}
 const SCENE_NM={xb:'전시장 · X스탠드',banner:'벽 부착',photo:'레드카펫 · 차단봉',led:'무대 · 메인+사이드',kv:'로비 월 그래픽',edm:'노트북 · 모바일 메일',sns:'모바일 피드',ppt:'회의실 TV',badge:'목걸이 · 투명 케이스',chest:'가슴 네임택',tent:'테이블 위 · 접는 양면',pop:'아크릴 스탠드',leaf:'3단 접지 · 세워둔 모습',video:'무대 화면 재생',sign:'이젤 · 안내판',podium:'연단 앞면',etc:'자립 패널'};
 /* 바꿀 수 있는 소품 색 */
-const PROPS={badge:[{k:'lanyard',n:'랜야드',sw:[['#1B2A57','남색'],['#111827','검정'],['#B91C1C','빨강'],['#0F766E','초록'],['#E5A50A','노랑'],['#F3F4F6','흰색'],['#6B7280','회색'],['#6D28D9','보라']]}],
+const PROPS={badge:[{k:'lanyard',n:'랜야드',sw:[['#1B2A57','남색 (기본)'],['#111827','검정'],['#B91C1C','빨강'],['#0F766E','초록'],['#E5A50A','노랑'],['#F3F4F6','흰색'],['#6B7280','회색'],['#6D28D9','보라']]}],
   xb:[{k:'stand',n:'X스탠드',sw:[['#C9CED6','실버'],['#1F2328','블랙'],['#F3F4F6','화이트'],['#B08D57','골드']]}],
   photo:[{k:'carpet',n:'카펫',sw:[['#9E1B1B','레드'],['#1E293B','네이비'],['#111111','블랙'],['#6B7280','그레이']]},{k:'rope',n:'차단봉 줄',sw:[['#7F1D1D','레드'],['#1E3A8A','블루'],['#111827','블랙'],['#C9A227','골드']]},{k:'pole',n:'차단봉',sw:[['#C9A227','골드'],['#C9CED6','실버'],['#1F2328','블랙']]}],
   podium:[{k:'podium',n:'포디움',sw:[['#7A4E35','월넛'],['#B98B5E','오크'],['#F3F4F6','화이트'],['#1F2328','블랙'],['#1E3A8A','네이비']]}]};
@@ -2347,7 +2347,7 @@ const SC={
    const hx=w/2-.006,hz=-h/2-.013;[-1,1].forEach(a=>H.add(mesh(new T.TorusGeometry(.0034,.0011,8,18),dkm,{x:a*hx,y:.0036,z:hz,rx:Math.PI/2,cast:false})));
    H.rotation.y=.04;s.add(H);
    /* 랜야드 (입체 끈 + 금속 고리) */
-   let lc;if(P.c&&P.c.lanyard)lc=new T.Color(P.c.lanyard);else{lc=new T.Color(avgColor(P.img));const hsl={};lc.getHSL(hsl);lc.setHSL(hsl.h,Math.min(.7,hsl.s+.15),Math.min(.11,hsl.l*.4))}
+   const lc=new T.Color((P.c&&P.c.lanyard)||'#1B2A57');
    const strap=std({color:lc,roughness:.7,normalMap:texN('weave',1,2),normalScale:new T.Vector2(.6,.6),side:T.DoubleSide});
    const V=(x,z,y=.0012)=>new T.Vector3(x,y,z);const L=-hx-.004,R=hx+.004,top=hz-.032;
    const pts=[V(L,top,.0034),V(L-.006,top-.05),V(L-.018,top-.12),V(L-.02,top-.17),V(L+.006,top-.215),V(0,top-.226),V(R-.004,top-.22),V(R+.022,top-.17),V(R+.02,top-.12),V(R+.008,top-.05),V(R,top,.0034)];
