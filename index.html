@@ -328,7 +328,7 @@ button.v3pill:hover{background:rgba(17,24,39,.92)}.v3pill.on{background:#009BDF;
 .csw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer;padding:0;flex:none}.csw.on{box-shadow:0 0 0 2.5px #009BDF}
 .cpick{position:relative;width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);flex:none;cursor:pointer}.cpick.on{box-shadow:0 0 0 2.5px #009BDF}.cpick input{position:absolute;inset:-6px;opacity:0;cursor:pointer}
 .cauto{font-size:11.5px;font-weight:700;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:4px 9px}.cauto.on{background:#E8F6FD;color:#0084C2}
-.lp3-col{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;background:#141A26;border-top:1px solid rgba(255,255,255,.06);font-size:11px}.lp3-col:empty{display:none}.lp3-col .grp>b{font-size:11px;color:#CBD5E1}.lp3-col .csw{width:18px;height:18px;border-color:#141A26}.lp3-col .cpick{width:18px;height:18px}.lp3-col .cauto{background:rgba(255,255,255,.08);color:#CBD5E1}
+.lp3-col{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;background:#141A26;border-top:1px solid rgba(255,255,255,.06);font-size:11px}.lp3-col:empty{display:none}.lp3-col .grp{display:flex;align-items:center;gap:7px}.lp3-col .grp>b{font-size:11px;color:#CBD5E1;margin-right:3px}.lp3-col .csw{width:18px;height:18px;border:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}.lp3-col .csw.on{box-shadow:0 0 0 2.5px #38BDF8}.lp3-col .cpick{width:18px;height:18px}.lp3-col .cauto{background:rgba(255,255,255,.08);color:#CBD5E1}
 .v3list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .v3it{display:flex;gap:10px;align-items:center;padding:7px;border-radius:11px;cursor:pointer;border:1px solid transparent}.v3it:hover{background:#F6F7F9}.v3it.on{background:#E8F6FD;border-color:#009BDF}
 .v3it b{font-size:13px}.v3th{width:84px;height:56px;border-radius:7px;background:#E5E7EB;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9CA3AF}.v3th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1422,7 +1422,7 @@ function lyBuiltinTpls(s,vals){
   }
   const ex=lyDelivTpls(s,{r,sq,T,S,I,B,AG});out.unshift(...ex);
   const clean=els=>els.map(e=>{if(!e.bind)delete e.bind;return e});
-  return out.map(t=>{const o={name:t.name,bg:t.bg,fold:t.fold,els:clean(t.els||[])};if(t.faces){o.faces=t.faces.map(f=>({title:f.title,bg:f.bg,fold:f.fold,els:clean(f.els)}));o.els=o.faces[0].els;o.bg=o.faces[0].bg;o.fold=o.faces[0].fold}return o});
+  return out.map(t=>{const o={name:t.name,bg:t.bg,fold:t.fold,els:clean(t.els||[]),setVals:t.setVals,whenPortrait:t.whenPortrait,whenLand:t.whenLand};if(t.faces){o.faces=t.faces.map(f=>({title:f.title,bg:f.bg,fold:f.fold,els:clean(f.els)}));o.els=o.faces[0].els;o.bg=o.faces[0].bg;o.fold=o.faces[0].fold}return o});
 }
 /* 제작물 전용 템플릿 */
 function lyDelivTpls(s,{r,sq,T,S,I,B,AG}){
@@ -1437,10 +1437,12 @@ function lyDelivTpls(s,{r,sq,T,S,I,B,AG}){
     out.push({name:'한 면 · QR 안내',bg:'white',els:[E('image',0,0,1,.36,{text:'키비주얼 띠'}),E('title',.06,.42,.58,.16,{text:'행사명',bind:T,fs:.07}),E('text',.06,.6,.58,.24,{text:'Wi-Fi · 프로그램 · 설문 안내',bind:I,fs:.034}),E('qr',.7,.44,.24,sq(.24),{text:'QR'}),E('text',.66,.46+sq(.24),.32,.08,{text:'QR 스캔',fs:.03,align:'center',bold:true})]});
   }
   if(s.did==='d_badge'){
-    out.push({name:'가슴 네임택 (가로 · 흰 박스)',bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('title',.08,.06,.84,.12,{text:'행사명',bind:B('title'),fs:.07,align:'center'}),E('text',.08,.185,.84,.05,{text:'서브 문구',bind:B('sub'),fs:.026,align:'center'}),
+    const land=r<1;const bt=[];
+    bt.push({name:'가슴 네임택 (가로 · 흰 박스)',setVals:{size:'90×60 (가슴 네임택)'},whenPortrait:1,bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('title',.08,.06,.84,.12,{text:'행사명',bind:B('title'),fs:.07,align:'center'}),E('text',.08,.185,.84,.05,{text:'서브 문구',bind:B('sub'),fs:.026,align:'center'}),
       E('rect',.08,.28,.84,.57,{fill:W,rad:.1}),E('title',.1,.37,.8,.25,{text:'홍길동',fs:.14,align:'center',color:K}),E('text',.1,.65,.8,.1,{text:'소속  |  직함',fs:.05,align:'center',color:K,bold:true}),E('logo',.3,.88,.4,.08,{text:'로고'})]});
-    out.push({name:'명찰 기본형 (세로 · 흰 박스)',bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('title',.08,.07,.84,.17,{text:'행사명',bind:B('title'),fs:.1,align:'center'}),E('text',.08,.24,.84,.04,{text:'서브 문구',bind:B('sub'),fs:.042,align:'center'}),
+    bt.push({name:'명찰 기본형 (세로 · 흰 박스)',setVals:{size:'90×125 (목걸이)'},whenLand:1,bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('title',.08,.07,.84,.17,{text:'행사명',bind:B('title'),fs:.1,align:'center'}),E('text',.08,.24,.84,.04,{text:'서브 문구',bind:B('sub'),fs:.042,align:'center'}),
       E('rect',.07,.35,.86,.52,{fill:W,rad:.08}),E('title',.1,.45,.8,.2,{text:'홍길동',fs:.2,align:'center',color:K}),E('text',.1,.68,.8,.07,{text:'소속  |  직함',fs:.058,align:'center',color:K}),E('logo',.3,.91,.4,.05,{text:'로고'})]});
+    if(!land)bt.reverse();out.push(...bt);
     out.push({name:'명찰 · 구분 띠형',bg:'white',els:[E('logo',.1,.05,.8,.1,{text:'행사 로고'}),E('rect',0,.2,1,.08,{text:'구분 (VIP · 스태프)',fs:.07,fill:'#009BDF',color:W,bold:true,align:'center'}),E('title',.08,.38,.84,.14,{text:'이름',fs:.16,align:'center'}),E('text',.08,.54,.84,.07,{text:'소속',fs:.07,align:'center',color:'#374151'}),E('text',.08,.62,.84,.06,{text:'직함',fs:.06,align:'center',color:'#6B7280'}),E('qr',.38,.76,.24,sq(.24),{text:'QR'})]});
   }
   if(s.did==='d_leaf'){
@@ -1497,7 +1499,8 @@ function lyApplyTpl(idx){
     if(!s2){s2={id:'s_'+uid(),did:s.did,bg:s.bg,els:[]};FORM.slides.splice(FORM.slides.indexOf(faces[faces.length-1])+1,0,s2)}
     put(s2,t.faces[1]);s2.title=`${nm} · ${t.faces[1].title}`;toast(`${t.faces.length}면을 한 번에 채웠어요`)}
   else put(s,t);
-  lySetSel([]);lyRefresh();if(!LY.full&&route().parts[0]==='new'&&t.faces)render();
+  let sized=false;if(t.setVals){const sz=slideSize(s,FORM.vals,true);const land=sz.w>sz.h;if((t.whenPortrait&&!land)||(t.whenLand&&land)){const v=FORM.vals[s.did]=FORM.vals[s.did]||{};Object.assign(v,t.setVals);sized=true;toast(`사이즈를 ${Object.values(t.setVals)[0]}로 맞췄어요`)}}
+  lySetSel([]);lyRefresh();if(!LY.full&&route().parts[0]==='new'&&(t.faces||sized))render();
 }
 function lyAddFace(){const s=lyCur();if(!s||!s.did)return lyAddSlide();lyPush();const d=delivOf(s.did);const faces=FORM.slides.filter(x=>x.did===s.did);
   if(faces.length===1&&!faces[0].title)faces[0].title=`${d.name} · 1면`;
@@ -1755,6 +1758,11 @@ function lp3Toggle(v){LP3.on=v===undefined?!LP3.on:!!v;if(!LP3.on){clearInterval
     const mv=e=>{const x=Math.max(0,Math.min(innerWidth-r.width,e.clientX-ox)),y=Math.max(0,Math.min(innerHeight-60,e.clientY-oy));LP3.pos=[x,y];p.style.left=x+'px';p.style.top=y+'px';p.style.right='auto';p.style.bottom='auto'};
     const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up);ev.preventDefault()};
   LP3.sig='';if(LP3.v)LP3.v._k=null;clearInterval(LP3.iv);LP3.iv=setInterval(lp3Tick,900);lp3Tick()}
+function lp3BgHTML(s){const cur=s.bg||'white';const known=LY_BGS.some(x=>x[0]===cur);
+  return `<div class="grp"><b>바탕색</b>${LY_BGS.map(([k,c,n])=>`<button class="csw ${cur===k?'on':''}" title="${esc(n)}" style="background:${c}" onclick="lp3Bg('${k}')"></button>`).join('')}<label class="cpick ${!known?'on':''}" title="직접 고르기"><input type="color" value="${!known&&/^#/.test(cur)?cur:'#1D4ED8'}" oninput="lp3Bg(this.value,1)" onchange="lp3Bg(this.value)"></label></div><span style="color:#94A3B8">고르면 구성안과 3D가 같이 바뀌어요</span>`}
+let LP3BT=0;
+function lp3Bg(bg,live){const s=lp3Cur();if(!s)return;if(!live||!LP3BT)lyPush();s.bg=bg;s.touched=true;clearTimeout(LP3BT);LP3BT=live?setTimeout(()=>{LP3BT=0},800):0;
+  if(typeof lyRefresh==='function')lyRefresh();const ce=$('#lp3col');if(ce&&!live)ce.innerHTML=lp3BgHTML(s);lp3Tick()}
 function lp3Color(k,c){const s=lp3Cur();if(!s||!s.did)return;const v=FORM.vals[s.did]=FORM.vals[s.did]||{};const o=Object.assign({},v.c3d||{});if(c)o[k]=c;else delete o[k];v.c3d=o;lp3Tick()}
 function lp3Cur(){if(!FORM)return null;if(LY.full)return lyCur();const f=FORM;const faces=(f.slides||[]).filter(x=>x.did===f.tab);return faces.find(x=>x.id===LY.isid)||faces[0]||lyCur()}
 async function lp3Tick(){if(!LP3.on)return;if(!FORM||(!$('#lyc')&&!LY.full)){lp3Toggle(false);return}if(LP3.busy)return;
@@ -1767,7 +1775,7 @@ async function lp3Tick(){if(!LP3.on)return;if(!FORM||(!$('#lyc')&&!LY.full)){lp3
     const img=await lySnap(s,FORM.vals,Math.min(1400,Math.max(600,sz.w>=sz.h?1400:1400*sz.w/sz.h)));
     const host=$('#lp3c');if(!host||!LP3.on)return;if(!LP3.v)LP3.v=M3D.viewer(host);LP3.v.attach(host);
     const P=v3Params({vals:FORM.vals},{did:s.did,key},img);P.env=LP3.env==='auto'?null:LP3.env;
-    const ce=$('#lp3col');if(ce)ce.innerHTML=c3dHTML(key,P,(FORM.vals[s.did]||{}).c3d,'lp3Color');
+    const ce=$('#lp3col');if(ce)ce.innerHTML=lp3BgHTML(s);
     const keep=LP3.v._k===key&&LP3.sid===s.id;await LP3.v.show(key,P,keep);LP3.v._k=key;LP3.sid=s.id;LP3.sig=sig;
     const l=$('#lp3ld');if(l)l.style.display='none';const st=$('#lp3st');if(st)st.textContent='구성안을 고치면 바로 따라 바뀌어요 · 드래그로 회전'}
   catch(e){const l=$('#lp3ld');if(l){l.style.display='';l.innerHTML=`<span>3D를 만들지 못했어요<br><span style="font-size:11px">${esc(e&&e.message||'인터넷 연결을 확인해 주세요')}</span></span>`}LP3.sig=sig}
@@ -2520,9 +2528,7 @@ function v3HTML(r){const st=v3State();const v=v3Ver(r),vs=v3Vers(r);const its=v3
     stage=`<div class="v3d v3cmp" id="v3d"><div class="v3half"><div class="v3c" id="v3cB"></div><div class="v3ov tl"><span class="v3tag ${v3IsFinal(r,cv)?'':'rv'}">v${cv}</span></div>${badge(cv,itB,1)}${load('v3loadB',v3EK('B',itB))}</div>
       <div class="v3half"><div class="v3c" id="v3c"></div><div class="v3ov tl"><span class="v3tag ${fin?'':'rv'}">v${v}${v===last&&!fin?' 최신':''}</span></div>${badge(v,it,1)}${load('v3load',v3EK('A',it))}</div><div class="v3ov" style="left:50%;transform:translateX(-50%);bottom:14px">${views}</div></div>`}
   else stage=`<div class="v3d" id="v3d"><div class="v3c" id="v3c"></div><div class="v3ov tl">${seg}</div><div class="v3ov tr">${envs}</div><div class="v3ov bc">${views}</div>${badge(v,it)}${load('v3load',v3EK('A',it))}</div>`;
-  const cHTML=c3dHTML(it.key,v3Params(r,it,{width:1,height:1}),((r.vals||{})[it.did]||{}).c3d,'v3Color');
   return `${top}${stage}
-  ${cHTML?`<div class="card" style="padding:12px 16px"><div class="c3d"><div class="h2" style="font-size:14px;margin-right:4px">소품 색</div>${cHTML}<span class="small muted" style="margin-left:auto">PDF · 고화질 렌더에도 그대로 들어가요</span></div></div>`:''}
   <div class="card" style="padding:14px 16px"><div class="h2" style="margin-bottom:10px">이 요청의 제작물 <span class="small muted" style="font-weight:600">${its.length}종 · v${v} 시안이 자동으로 입혀져요${fin?'':' (검토 중)'}</span></div>
    <div class="v3list">${its.map(x=>`<div class="v3it ${x.did===st.did?'on':''}" onclick="v3State().did='${x.did}';render()"><div class="v3th" data-v3th="${x.did}"></div><div style="min-width:0;flex:1"><b>${esc(x.d?x.d.name:'제작물')}</b><div class="small muted">${v3SizeText(r,x.did)}</div>
      ${v3Files(r,v).length>1?`<select class="inp v3sel" onclick="event.stopPropagation()" onchange="v3Pick('${r.id}','${x.did}',this.value)" title="입힐 시안 파일">${v3Files(r,v).map(f=>`<option value="${f.id}" ${x.f&&x.f.id===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}</div></div>`).join('')}</div></div>
