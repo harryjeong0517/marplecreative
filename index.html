@@ -534,7 +534,7 @@ const DEFAULT_DELIVS = [
  {id:'d_leaf',cat:'PRINT',name:'리플렛',spec:'3단 A4',fields:[F('format','판형 · 접지','select',{opts:'A4 3단,A4 2단,A5 중철,기타'}),F('qty','수량','number'),F('copy','원고','textarea')]},
  {id:'d_video',cat:'VIDEO',name:'오프닝 영상',spec:'30초 내외',fields:[F('len','길이','text',{ph:'예) 30초'}),F('res','해상도','select',{opts:'1920×1080,3840×2160,LED 맞춤'}),F('bgm','음악','text'),F('conti','콘티 · 흐름','textarea')]},
  {id:'d_sign',cat:'ONSITE',name:'사인물',spec:'종류별 입력',fields:[F('list','사인물 종류 · 수량','textarea',{req:true,ph:'예) 안내 사인 A1 4개, 등록대 사인 2개'})]},
- {id:'d_podium',cat:'ONSITE',name:'포디움보드',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',def:{w:'600',h:'800'}}),F('qty','수량','number'),F('title','행사명','text'),F('sub','서브 문구','text'),F('logo','들어갈 로고','text',{ph:'예) 주관사 로고, 마플 로고'})]},
+ {id:'d_podium',cat:'ONSITE',name:'포디움보드',spec:'W × H 입력',fields:[F('size','사이즈 (mm)','size',{unit:'mm',def:{w:'600',h:'800'}}),F('type','형태','select',{opts:'앞면 전체 (판넬형),상단 띠 (헤더형)'}),F('qty','수량','number'),F('title','행사명','text'),F('sub','서브 문구','text'),F('logo','들어갈 로고','text',{ph:'예) 주관사 로고, 마플 로고'})]},
  {id:'d_etc',cat:'ETC',name:'기타 직접입력',spec:'사이즈 직접 입력',fields:[F('name','제작물명','text',{req:true,ph:'예) 포토존 가벽, 엘리베이터 랩핑'}),F('size','사이즈 (가로 × 세로)','size',{unit:'mm',def:{w:'1000',h:'1000'}}),F('unit','단위','select',{opts:'mm (인쇄·제작물),px (화면·온라인)'}),F('qty','수량','number'),F('title','메인 문구','text'),F('sub','서브 문구','text'),F('info','일시 · 장소','textarea'),F('spec','사양 · 재질','text',{ph:'예) 폼보드 5T, 실사출력'})]}
 ].map((d,i)=>Object.assign(d,{order:i,active:true}));
 
@@ -1088,7 +1088,9 @@ function toggleItem(id){const f=FORM;if(f.items.includes(id)){f.items=f.items.fi
 function addRefFiles(files){FORM.refFiles.push(...files);render()}
 function getV(d,k){return (FORM.vals[d]||{})[k]}
 let LY_T=null;
-function setV(d,k,v){(FORM.vals[d]=FORM.vals[d]||{})[k]=v;if(k==='unit'){setTimeout(render,0)}clearTimeout(LY_T);LY_T=setTimeout(()=>{if(FORM&&route().parts[0]==='new')lyRefreshCanvas()},120)}
+function setV(d,k,v){(FORM.vals[d]=FORM.vals[d]||{})[k]=v;if(k==='unit'){setTimeout(render,0)}
+  if(d==='d_podium'&&k==='type'){const z=FORM.vals[d].size||{};const def=!z.w||(z.w=='600'&&z.h=='800'),strip=z.w=='800'&&z.h=='150';
+    if(/상단|헤더/.test(v)&&def){FORM.vals[d].size={w:'800',h:'150'};setTimeout(render,0)}else if(/앞면|판넬/.test(v)&&strip){FORM.vals[d].size={w:'600',h:'800'};setTimeout(render,0)}}clearTimeout(LY_T);LY_T=setTimeout(()=>{if(FORM&&route().parts[0]==='new')lyRefreshCanvas()},120)}
 function fieldHTML(d,fd){
   const v=getV(d,fd.k);const id=`fld_${d}_${fd.k}`;const span=(fd.type==='textarea'||fd.type==='chips'||fd.type==='tags'||fd.type==='colors'||fd.type==='size')?'grid-column:1/-1':'';const lys=FORM.slides&&FORM.slides.find(x=>x.did===d);const bound=lys&&lys.els.some(e=>e.bind===fd.k);
   const L=`<div class="fl">${esc(fd.label)}${fd.req?' <span class="rq">*</span>':''}</div>`;
@@ -1468,7 +1470,12 @@ function lyDelivTpls(s,{r,sq,T,S,I,B,AG}){
       E('rect',.07,.62,.86,.2,{text:'안내 문구',bind:I,fs:.035,fill:'#F3F4F6',color:K,align:'left',va:'top'}),E('qr',.07,.85,.16,sq(.16),{text:'QR'}),E('logo',.6,.87,.33,.06,{text:'로고'})]});
     out.push({name:'A4 POP · 큰 글씨형',bg:'navy',els:[E('logo',.3,.06,.4,.07,{text:'로고'}),E('title',.06,.26,.88,.3,{text:'메인 문구',bind:T,fs:.16,align:'center'}),E('text',.06,.6,.88,.08,{text:'서브 문구',bind:S,fs:.05,align:'center'}),E('arrow',.3,.78,.4,.02,{dir:'h',sw:.02,hs:'open'})]});
   }
-  if(s.did==='d_podium'){
+  if(s.did==='d_podium'&&r<.42){
+    out.push({name:'상단 띠 · 키비주얼 배경',bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('logo',.025,.2,.14,.6,{text:'로고'}),E('title',.19,.12,.62,.56,{text:'행사명',bind:T,fs:.055,align:'center',va:'middle'}),E('text',.19,.66,.62,.24,{text:'서브 문구',bind:S,fs:.022,align:'center'})]});
+    out.push({name:'상단 띠 · 로고 + 행사명',bg:'navy',els:[E('logo',.03,.18,.16,.64,{text:'로고'}),E('line',.215,.22,.004,.56,{dir:'v',sw:.0015,fill:'rgba(255,255,255,.45)'}),E('title',.25,.14,.72,.5,{text:'행사명',bind:T,fs:.05,align:'left',va:'middle'}),E('text',.25,.64,.72,.22,{text:'서브 문구',bind:S,fs:.022,align:'left'})]});
+    out.push({name:'상단 띠 · 가운데 행사명',bg:'white',els:[E('title',.05,.1,.9,.6,{text:'행사명',bind:T,fs:.06,align:'center',va:'middle'}),E('text',.05,.68,.9,.22,{text:'서브 문구',bind:S,fs:.022,align:'center'})]});
+  }
+  if(s.did==='d_podium'&&r>=.42){
     out.push({name:'포디움 · 로고 강조',bg:'navy',els:[E('logo',.12,.1,.76,sq(.76)*.45,{text:'주관사 로고 (크게)'}),E('line',.25,.48,.5,.01,{dir:'h',sw:.003,fill:'rgba(255,255,255,.5)'}),E('title',.08,.53,.84,.18,{text:'행사명',bind:T,fs:.11,align:'center'}),E('text',.08,.73,.84,.07,{text:'서브 문구',bind:S,fs:.045,align:'center'}),E('logo',.3,.86,.4,.07,{text:'파트너 로고'})]});
     out.push({name:'포디움 · 키비주얼 배경',bg:'dark',els:[E('image',0,0,1,1,{text:'키비주얼 (배경 전체)'}),E('title',.08,.12,.84,.22,{text:'행사명',bind:T,fs:.12,align:'center'}),E('text',.08,.36,.84,.06,{text:'서브 문구',bind:S,fs:.045,align:'center'}),E('logo',.2,.8,.6,.1,{text:'로고'})]});
   }
@@ -2351,9 +2358,23 @@ const SC={
    g.rotation.y=-.35;s.add(g);spot(s,0,1.2,0);return {s,fov:32,pos:[1.15,1.35,3.1],look:[0,1.05,0],face:-.35}},
  podium(P){const s=stage('dark',P.env==='studio'?'studio':null);const dk=s.userData.env==='dark';s.add(mesh(new T.BoxGeometry(8,.4,4),std({color:dk?'#1F2937':'#D1D5DB'}),{y:.2,z:-.5}));
    const wb=new T.Mesh(new T.PlaneGeometry(6,3.375),screenMat(crop(P.img,16/9)));wb.position.set(0,2.4,-2.3);s.add(wb);
-   const g=new T.Group();const wm=std({color:'#E5E7EB',roughness:.35});g.add(mesh(new T.BoxGeometry(.62,1.12,.46),wm,{y:.56}));g.add(mesh(new T.BoxGeometry(.66,.04,.52),wm,{y:1.14,z:-.02,rx:.18}));
-   const bw=Math.min(.54,P.w||.5),bh=Math.min(.95,bw*(P.h&&P.w?P.h/P.w:P.img.height/P.img.width));const bd=printBox(bw,bh,.01,crop(P.img,bw/bh));bd.position.set(0,.06+bh/2,.236);g.add(bd);
-   const mm=std({color:'#111',metalness:.6,roughness:.3});g.add(mesh(new T.CylinderGeometry(.006,.006,.32,8),mm,{y:1.3,z:.05,rx:-.5}));g.add(mesh(new T.SphereGeometry(.025,16,12),mm,{y:1.43,z:.13}));
+   const ia=P.w&&P.h?P.w/P.h:P.img.width/P.img.height;const hdr=P.ptype==='header'||(P.ptype!=='panel'&&ia>=2.4);
+   const g=new T.Group();const mm=std({color:'#111',metalness:.6,roughness:.3});
+   if(hdr){/* 나무 포디움 + 상단 띠 보드 */
+     const dw=std({map:wood(),color:'#7A4E35',roughness:.5,normalMap:texN('wood',1,2),normalScale:new T.Vector2(.3,.3)}),lw=std({map:wood(),color:'#E2B88F',roughness:.5});
+     const bw=Math.min(1.6,Math.max(.5,P.w||.8)),bh=Math.min(.26,Math.max(.06,bw/ia));const tw=Math.max(.74,bw-.02);
+     g.add(mesh(new RBG(Math.max(.82,tw*.95),.05,.58,2,.008),dw,{y:.025}));
+     const sh=new T.Shape();sh.moveTo(-.24,0);sh.lineTo(.24,0);sh.lineTo(tw/2-.02,1.0);sh.lineTo(-tw/2+.02,1.0);sh.closePath();
+     const body=mesh(new T.ExtrudeGeometry(sh,{depth:.38,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:2}),dw,{y:.05,z:-.19});g.add(body);
+     const ins=new T.Shape();ins.moveTo(-tw/2+.1,.94);ins.lineTo(tw/2-.1,.94);ins.lineTo(0,.16);ins.closePath();g.add(mesh(new T.ExtrudeGeometry(ins,{depth:.008,bevelEnabled:false}),lw,{y:.05,z:.193}));
+     const fr=new T.Shape();fr.moveTo(-tw/2+.13,.9);fr.lineTo(tw/2-.13,.9);fr.lineTo(0,.26);fr.closePath();g.add(mesh(new T.ExtrudeGeometry(fr,{depth:.006,bevelEnabled:false}),dw,{y:.05,z:.2}));
+     g.add(mesh(new RBG(Math.max(tw+.06,bw+.02),.04,.5,2,.01),dw,{y:1.07,rx:.1}));
+     const bd=printBox(bw,bh,.014,crop(P.img,bw/bh),{edge:'#1F2937'});bd.position.set(0,1.09-bh/2+.012,.258);g.add(bd);
+     g.add(mesh(new T.CylinderGeometry(.006,.006,.32,8),mm,{y:1.25,z:.02,rx:-.5}));g.add(mesh(new T.SphereGeometry(.025,16,12),mm,{y:1.38,z:.1}));
+   }else{
+     const wm=std({color:'#E5E7EB',roughness:.35});g.add(mesh(new T.BoxGeometry(.62,1.12,.46),wm,{y:.56}));g.add(mesh(new T.BoxGeometry(.66,.04,.52),wm,{y:1.14,z:-.02,rx:.18}));
+     const bw=Math.min(.54,P.w||.5),bh=Math.min(.95,bw*(P.h&&P.w?P.h/P.w:P.img.height/P.img.width));const bd=printBox(bw,bh,.01,crop(P.img,bw/bh));bd.position.set(0,.06+bh/2,.236);g.add(bd);
+     g.add(mesh(new T.CylinderGeometry(.006,.006,.32,8),mm,{y:1.3,z:.05,rx:-.5}));g.add(mesh(new T.SphereGeometry(.025,16,12),mm,{y:1.43,z:.13}))}
    g.position.set(-.9,.4,.6);g.rotation.y=.35;s.add(g);const sp=new T.SpotLight(0xffffff,40,15,.35,.5);sp.position.set(-1,7,5);sp.target.position.set(-.9,1,.6);sp.castShadow=true;s.add(sp,sp.target);
    return {s,fov:36,pos:[.6,1.5,3.6],look:[-.75,.95,.3],face:.35}},
  etc(P){const asp=P.img.width/P.img.height;let w=P.w||1,h=P.h||(1/asp);if(P.px){w=1.2;h=Math.min(2.2,w/asp)}if(h>2.6){const k=2.6/h;w*=k;h*=k}if(w>4){const k=4/w;w*=k;h*=k}
@@ -2436,7 +2457,7 @@ function v3Items(r,v){const files=v3Files(r,v??v3Ver(r));const pool=files.filter
     if(!f&&d){const nm=d.name.replace(/\s/g,'').split('·')[0];f=pool.find(x=>(x.name||'').replace(/\s/g,'').includes(nm))}
     if(!f)f=pool[i%Math.max(1,pool.length)]||files[0];return {did,d,f,key:M3D.keyOf(d)}})}
 function v3Params(r,it,img){const sz=slideSize({did:it.did},r.vals||{},true);const P={img,env:v3State().env==='auto'?null:v3State().env};
-  if(sz.unit==='mm'){P.w=sz.w/1000;P.h=sz.h/1000}else{P.asp=sz.w/sz.h;P.px=true}if(it.key==='leaf'&&!(P.w>.25)){P.w=.297;P.h=.21}return P}
+  if(sz.unit==='mm'){P.w=sz.w/1000;P.h=sz.h/1000}else{P.asp=sz.w/sz.h;P.px=true}if(it.key==='leaf'&&!(P.w>.25)){P.w=.297;P.h=.21}if(it.key==='podium'){const t=String(((r.vals||{})[it.did]||{}).type||'');P.ptype=/상단|헤더/.test(t)?'header':/앞면|판넬/.test(t)?'panel':null}return P}
 function v3SizeText(r,did){const s=slideSize({did},r.vals||{},true);return `${s.w} × ${s.h} ${s.unit}`}
 async function v3Img(r,f){if(!f)throw new Error('시안 파일이 없어요');if(V3IMG[f.id])return V3IMG[f.id];
   V3IMG[f.id]=(async()=>{let url;
@@ -3334,9 +3355,9 @@ function openPwModal(){
 /* ---------- 초기 데이터 ---------- */
 async function ensureSeed(){
   if(ME&&ME.role==='admin'){
-    for(const dd of DEFAULT_DELIVS){const e=byId('deliverables',dd.id);if(!e||(e.lyMig||0)>=3)continue;
+    for(const dd of DEFAULT_DELIVS){const e=byId('deliverables',dd.id);if(!e||(e.lyMig||0)>=4)continue;
       const keys=new Set((e.fields||[]).map(f=>f.k));const add=dd.fields.filter(f=>!keys.has(f.k));
-      const x=JSON.parse(JSON.stringify(e));x.lyMig=3;
+      const x=JSON.parse(JSON.stringify(e));x.lyMig=4;
       if(dd.id==='d_badge'){if(x.name==='명찰')x.name=dd.name;if(x.spec==='90×125')x.spec=dd.spec;const fz=(x.fields||[]).find(f=>f.k==='size');if(fz&&fz.type==='select'&&fz.opts==='90×125,100×140,기타')fz.opts=dd.fields[0].opts}
       if(dd.id==='d_tent'){const fz=(x.fields||[]).find(f=>f.k==='size');if(fz&&fz.def&&fz.def.w==='210'){fz.def={w:'170',h:'140'};fz.label=dd.fields[0].label}const ft=(x.fields||[]).find(f=>f.k==='type');if(ft&&/A형 양면/.test(ft.opts||''))ft.opts=dd.fields[1].opts;if(/A5/.test(x.spec||''))x.spec=dd.spec}if(dd.id==='d_etc'&&/자유/.test(x.spec||''))x.spec=dd.spec;if(add.length){const at=Math.min(2,(x.fields||[]).length);x.fields=(x.fields||[]).slice(0,at).concat(JSON.parse(JSON.stringify(add)),(x.fields||[]).slice(at))}
       try{await API.save('deliverables',x)}catch(err){console.warn(err)}}
